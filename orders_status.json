@@ -1,31 +1,10 @@
 {
- "last_run": "2026-11-27T22:10:12+00:00",
+ "last_run": "2026-11-28T21:07:12+00:00",
  "ok": true,
  "problem": null,
- "linked_now": [
-  "CrlA(AS) 65/2025"
- ],
+ "linked_now": [],
  "link_failures": [],
- "new_orders": [
-  {
-   "case": "CrlA(AS) 65/2025",
-   "no": 1,
-   "date": "2025-12-08",
-   "pdf": "orders/CrlA_AS_65_2025/001_2025-12-08.pdf"
-  },
-  {
-   "case": "CrlA(AS) 65/2025",
-   "no": 2,
-   "date": "2026-03-03",
-   "pdf": "orders/CrlA_AS_65_2025/002_2026-03-03.pdf"
-  },
-  {
-   "case": "CrlA(AS) 65/2025",
-   "no": 4,
-   "date": "2026-08-03",
-   "pdf": "orders/CrlA_AS_65_2025/004_2026-08-03.pdf"
-  }
- ],
+ "new_orders": [],
  "errors": [],
  "cases_total": 117,
  "cases_linked": 117,
