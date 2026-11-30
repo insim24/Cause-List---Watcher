@@ -8624,3 +8624,28 @@
 2026-11-30 16:36:40,795 [INFO] Fetching live display board
 2026-11-30 16:36:44,937 [INFO] Display board: {"Srinagar Wing": {"idle": false, "courts": [{"court": "5", "item": "68", "coram": "HON'BLE MR. JUSTICE SANJAY DHAR"}], "raw_status_rows": [], "messages": []}, "Jammu Wing": {"idle": false, "courts": [{"court": "2", "item": "40", "coram": "HON'BLE MR. JUSTICE SANJEEV KUMAR, HON'BLE MR. JUSTICE MOHD. YOUSUF WANI"}], "raw_status_rows": [], "messages": []}}
 2026-11-30 16:36:44,940 [INFO] Added 0 new match(es). Total saved: 220. Dashboard: /home/runner/work/Cause-List---Watcher/Cause-List---Watcher/causelist_dashboard.html
+2026-11-30 22:50:00,830 [INFO] Watching for: Syed Mohtasim, Syed Manzoor, Saqib Fayaz, Owais Ashraf
+2026-11-30 22:50:00,830 [INFO] Saved title searches: FAYAZ AHMAD PEERZADA, Syed iftikhar, Abdul Hamid dandroo
+2026-11-30 22:50:00,831 [INFO] Fetching https://jkhighcourt.nic.in/causelistk.php
+2026-11-30 22:50:01,965 [INFO] Found 11 relevant causelist link(s) on the page (9 after filtering by list_types)
+2026-11-30 22:50:01,966 [INFO] Downloading Supplementary%20Cause%20List%20-%2001.12.2026.pdf (supplementary)
+2026-11-30 22:50:02,297 [INFO] Unchanged since last run, skipping re-parse: Supplementary%20Cause%20List%20-%2001.12.2026.pdf
+2026-11-30 22:50:02,297 [INFO] Downloading causelist_30112026.pdf (daywise)
+2026-11-30 22:50:02,797 [INFO] Unchanged since last run, skipping re-parse: causelist_30112026.pdf
+2026-11-30 22:50:02,797 [INFO] Downloading causelist_01122026.pdf (daywise)
+2026-11-30 22:50:03,047 [INFO] Unchanged since last run, skipping re-parse: causelist_01122026.pdf
+2026-11-30 22:50:03,047 [INFO] Downloading causelist_02122026.pdf (daywise)
+2026-11-30 22:50:03,287 [INFO] Unchanged since last run, skipping re-parse: causelist_02122026.pdf
+2026-11-30 22:50:03,287 [INFO] Downloading causelist_03122026.pdf (daywise)
+2026-11-30 22:50:03,527 [INFO] Unchanged since last run, skipping re-parse: causelist_03122026.pdf
+2026-11-30 22:50:03,527 [INFO] Downloading causelist_04122026.pdf (daywise)
+2026-11-30 22:50:03,767 [INFO] Unchanged since last run, skipping re-parse: causelist_04122026.pdf
+2026-11-30 22:50:03,767 [INFO] Downloading causelist_05122026.pdf (daywise)
+2026-11-30 22:50:04,008 [INFO] Unchanged since last run, skipping re-parse: causelist_05122026.pdf
+2026-11-30 22:50:04,008 [INFO] Downloading entirelist_sgr.pdf (entire)
+2026-11-30 22:50:05,665 [INFO] Unchanged since last run, skipping re-parse: entirelist_sgr.pdf
+2026-11-30 22:50:05,665 [INFO] Downloading rjcourtsgr.pdf (registrar)
+2026-11-30 22:50:05,905 [INFO] Unchanged since last run, skipping re-parse: rjcourtsgr.pdf
+2026-11-30 22:50:05,912 [INFO] Fetching live display board
+2026-11-30 22:50:07,206 [INFO] Display board: {"Srinagar Wing": {"idle": true, "courts": [], "raw_status_rows": [], "messages": []}, "Jammu Wing": {"idle": true, "courts": [], "raw_status_rows": [], "messages": []}}
+2026-11-30 22:50:07,208 [INFO] Added 0 new match(es). Total saved: 220. Dashboard: /home/runner/work/Cause-List---Watcher/Cause-List---Watcher/causelist_dashboard.html
