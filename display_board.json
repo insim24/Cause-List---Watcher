@@ -1,22 +1,25 @@
 {
   "Srinagar Wing": {
-    "idle": true,
-    "courts": [],
-    "raw_status_rows": [],
-    "messages": [
+    "idle": false,
+    "courts": [
       {
-        "id": "2",
-        "text": "Single bench matter will be taken at 11:45 am"
-      },
-      {
-        "id": "3",
-        "text": "Immediate presence of Mr.  (parvaiz lone adv) is required in court 3"
+        "court": "5",
+        "item": "68",
+        "coram": "HON'BLE MR. JUSTICE SANJAY DHAR"
       }
-    ]
+    ],
+    "raw_status_rows": [],
+    "messages": []
   },
   "Jammu Wing": {
-    "idle": true,
-    "courts": [],
+    "idle": false,
+    "courts": [
+      {
+        "court": "2",
+        "item": "40",
+        "coram": "HON'BLE MR. JUSTICE SANJEEV KUMAR, HON'BLE MR. JUSTICE MOHD. YOUSUF WANI"
+      }
+    ],
     "raw_status_rows": [],
     "messages": []
   }
