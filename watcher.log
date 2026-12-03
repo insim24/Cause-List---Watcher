@@ -8701,3 +8701,31 @@
 2026-12-02 07:09:39,876 [INFO] Fetching live display board
 2026-12-02 07:09:43,741 [INFO] Display board: {"Srinagar Wing": {"idle": false, "courts": [{"court": "2", "item": "11", "coram": "HON'BLE MR. JUSTICE SANJEEV KUMAR, HON'BLE MR. JUSTICE MOHD YOUSUF WANI"}, {"court": "3", "item": "26", "coram": "HON'BLE MS. JUSTICE SINDHU SHARMA"}, {"court": "5", "item": "4", "coram": "HON'BLE MR. JUSTICE SANJAY DHAR"}, {"court": "7", "item": "14", "coram": "HON'BLE MR. JUSTICE RAHUL BHARTI"}, {"court": "8", "item": "19", "coram": "HON'BLE MS. JUSTICE MOKSHA KHAJURIA KAZMI"}, {"court": "13", "item": "59", "coram": "HON'BLE MR. JUSTICE SHAHZAD AZEEM"}], "raw_status_rows": [], "messages": []}, "Jammu Wing": {"idle": false, "courts": [{"court": "1", "item": "4", "coram": "HON'BLE THE CHIEF JUSTICE, HON'BLE MR.  JUSTICE WASIM SADIQ NARGAL"}, {"court": "4", "item": "28", "coram": "HON'BLE MR. JUSTICE RAJNESH OSWAL"}, {"court": "10", "item": "4", "coram": "HON'BLE MR.  JUSTICE RAJESH SEKHRI"}, {"court": "14", "item": "8", "coram": "HON'BLE MR. JUSTICE  YASH PAUL BOURNEY"}], "raw_status_rows": [], "messages": []}}
 2026-12-02 07:09:43,743 [INFO] Added 0 new match(es). Total saved: 220. Dashboard: /home/runner/work/Cause-List---Watcher/Cause-List---Watcher/causelist_dashboard.html
+2026-12-03 04:37:41,131 [INFO] Watching for: Syed Mohtasim, Syed Manzoor, Saqib Fayaz, Owais Ashraf
+2026-12-03 04:37:41,131 [INFO] Saved title searches: FAYAZ AHMAD PEERZADA, Syed iftikhar, Abdul Hamid dandroo
+2026-12-03 04:37:41,132 [INFO] Fetching https://jkhighcourt.nic.in/causelistk.php
+2026-12-03 04:37:42,416 [INFO] Found 12 relevant causelist link(s) on the page (10 after filtering by list_types)
+2026-12-03 04:37:42,417 [INFO] Downloading Supplementary%20Cause%20List%20-%2003.12.2026.pdf (supplementary)
+2026-12-03 04:37:42,889 [INFO] Supplementary%20Cause%20List%20-%2003.12.2026.pdf: 8 case row(s) read, 1 potential match(es)
+2026-12-03 04:37:42,889 [INFO] Downloading Spl.Supplementary%20Cause%20List%20-%2003.12.2026.pdf (supplementary)
+2026-12-03 04:37:43,196 [INFO] No case entries found in Spl.Supplementary%20Cause%20List%20-%2003.12.2026.pdf (empty, scanned, or an unrecognized layout) — skipping
+2026-12-03 04:37:43,196 [INFO] Downloading causelist_30112026.pdf (daywise)
+2026-12-03 04:37:43,832 [INFO] Unchanged since last run, skipping re-parse: causelist_30112026.pdf
+2026-12-03 04:37:43,833 [INFO] Downloading causelist_01122026.pdf (daywise)
+2026-12-03 04:37:44,132 [INFO] Unchanged since last run, skipping re-parse: causelist_01122026.pdf
+2026-12-03 04:37:44,132 [INFO] Downloading causelist_02122026.pdf (daywise)
+2026-12-03 04:37:44,410 [INFO] Unchanged since last run, skipping re-parse: causelist_02122026.pdf
+2026-12-03 04:37:44,410 [INFO] Downloading causelist_03122026.pdf (daywise)
+2026-12-03 04:37:44,732 [INFO] Unchanged since last run, skipping re-parse: causelist_03122026.pdf
+2026-12-03 04:37:44,732 [INFO] Downloading causelist_04122026.pdf (daywise)
+2026-12-03 04:37:45,032 [INFO] Unchanged since last run, skipping re-parse: causelist_04122026.pdf
+2026-12-03 04:37:45,032 [INFO] Downloading causelist_05122026.pdf (daywise)
+2026-12-03 04:37:45,332 [INFO] Unchanged since last run, skipping re-parse: causelist_05122026.pdf
+2026-12-03 04:37:45,332 [INFO] Downloading entirelist_sgr.pdf (entire)
+2026-12-03 04:37:47,256 [INFO] Unchanged since last run, skipping re-parse: entirelist_sgr.pdf
+2026-12-03 04:37:47,256 [INFO] Downloading rjcourtsgr.pdf (registrar)
+2026-12-03 04:37:47,536 [INFO] Unchanged since last run, skipping re-parse: rjcourtsgr.pdf
+2026-12-03 04:37:47,541 [INFO] Fetching live display board
+2026-12-03 04:37:48,692 [INFO] Display board: {"Srinagar Wing": {"idle": true, "courts": [], "raw_status_rows": [], "messages": []}, "Jammu Wing": {"idle": true, "courts": [], "raw_status_rows": [], "messages": [{"id": "12", "text": "Presence of Mr JAGPAUL SINGH Advocate is required in item no 100 immediately after break."}]}}
+2026-12-03 04:37:48,694 [INFO] Added 1 new match(es). Total saved: 221. Dashboard: /home/runner/work/Cause-List---Watcher/Cause-List---Watcher/causelist_dashboard.html
+2026-12-03 04:37:48,695 [INFO]   -> [Syed Mohtasim, Owais Ashraf] 2026-12-03 | Court 7 | Sr 59 | CM(M) 161/2026 CM(2889/2026) Caveat 312/2026
