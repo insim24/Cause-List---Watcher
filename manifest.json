@@ -1785,5 +1785,11 @@
     "parser_version": "5-split-column-fix",
     "watch_key": "cc5f6749c18807ae",
     "last_seen": "2026-12-03T04:37:43.168440"
+  },
+  "https://jkhighcourt.nic.in/upload/causelist/sgr/2026/Nov/weeklycauselist_30112026/Supplementary%20Cause%20List%20-2-%2003.12.2026.pdf": {
+    "hash": "a507efb83678985a111ee3cbbd142e17b56b72b173eb40edb4401cf7b73c1ba1",
+    "parser_version": "5-split-column-fix",
+    "watch_key": "cc5f6749c18807ae",
+    "last_seen": "2026-12-03T11:55:08.377263"
   }
 }
