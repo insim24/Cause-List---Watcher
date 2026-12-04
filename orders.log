@@ -2192,3 +2192,10 @@
 2026-12-03 16:05:08,732 WARNING SWP 2224/2014 order 8: not a PDF (82 bytes), will retry next run
 2026-12-03 16:05:35,902 WARNING SWP 2371/2011 order 17: not a PDF (82 bytes), will retry next run
 2026-12-03 16:07:05,194 INFO Done: 118/118 cases linked, 1 new orders
+2026-12-04 21:33:45,218 INFO New order: CrlA(S) 6/2023 #7 (2026-12-03)
+2026-12-04 21:33:51,402 INFO New order: HCP 146/2026 #2 (2026-12-04)
+2026-12-04 21:34:36,222 WARNING MA 85/2012 order 17: not a PDF (140 bytes), will retry next run
+2026-12-04 21:34:40,472 WARNING MA 86/2012 order 21: not a PDF (82 bytes), will retry next run
+2026-12-04 21:35:32,446 WARNING SWP 2224/2014 order 8: not a PDF (82 bytes), will retry next run
+2026-12-04 21:35:36,598 WARNING SWP 2371/2011 order 17: not a PDF (82 bytes), will retry next run
+2026-12-04 21:36:24,944 INFO Done: 118/118 cases linked, 2 new orders
