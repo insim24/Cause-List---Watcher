@@ -1803,5 +1803,23 @@
     "parser_version": "5-split-column-fix",
     "watch_key": "08212a749c4c7e33",
     "last_seen": "2026-12-03T12:45:49.411600"
+  },
+  "https://jkhighcourt.nic.in/upload/causelist/sgr/2026/Nov/weeklycauselist_30112026/Supplementary%20Cause%20List%20-2-%2004.12.2026.pdf": {
+    "hash": "9f9f297dcd9a72d81f7af3d4a08dc603e07d2a3c05631a8a3eb350d75357a4b6",
+    "parser_version": "5-split-column-fix",
+    "watch_key": "08212a749c4c7e33",
+    "last_seen": "2026-12-04T13:58:50.212924"
+  },
+  "https://jkhighcourt.nic.in/upload/causelist/sgr/2026/Nov/weeklycauselist_30112026/Supplementary%20Cause%20List%20-3-%2004.12.2026.pdf": {
+    "hash": "a15c1e25924462a3e0f03e6c7cbcabe6cee57f914fe7ad398f44a89adf57459a",
+    "parser_version": "5-split-column-fix",
+    "watch_key": "08212a749c4c7e33",
+    "last_seen": "2026-12-04T13:58:50.531743"
+  },
+  "https://jkhighcourt.nic.in/upload/causelist/sgr/2026/Nov/weeklycauselist_30112026/Supplementary%20Cause%20List%20-4-%2004.12.2026.pdf": {
+    "hash": "f90cbbf2f9b12700d4e3ec85e51b7cd24a1484aaae94301d1175c81d0b96cb1e",
+    "parser_version": "5-split-column-fix",
+    "watch_key": "08212a749c4c7e33",
+    "last_seen": "2026-12-04T13:58:50.811954"
   }
 }
