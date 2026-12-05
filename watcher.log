@@ -9086,3 +9086,34 @@
 2026-12-05 10:00:53,737 [INFO] Fetching live display board
 2026-12-05 10:00:57,137 [INFO] Display board: {"Srinagar Wing": {"idle": false, "courts": [{"court": "5", "item": "41", "coram": "HON'BLE MR. JUSTICE SANJAY DHAR"}, {"court": "7", "item": "76", "coram": "HON'BLE MR. JUSTICE RAHUL BHARTI"}, {"court": "8", "item": "93", "coram": "HON'BLE MS. JUSTICE MOKSHA KHAJURIA KAZMI"}], "raw_status_rows": [], "messages": [{"id": "8", "text": "Immediate presence of GOVT ADVOCATES) is required in court"}]}, "Jammu Wing": {"idle": false, "courts": [{"court": "1", "item": "7", "coram": "HON'BLE THE CHIEF JUSTICE, HON'BLE MR.  JUSTICE WASIM SADIQ NARGAL"}, {"court": "2", "item": "1", "coram": "HON'BLE MR. JUSTICE SANJEEV KUMAR, HON'BLE MR. JUSTICE SANJAY PARIHAR"}, {"court": "4", "item": "50", "coram": "HON'BLE MR. JUSTICE RAJNESH OSWAL"}, {"court": "6", "item": "24", "coram": "HON'BLE MR. JUSTICE MA CHOWDHARY"}, {"court": "10", "item": "64", "coram": "HON'BLE MR.  JUSTICE RAJESH SEKHRI"}], "raw_status_rows": [], "messages": [{"id": "4", "text": "item no. 122 will be taken up immediately after break"}]}}
 2026-12-05 10:00:57,139 [INFO] Added 0 new match(es). Total saved: 222. Dashboard: /home/runner/work/Cause-List---Watcher/Cause-List---Watcher/causelist_dashboard.html
+2026-12-05 14:01:11,685 [INFO] Watching for: Syed Mohtasim, Syed Manzoor, Saqib Fayaz, Owais Ashraf
+2026-12-05 14:01:11,685 [INFO] Saved title searches: FAYAZ AHMAD PEERZADA, Syed iftikhar, Abdul Hamid dandroo, Tariq ahmad badder
+2026-12-05 14:01:11,686 [INFO] Fetching https://jkhighcourt.nic.in/causelistk.php
+2026-12-05 14:01:12,841 [INFO] Found 15 relevant causelist link(s) on the page (12 after filtering by list_types)
+2026-12-05 14:01:12,841 [INFO] Downloading Supplementary%20Cause%20List%20-%2005.12.2026.pdf (supplementary)
+2026-12-05 14:01:13,225 [INFO] Unchanged since last run, skipping re-parse: Supplementary%20Cause%20List%20-%2005.12.2026.pdf
+2026-12-05 14:01:13,226 [INFO] Downloading Supplementary%20Cause%20List%20-2-%2005.12.2026.pdf (supplementary)
+2026-12-05 14:01:13,460 [INFO] Unchanged since last run, skipping re-parse: Supplementary%20Cause%20List%20-2-%2005.12.2026.pdf
+2026-12-05 14:01:13,461 [INFO] Downloading Supplementary%20Cause%20List%20-3-%2005.12.2026.pdf (supplementary)
+2026-12-05 14:01:13,695 [INFO] Unchanged since last run, skipping re-parse: Supplementary%20Cause%20List%20-3-%2005.12.2026.pdf
+2026-12-05 14:01:13,695 [INFO] Downloading Supplementary%20Cause%20List%20-4-%2005.12.2026.pdf (supplementary)
+2026-12-05 14:01:13,930 [INFO] Unchanged since last run, skipping re-parse: Supplementary%20Cause%20List%20-4-%2005.12.2026.pdf
+2026-12-05 14:01:13,930 [INFO] Downloading causelist_30112026.pdf (daywise)
+2026-12-05 14:01:14,276 [INFO] Unchanged since last run, skipping re-parse: causelist_30112026.pdf
+2026-12-05 14:01:14,276 [INFO] Downloading causelist_01122026.pdf (daywise)
+2026-12-05 14:01:14,525 [INFO] Unchanged since last run, skipping re-parse: causelist_01122026.pdf
+2026-12-05 14:01:14,526 [INFO] Downloading causelist_02122026.pdf (daywise)
+2026-12-05 14:01:14,775 [INFO] Unchanged since last run, skipping re-parse: causelist_02122026.pdf
+2026-12-05 14:01:14,775 [INFO] Downloading causelist_03122026.pdf (daywise)
+2026-12-05 14:01:15,025 [INFO] Unchanged since last run, skipping re-parse: causelist_03122026.pdf
+2026-12-05 14:01:15,026 [INFO] Downloading causelist_04122026.pdf (daywise)
+2026-12-05 14:01:15,260 [INFO] Unchanged since last run, skipping re-parse: causelist_04122026.pdf
+2026-12-05 14:01:15,260 [INFO] Downloading causelist_05122026.pdf (daywise)
+2026-12-05 14:01:15,495 [INFO] Unchanged since last run, skipping re-parse: causelist_05122026.pdf
+2026-12-05 14:01:15,495 [INFO] Downloading entirelist_sgr.pdf (entire)
+2026-12-05 14:01:17,112 [INFO] Unchanged since last run, skipping re-parse: entirelist_sgr.pdf
+2026-12-05 14:01:17,112 [INFO] Downloading rjcourtsgr.pdf (registrar)
+2026-12-05 14:01:17,347 [INFO] Unchanged since last run, skipping re-parse: rjcourtsgr.pdf
+2026-12-05 14:01:17,354 [INFO] Fetching live display board
+2026-12-05 14:01:21,199 [INFO] Display board: {"Srinagar Wing": {"idle": false, "courts": [{"court": "5", "item": "60", "coram": "HON'BLE MR. JUSTICE SANJAY DHAR"}], "raw_status_rows": [], "messages": [{"id": "8", "text": "Immediate presence of GOVT ADVOCATES) is required in court"}]}, "Jammu Wing": {"idle": false, "courts": [{"court": "2", "item": "1", "coram": "HON'BLE MR. JUSTICE SANJEEV KUMAR, HON'BLE MR. JUSTICE SANJAY PARIHAR"}], "raw_status_rows": [], "messages": []}}
+2026-12-05 14:01:21,202 [INFO] Added 0 new match(es). Total saved: 222. Dashboard: /home/runner/work/Cause-List---Watcher/Cause-List---Watcher/causelist_dashboard.html

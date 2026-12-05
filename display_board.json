@@ -4,18 +4,8 @@
     "courts": [
       {
         "court": "5",
-        "item": "41",
+        "item": "60",
         "coram": "HON'BLE MR. JUSTICE SANJAY DHAR"
-      },
-      {
-        "court": "7",
-        "item": "76",
-        "coram": "HON'BLE MR. JUSTICE RAHUL BHARTI"
-      },
-      {
-        "court": "8",
-        "item": "93",
-        "coram": "HON'BLE MS. JUSTICE MOKSHA KHAJURIA KAZMI"
       }
     ],
     "raw_status_rows": [],
@@ -30,37 +20,12 @@
     "idle": false,
     "courts": [
       {
-        "court": "1",
-        "item": "7",
-        "coram": "HON'BLE THE CHIEF JUSTICE, HON'BLE MR.  JUSTICE WASIM SADIQ NARGAL"
-      },
-      {
         "court": "2",
         "item": "1",
         "coram": "HON'BLE MR. JUSTICE SANJEEV KUMAR, HON'BLE MR. JUSTICE SANJAY PARIHAR"
-      },
-      {
-        "court": "4",
-        "item": "50",
-        "coram": "HON'BLE MR. JUSTICE RAJNESH OSWAL"
-      },
-      {
-        "court": "6",
-        "item": "24",
-        "coram": "HON'BLE MR. JUSTICE MA CHOWDHARY"
-      },
-      {
-        "court": "10",
-        "item": "64",
-        "coram": "HON'BLE MR.  JUSTICE RAJESH SEKHRI"
       }
     ],
     "raw_status_rows": [],
-    "messages": [
-      {
-        "id": "4",
-        "text": "item no. 122 will be taken up immediately after break"
-      }
-    ]
+    "messages": []
   }
 }
