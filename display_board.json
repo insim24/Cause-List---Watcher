@@ -1,12 +1,28 @@
 {
   "Srinagar Wing": {
-    "idle": true,
-    "courts": [],
+    "idle": false,
+    "courts": [
+      {
+        "court": "5",
+        "item": "41",
+        "coram": "HON'BLE MR. JUSTICE SANJAY DHAR"
+      },
+      {
+        "court": "7",
+        "item": "76",
+        "coram": "HON'BLE MR. JUSTICE RAHUL BHARTI"
+      },
+      {
+        "court": "8",
+        "item": "93",
+        "coram": "HON'BLE MS. JUSTICE MOKSHA KHAJURIA KAZMI"
+      }
+    ],
     "raw_status_rows": [],
     "messages": [
       {
         "id": "8",
-        "text": "Immediate presence of Mr.  wasim gull GA is required in court"
+        "text": "Immediate presence of GOVT ADVOCATES) is required in court"
       }
     ]
   },
@@ -15,31 +31,32 @@
     "courts": [
       {
         "court": "1",
-        "item": "6",
+        "item": "7",
         "coram": "HON'BLE THE CHIEF JUSTICE, HON'BLE MR.  JUSTICE WASIM SADIQ NARGAL"
       },
       {
+        "court": "2",
+        "item": "1",
+        "coram": "HON'BLE MR. JUSTICE SANJEEV KUMAR, HON'BLE MR. JUSTICE SANJAY PARIHAR"
+      },
+      {
         "court": "4",
-        "item": "44",
+        "item": "50",
         "coram": "HON'BLE MR. JUSTICE RAJNESH OSWAL"
       },
       {
         "court": "6",
-        "item": "12",
+        "item": "24",
         "coram": "HON'BLE MR. JUSTICE MA CHOWDHARY"
       },
       {
         "court": "10",
-        "item": "48",
+        "item": "64",
         "coram": "HON'BLE MR.  JUSTICE RAJESH SEKHRI"
       }
     ],
     "raw_status_rows": [],
     "messages": [
-      {
-        "id": "12",
-        "text": "Presence of Mr. Arjun Chawla, Adv. is required as caveator in Item 171."
-      },
       {
         "id": "4",
         "text": "item no. 122 will be taken up immediately after break"
