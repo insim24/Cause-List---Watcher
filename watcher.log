@@ -8993,3 +8993,34 @@
 2026-12-05 08:07:05,521 [INFO] Fetching live display board
 2026-12-05 08:07:08,039 [INFO] Display board: {"Srinagar Wing": {"idle": true, "courts": [], "raw_status_rows": [], "messages": [{"id": "8", "text": "Immediate presence of Mr.  wasim gull GA is required in court"}]}, "Jammu Wing": {"idle": false, "courts": [{"court": "1", "item": "6", "coram": "HON'BLE THE CHIEF JUSTICE, HON'BLE MR.  JUSTICE WASIM SADIQ NARGAL"}, {"court": "4", "item": "44", "coram": "HON'BLE MR. JUSTICE RAJNESH OSWAL"}, {"court": "6", "item": "12", "coram": "HON'BLE MR. JUSTICE MA CHOWDHARY"}, {"court": "10", "item": "48", "coram": "HON'BLE MR.  JUSTICE RAJESH SEKHRI"}], "raw_status_rows": [], "messages": [{"id": "12", "text": "Presence of Mr. Arjun Chawla, Adv. is required as caveator in Item 171."}, {"id": "4", "text": "item no. 122 will be taken up immediately after break"}]}}
 2026-12-05 08:07:08,177 [INFO] Added 0 new match(es). Total saved: 222. Dashboard: /home/runner/work/Cause-List---Watcher/Cause-List---Watcher/causelist_dashboard.html
+2026-12-05 08:32:51,622 [INFO] Watching for: Syed Mohtasim, Syed Manzoor, Saqib Fayaz, Owais Ashraf
+2026-12-05 08:32:51,622 [INFO] Saved title searches: FAYAZ AHMAD PEERZADA, Syed iftikhar, Abdul Hamid dandroo, Tariq ahmad badder
+2026-12-05 08:32:51,623 [INFO] Fetching https://jkhighcourt.nic.in/causelistk.php
+2026-12-05 08:32:52,811 [INFO] Found 15 relevant causelist link(s) on the page (12 after filtering by list_types)
+2026-12-05 08:32:52,811 [INFO] Downloading Supplementary%20Cause%20List%20-%2005.12.2026.pdf (supplementary)
+2026-12-05 08:32:53,181 [INFO] Unchanged since last run, skipping re-parse: Supplementary%20Cause%20List%20-%2005.12.2026.pdf
+2026-12-05 08:32:53,181 [INFO] Downloading Supplementary%20Cause%20List%20-2-%2005.12.2026.pdf (supplementary)
+2026-12-05 08:32:53,431 [INFO] Unchanged since last run, skipping re-parse: Supplementary%20Cause%20List%20-2-%2005.12.2026.pdf
+2026-12-05 08:32:53,431 [INFO] Downloading Supplementary%20Cause%20List%20-3-%2005.12.2026.pdf (supplementary)
+2026-12-05 08:32:53,681 [INFO] Unchanged since last run, skipping re-parse: Supplementary%20Cause%20List%20-3-%2005.12.2026.pdf
+2026-12-05 08:32:53,682 [INFO] Downloading Supplementary%20Cause%20List%20-4-%2005.12.2026.pdf (supplementary)
+2026-12-05 08:32:53,932 [INFO] Unchanged since last run, skipping re-parse: Supplementary%20Cause%20List%20-4-%2005.12.2026.pdf
+2026-12-05 08:32:53,932 [INFO] Downloading causelist_30112026.pdf (daywise)
+2026-12-05 08:32:54,331 [INFO] Unchanged since last run, skipping re-parse: causelist_30112026.pdf
+2026-12-05 08:32:54,331 [INFO] Downloading causelist_01122026.pdf (daywise)
+2026-12-05 08:32:54,631 [INFO] Unchanged since last run, skipping re-parse: causelist_01122026.pdf
+2026-12-05 08:32:54,631 [INFO] Downloading causelist_02122026.pdf (daywise)
+2026-12-05 08:32:54,881 [INFO] Unchanged since last run, skipping re-parse: causelist_02122026.pdf
+2026-12-05 08:32:54,881 [INFO] Downloading causelist_03122026.pdf (daywise)
+2026-12-05 08:32:55,131 [INFO] Unchanged since last run, skipping re-parse: causelist_03122026.pdf
+2026-12-05 08:32:55,131 [INFO] Downloading causelist_04122026.pdf (daywise)
+2026-12-05 08:32:55,381 [INFO] Unchanged since last run, skipping re-parse: causelist_04122026.pdf
+2026-12-05 08:32:55,381 [INFO] Downloading causelist_05122026.pdf (daywise)
+2026-12-05 08:32:55,631 [INFO] Unchanged since last run, skipping re-parse: causelist_05122026.pdf
+2026-12-05 08:32:55,631 [INFO] Downloading entirelist_sgr.pdf (entire)
+2026-12-05 08:32:57,358 [INFO] Unchanged since last run, skipping re-parse: entirelist_sgr.pdf
+2026-12-05 08:32:57,358 [INFO] Downloading rjcourtsgr.pdf (registrar)
+2026-12-05 08:32:57,608 [INFO] Unchanged since last run, skipping re-parse: rjcourtsgr.pdf
+2026-12-05 08:32:57,613 [INFO] Fetching live display board
+2026-12-05 08:33:00,369 [INFO] Display board: {"Srinagar Wing": {"idle": true, "courts": [], "raw_status_rows": [], "messages": [{"id": "8", "text": "Immediate presence of Mr.  wasim gull GA is required in court"}]}, "Jammu Wing": {"idle": false, "courts": [{"court": "1", "item": "6", "coram": "HON'BLE THE CHIEF JUSTICE, HON'BLE MR.  JUSTICE WASIM SADIQ NARGAL"}, {"court": "4", "item": "44", "coram": "HON'BLE MR. JUSTICE RAJNESH OSWAL"}, {"court": "6", "item": "12", "coram": "HON'BLE MR. JUSTICE MA CHOWDHARY"}, {"court": "10", "item": "48", "coram": "HON'BLE MR.  JUSTICE RAJESH SEKHRI"}], "raw_status_rows": [], "messages": [{"id": "12", "text": "Presence of Mr. Arjun Chawla, Adv. is required as caveator in Item 171."}, {"id": "4", "text": "item no. 122 will be taken up immediately after break"}]}}
+2026-12-05 08:33:00,372 [INFO] Added 0 new match(es). Total saved: 222. Dashboard: /home/runner/work/Cause-List---Watcher/Cause-List---Watcher/causelist_dashboard.html
