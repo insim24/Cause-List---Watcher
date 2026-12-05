@@ -1845,5 +1845,23 @@
     "parser_version": "5-split-column-fix",
     "watch_key": "08212a749c4c7e33",
     "last_seen": "2026-12-05T08:07:01.919392"
+  },
+  "https://jkhighcourt.nic.in/upload/causelist/sgr/2026/Dec/weeklycauselist_07122026/causelist_07122026.pdf": {
+    "hash": "6b28f783d13860dd808e42e5ccee434eeb6f54299e3227e9e2e53570561d893c",
+    "parser_version": "5-split-column-fix",
+    "watch_key": "08212a749c4c7e33",
+    "last_seen": "2026-12-05T18:18:59.279001"
+  },
+  "https://jkhighcourt.nic.in/upload/causelist/sgr/2026/Dec/weeklycauselist_07122026/entirelist_sgr.pdf": {
+    "hash": "bcfbc1d079bfdc9e7cd069a6cd9dfb68d99cd1177df53c210f87e41bc843fe84",
+    "parser_version": "5-split-column-fix",
+    "watch_key": "08212a749c4c7e33",
+    "last_seen": "2026-12-05T18:19:05.493070"
+  },
+  "https://jkhighcourt.nic.in/upload/causelist/sgr/2026/Dec/weeklycauselist_07122026/rjcourtsgr.pdf": {
+    "hash": "fa0ff5a272c5ff2cbd09ea3b3e5465e4fd08035df4c81eda62356b8008f7619c",
+    "parser_version": "5-split-column-fix",
+    "watch_key": "08212a749c4c7e33",
+    "last_seen": "2026-12-05T18:19:22.074025"
   }
 }

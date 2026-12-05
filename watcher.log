@@ -9117,3 +9117,43 @@
 2026-12-05 14:01:17,354 [INFO] Fetching live display board
 2026-12-05 14:01:21,199 [INFO] Display board: {"Srinagar Wing": {"idle": false, "courts": [{"court": "5", "item": "60", "coram": "HON'BLE MR. JUSTICE SANJAY DHAR"}], "raw_status_rows": [], "messages": [{"id": "8", "text": "Immediate presence of GOVT ADVOCATES) is required in court"}]}, "Jammu Wing": {"idle": false, "courts": [{"court": "2", "item": "1", "coram": "HON'BLE MR. JUSTICE SANJEEV KUMAR, HON'BLE MR. JUSTICE SANJAY PARIHAR"}], "raw_status_rows": [], "messages": []}}
 2026-12-05 14:01:21,202 [INFO] Added 0 new match(es). Total saved: 222. Dashboard: /home/runner/work/Cause-List---Watcher/Cause-List---Watcher/causelist_dashboard.html
+2026-12-05 18:18:57,268 [INFO] Watching for: Syed Mohtasim, Syed Manzoor, Saqib Fayaz, Owais Ashraf
+2026-12-05 18:18:57,268 [INFO] Saved title searches: FAYAZ AHMAD PEERZADA, Syed iftikhar, Abdul Hamid dandroo, Tariq ahmad badder
+2026-12-05 18:18:57,269 [INFO] Fetching https://jkhighcourt.nic.in/causelistk.php
+2026-12-05 18:18:58,489 [INFO] Found 10 relevant causelist link(s) on the page (8 after filtering by list_types)
+2026-12-05 18:18:58,489 [INFO] Downloading Supplementary%20Cause%20List%20-%2007.12.2026.pdf (supplementary)
+2026-12-05 18:18:58,748 [WARNING] Could not download https://jkhighcourt.nic.in/upload/causelist/sgr/2026/Dec/weeklycauselist_30112026/Supplementary%20Cause%20List%20-%2007.12.2026.pdf: 404 Client Error: Not Found for url: https://jkhighcourt.nic.in/upload/causelist/sgr/2026/Dec/weeklycauselist_30112026/Supplementary%20Cause%20List%20-%2007.12.2026.pdf
+2026-12-05 18:18:58,748 [INFO] Downloading causelist_07122026.pdf (daywise)
+2026-12-05 18:19:02,928 [INFO] causelist_07122026.pdf: 502 case row(s) read, 3 potential match(es)
+2026-12-05 18:19:02,928 [INFO] Downloading causelist_08122026.pdf (daywise)
+2026-12-05 18:19:03,185 [WARNING] Could not download https://jkhighcourt.nic.in/upload/causelist/sgr/2026/Dec/weeklycauselist_08122026/causelist_08122026.pdf: 404 Client Error: Not Found for url: https://jkhighcourt.nic.in/upload/causelist/sgr/2026/Dec/weeklycauselist_08122026/causelist_08122026.pdf
+2026-12-05 18:19:03,186 [INFO] Downloading causelist_09122026.pdf (daywise)
+2026-12-05 18:19:03,443 [WARNING] Could not download https://jkhighcourt.nic.in/upload/causelist/sgr/2026/Dec/weeklycauselist_09122026/causelist_09122026.pdf: 404 Client Error: Not Found for url: https://jkhighcourt.nic.in/upload/causelist/sgr/2026/Dec/weeklycauselist_09122026/causelist_09122026.pdf
+2026-12-05 18:19:03,443 [INFO] Downloading causelist_10122026.pdf (daywise)
+2026-12-05 18:19:03,700 [WARNING] Could not download https://jkhighcourt.nic.in/upload/causelist/sgr/2026/Dec/weeklycauselist_10122026/causelist_10122026.pdf: 404 Client Error: Not Found for url: https://jkhighcourt.nic.in/upload/causelist/sgr/2026/Dec/weeklycauselist_10122026/causelist_10122026.pdf
+2026-12-05 18:19:03,701 [INFO] Downloading causelist_11122026.pdf (daywise)
+2026-12-05 18:19:03,957 [WARNING] Could not download https://jkhighcourt.nic.in/upload/causelist/sgr/2026/Dec/weeklycauselist_11122026/causelist_11122026.pdf: 404 Client Error: Not Found for url: https://jkhighcourt.nic.in/upload/causelist/sgr/2026/Dec/weeklycauselist_11122026/causelist_11122026.pdf
+2026-12-05 18:19:03,957 [INFO] Downloading entirelist_sgr.pdf (entire)
+2026-12-05 18:19:20,974 [INFO] entirelist_sgr.pdf: 1818 case row(s) read, 14 potential match(es)
+2026-12-05 18:19:20,974 [INFO] Downloading rjcourtsgr.pdf (registrar)
+2026-12-05 18:19:22,240 [INFO] rjcourtsgr.pdf: 25 case row(s) read, 0 potential match(es)
+2026-12-05 18:19:22,247 [INFO] Fetching live display board
+2026-12-05 18:19:26,076 [INFO] Display board: {"Srinagar Wing": {"idle": false, "courts": [{"court": "5", "item": "60", "coram": "HON'BLE MR. JUSTICE SANJAY DHAR"}], "raw_status_rows": [], "messages": [{"id": "8", "text": "Immediate presence of GOVT ADVOCATES) is required in court"}]}, "Jammu Wing": {"idle": false, "courts": [{"court": "2", "item": "1", "coram": "HON'BLE MR. JUSTICE SANJEEV KUMAR, HON'BLE MR. JUSTICE SANJAY PARIHAR"}], "raw_status_rows": [], "messages": []}}
+2026-12-05 18:19:26,078 [INFO] Added 14 new match(es). Total saved: 236. Dashboard: /home/runner/work/Cause-List---Watcher/Cause-List---Watcher/causelist_dashboard.html
+2026-12-05 18:19:26,078 [INFO]   -> [Syed Manzoor] 2026-12-07 | Court 3 | Sr 43 | SWP 2371/2011
+2026-12-05 18:19:26,079 [INFO]   -> [Syed Mohtasim, Saqib Fayaz] 2026-12-07 | Court 5 | Sr 80 | CrlM(1087/2026) IN CRM(M) 476/2026 DISPENSING CrlM(1088/2026)
+2026-12-05 18:19:26,079 [INFO]   -> [Syed Mohtasim, Syed Manzoor] 2026-12-07 | Court 7 | Sr 86 | WP(C) 1394/2024 CM(3769/2024)
+2026-12-05 18:19:26,079 [INFO]   -> [Syed Manzoor] 2026-12-07 | Court 3 | Sr 43 | SWP 2371/2011
+2026-12-05 18:19:26,079 [INFO]   -> [Syed Mohtasim, Saqib Fayaz] 2026-12-07 | Court 5 | Sr 80 | CrlM(1087/2026) IN CRM(M) 476/2026 DISPENSING CrlM(1088/2026)
+2026-12-05 18:19:26,079 [INFO]   -> [Syed Mohtasim, Syed Manzoor] 2026-12-07 | Court 7 | Sr 86 | WP(C) 1394/2024 CM(3769/2024)
+2026-12-05 18:19:26,079 [INFO]   -> [Syed Manzoor] 2026-12-08 | Court 7 | Sr 29 | CM(6454/2024) IN WP(C) 928/2023 INTERIM RELIEF CM(2171/2023) CM(2172/2023)
+2026-12-05 18:19:26,079 [INFO]   -> [Syed Mohtasim, Syed Manzoor, Saqib Fayaz] 2026-12-08 | Court 7 | Sr 70 | WP(C) 1860/2025 CM(3210/2026) CM(4907/2025)
+2026-12-05 18:19:26,079 [INFO]   -> [Syed Mohtasim, Owais Ashraf] 2026-12-09 | Court 2 | Sr 9 | CRM(M) 557/2022
+2026-12-05 18:19:26,079 [INFO]   -> [search: Syed iftikhar] 2026-12-09 | Court 3 | Sr 25 | SWP 1283/2016 IA(1/2016[01/2016]) CM(7734/2026) c/w i)SWP 2224/2014
+2026-12-05 18:19:26,079 [INFO]   -> [Owais Ashraf] 2026-12-09 | Court 3 | Sr 40 | CM(M) 355/2025 CM(5372/2025)
+2026-12-05 18:19:26,079 [INFO]   -> [Owais Ashraf] 2026-12-09 | Court 8 | Sr 41 | CCP(S) 372/2026 in[WP(C) 2232/2026]
+2026-12-05 18:19:26,079 [INFO]   -> [Syed Manzoor] 2026-12-10 | Court 2 | Sr 21 | LPASW 26/2019[LPA 42/2019]
+2026-12-05 18:19:26,079 [INFO]   -> [Syed Mohtasim] 2026-12-10 | Court 8 | Sr 19 | MA 86/2012 CM(8608/2026) c/w i)MA 85/2012 IA(1/2012[295/2012])
+2026-12-05 18:19:26,079 [INFO]   -> [Syed Mohtasim, Owais Ashraf] 2026-12-10 | Court 8 | Sr 35 | WP(C) 693/2024 CM(1853/2024)
+2026-12-05 18:19:26,079 [INFO]   -> [Syed Mohtasim, Saqib Fayaz, Owais Ashraf] 2026-12-11 | Court 5 | Sr 10 | CRM(M) 374/2022 CrlM(1069/2022) CrlM(2239/2026)
+2026-12-05 18:19:26,079 [INFO]   -> [Syed Mohtasim, Saqib Fayaz, Owais Ashraf] 2026-12-11 | Court 11 | Sr 28 | CRM(M) 156/2026 CrlM(365/2026)
