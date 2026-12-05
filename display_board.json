@@ -1,63 +1,37 @@
 {
   "Srinagar Wing": {
-    "idle": false,
-    "courts": [
-      {
-        "court": "2",
-        "item": "40",
-        "coram": "HON'BLE MR. JUSTICE SANJEEV KUMAR, HON'BLE MR. JUSTICE MOHD YOUSUF WANI"
-      },
-      {
-        "court": "3",
-        "item": "33",
-        "coram": "HON'BLE MS. JUSTICE SINDHU SHARMA"
-      },
-      {
-        "court": "5",
-        "item": "31",
-        "coram": "HON'BLE MR. JUSTICE SANJAY DHAR"
-      },
-      {
-        "court": "7",
-        "item": "4",
-        "coram": "HON'BLE MR. JUSTICE RAHUL BHARTI"
-      },
-      {
-        "court": "8",
-        "item": "11",
-        "coram": "HON'BLE MS. JUSTICE MOKSHA KHAJURIA KAZMI"
-      }
-    ],
+    "idle": true,
+    "courts": [],
     "raw_status_rows": [],
-    "messages": []
+    "messages": [
+      {
+        "id": "8",
+        "text": "Immediate presence of Mr.  wasim gull GA is required in court"
+      }
+    ]
   },
   "Jammu Wing": {
     "idle": false,
     "courts": [
       {
         "court": "1",
-        "item": "123",
+        "item": "6",
         "coram": "HON'BLE THE CHIEF JUSTICE, HON'BLE MR.  JUSTICE WASIM SADIQ NARGAL"
       },
       {
         "court": "4",
-        "item": "16",
+        "item": "44",
         "coram": "HON'BLE MR. JUSTICE RAJNESH OSWAL"
       },
       {
         "court": "6",
-        "item": "4",
+        "item": "12",
         "coram": "HON'BLE MR. JUSTICE MA CHOWDHARY"
       },
       {
         "court": "10",
-        "item": "25",
+        "item": "48",
         "coram": "HON'BLE MR.  JUSTICE RAJESH SEKHRI"
-      },
-      {
-        "court": "12",
-        "item": "2",
-        "coram": "HON'BLE MR. JUSTICE SANJAY PARIHAR"
       }
     ],
     "raw_status_rows": [],
