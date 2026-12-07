@@ -9182,3 +9182,28 @@
 2026-12-07 16:41:25,410 [INFO] Fetching live display board
 2026-12-07 16:41:28,653 [INFO] Display board: {"Srinagar Wing": {"idle": false, "courts": [{"court": "5", "item": "60", "coram": "HON'BLE MR. JUSTICE SANJAY DHAR"}], "raw_status_rows": [], "messages": [{"id": "13", "text": "cases listed for Ladakh bench are being taken up for consideration."}, {"id": "7", "text": "Immediate presence of MS SABREENA  is required in court"}]}, "Jammu Wing": {"idle": true, "courts": [], "raw_status_rows": [], "messages": [{"id": "1", "text": "Court stand adjourned"}]}}
 2026-12-07 16:41:28,656 [INFO] Added 0 new match(es). Total saved: 236. Dashboard: /home/runner/work/Cause-List---Watcher/Cause-List---Watcher/causelist_dashboard.html
+2026-12-07 23:09:56,757 [INFO] Watching for: Syed Mohtasim, Syed Manzoor, Saqib Fayaz, Owais Ashraf
+2026-12-07 23:09:56,757 [INFO] Saved title searches: FAYAZ AHMAD PEERZADA, Syed iftikhar, Abdul Hamid dandroo, Tariq ahmad badder
+2026-12-07 23:09:56,758 [INFO] Fetching https://jkhighcourt.nic.in/causelistk.php
+2026-12-07 23:09:57,873 [INFO] Found 11 relevant causelist link(s) on the page (9 after filtering by list_types)
+2026-12-07 23:09:57,873 [INFO] Downloading Supplementary%20Cause%20List%20-%2008.12.2026.pdf (supplementary)
+2026-12-07 23:09:58,238 [INFO] Unchanged since last run, skipping re-parse: Supplementary%20Cause%20List%20-%2008.12.2026.pdf
+2026-12-07 23:09:58,238 [INFO] Downloading Spl.Supplementary%20Cause%20List%20-%2008.12.2026.pdf (supplementary)
+2026-12-07 23:09:58,478 [INFO] Unchanged since last run, skipping re-parse: Spl.Supplementary%20Cause%20List%20-%2008.12.2026.pdf
+2026-12-07 23:09:58,478 [INFO] Downloading causelist_07122026.pdf (daywise)
+2026-12-07 23:09:58,838 [INFO] Unchanged since last run, skipping re-parse: causelist_07122026.pdf
+2026-12-07 23:09:58,838 [INFO] Downloading causelist_08122026.pdf (daywise)
+2026-12-07 23:09:59,077 [WARNING] Could not download https://jkhighcourt.nic.in/upload/causelist/sgr/2026/Dec/weeklycauselist_08122026/causelist_08122026.pdf: 404 Client Error: Not Found for url: https://jkhighcourt.nic.in/upload/causelist/sgr/2026/Dec/weeklycauselist_08122026/causelist_08122026.pdf
+2026-12-07 23:09:59,077 [INFO] Downloading causelist_09122026.pdf (daywise)
+2026-12-07 23:09:59,316 [WARNING] Could not download https://jkhighcourt.nic.in/upload/causelist/sgr/2026/Dec/weeklycauselist_09122026/causelist_09122026.pdf: 404 Client Error: Not Found for url: https://jkhighcourt.nic.in/upload/causelist/sgr/2026/Dec/weeklycauselist_09122026/causelist_09122026.pdf
+2026-12-07 23:09:59,317 [INFO] Downloading causelist_10122026.pdf (daywise)
+2026-12-07 23:09:59,556 [WARNING] Could not download https://jkhighcourt.nic.in/upload/causelist/sgr/2026/Dec/weeklycauselist_10122026/causelist_10122026.pdf: 404 Client Error: Not Found for url: https://jkhighcourt.nic.in/upload/causelist/sgr/2026/Dec/weeklycauselist_10122026/causelist_10122026.pdf
+2026-12-07 23:09:59,556 [INFO] Downloading causelist_11122026.pdf (daywise)
+2026-12-07 23:09:59,795 [WARNING] Could not download https://jkhighcourt.nic.in/upload/causelist/sgr/2026/Dec/weeklycauselist_11122026/causelist_11122026.pdf: 404 Client Error: Not Found for url: https://jkhighcourt.nic.in/upload/causelist/sgr/2026/Dec/weeklycauselist_11122026/causelist_11122026.pdf
+2026-12-07 23:09:59,796 [INFO] Downloading entirelist_sgr.pdf (entire)
+2026-12-07 23:10:01,215 [INFO] Unchanged since last run, skipping re-parse: entirelist_sgr.pdf
+2026-12-07 23:10:01,215 [INFO] Downloading rjcourtsgr.pdf (registrar)
+2026-12-07 23:10:01,454 [INFO] Unchanged since last run, skipping re-parse: rjcourtsgr.pdf
+2026-12-07 23:10:01,460 [INFO] Fetching live display board
+2026-12-07 23:10:02,871 [INFO] Display board: {"Srinagar Wing": {"idle": true, "courts": [], "raw_status_rows": [], "messages": [{"id": "13", "text": "cases listed for Ladakh bench are being taken up for consideration."}, {"id": "7", "text": "Immediate presence of MS SABREENA  is required in court"}]}, "Jammu Wing": {"idle": true, "courts": [], "raw_status_rows": [], "messages": [{"id": "1", "text": "Court stand adjourned"}]}}
+2026-12-07 23:10:02,873 [INFO] Added 0 new match(es). Total saved: 236. Dashboard: /home/runner/work/Cause-List---Watcher/Cause-List---Watcher/causelist_dashboard.html
