@@ -9157,3 +9157,28 @@
 2026-12-05 18:19:26,079 [INFO]   -> [Syed Mohtasim, Owais Ashraf] 2026-12-10 | Court 8 | Sr 35 | WP(C) 693/2024 CM(1853/2024)
 2026-12-05 18:19:26,079 [INFO]   -> [Syed Mohtasim, Saqib Fayaz, Owais Ashraf] 2026-12-11 | Court 5 | Sr 10 | CRM(M) 374/2022 CrlM(1069/2022) CrlM(2239/2026)
 2026-12-05 18:19:26,079 [INFO]   -> [Syed Mohtasim, Saqib Fayaz, Owais Ashraf] 2026-12-11 | Court 11 | Sr 28 | CRM(M) 156/2026 CrlM(365/2026)
+2026-12-07 16:41:20,050 [INFO] Watching for: Syed Mohtasim, Syed Manzoor, Saqib Fayaz, Owais Ashraf
+2026-12-07 16:41:20,050 [INFO] Saved title searches: FAYAZ AHMAD PEERZADA, Syed iftikhar, Abdul Hamid dandroo, Tariq ahmad badder
+2026-12-07 16:41:20,051 [INFO] Fetching https://jkhighcourt.nic.in/causelistk.php
+2026-12-07 16:41:21,251 [INFO] Found 11 relevant causelist link(s) on the page (9 after filtering by list_types)
+2026-12-07 16:41:21,251 [INFO] Downloading Supplementary%20Cause%20List%20-%2008.12.2026.pdf (supplementary)
+2026-12-07 16:41:22,072 [INFO] Supplementary%20Cause%20List%20-%2008.12.2026.pdf: 53 case row(s) read, 0 potential match(es)
+2026-12-07 16:41:22,073 [INFO] Downloading Spl.Supplementary%20Cause%20List%20-%2008.12.2026.pdf (supplementary)
+2026-12-07 16:41:22,341 [INFO] Spl.Supplementary%20Cause%20List%20-%2008.12.2026.pdf: 2 case row(s) read, 0 potential match(es)
+2026-12-07 16:41:22,341 [INFO] Downloading causelist_07122026.pdf (daywise)
+2026-12-07 16:41:22,692 [INFO] Unchanged since last run, skipping re-parse: causelist_07122026.pdf
+2026-12-07 16:41:22,692 [INFO] Downloading causelist_08122026.pdf (daywise)
+2026-12-07 16:41:22,940 [WARNING] Could not download https://jkhighcourt.nic.in/upload/causelist/sgr/2026/Dec/weeklycauselist_08122026/causelist_08122026.pdf: 404 Client Error: Not Found for url: https://jkhighcourt.nic.in/upload/causelist/sgr/2026/Dec/weeklycauselist_08122026/causelist_08122026.pdf
+2026-12-07 16:41:22,940 [INFO] Downloading causelist_09122026.pdf (daywise)
+2026-12-07 16:41:23,188 [WARNING] Could not download https://jkhighcourt.nic.in/upload/causelist/sgr/2026/Dec/weeklycauselist_09122026/causelist_09122026.pdf: 404 Client Error: Not Found for url: https://jkhighcourt.nic.in/upload/causelist/sgr/2026/Dec/weeklycauselist_09122026/causelist_09122026.pdf
+2026-12-07 16:41:23,188 [INFO] Downloading causelist_10122026.pdf (daywise)
+2026-12-07 16:41:23,446 [WARNING] Could not download https://jkhighcourt.nic.in/upload/causelist/sgr/2026/Dec/weeklycauselist_10122026/causelist_10122026.pdf: 404 Client Error: Not Found for url: https://jkhighcourt.nic.in/upload/causelist/sgr/2026/Dec/weeklycauselist_10122026/causelist_10122026.pdf
+2026-12-07 16:41:23,447 [INFO] Downloading causelist_11122026.pdf (daywise)
+2026-12-07 16:41:23,694 [WARNING] Could not download https://jkhighcourt.nic.in/upload/causelist/sgr/2026/Dec/weeklycauselist_11122026/causelist_11122026.pdf: 404 Client Error: Not Found for url: https://jkhighcourt.nic.in/upload/causelist/sgr/2026/Dec/weeklycauselist_11122026/causelist_11122026.pdf
+2026-12-07 16:41:23,694 [INFO] Downloading entirelist_sgr.pdf (entire)
+2026-12-07 16:41:25,156 [INFO] Unchanged since last run, skipping re-parse: entirelist_sgr.pdf
+2026-12-07 16:41:25,156 [INFO] Downloading rjcourtsgr.pdf (registrar)
+2026-12-07 16:41:25,403 [INFO] Unchanged since last run, skipping re-parse: rjcourtsgr.pdf
+2026-12-07 16:41:25,410 [INFO] Fetching live display board
+2026-12-07 16:41:28,653 [INFO] Display board: {"Srinagar Wing": {"idle": false, "courts": [{"court": "5", "item": "60", "coram": "HON'BLE MR. JUSTICE SANJAY DHAR"}], "raw_status_rows": [], "messages": [{"id": "13", "text": "cases listed for Ladakh bench are being taken up for consideration."}, {"id": "7", "text": "Immediate presence of MS SABREENA  is required in court"}]}, "Jammu Wing": {"idle": true, "courts": [], "raw_status_rows": [], "messages": [{"id": "1", "text": "Court stand adjourned"}]}}
+2026-12-07 16:41:28,656 [INFO] Added 0 new match(es). Total saved: 236. Dashboard: /home/runner/work/Cause-List---Watcher/Cause-List---Watcher/causelist_dashboard.html

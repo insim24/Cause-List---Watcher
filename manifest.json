@@ -1863,5 +1863,17 @@
     "parser_version": "5-split-column-fix",
     "watch_key": "08212a749c4c7e33",
     "last_seen": "2026-12-05T18:19:22.074025"
+  },
+  "https://jkhighcourt.nic.in/upload/causelist/sgr/2026/Dec/weeklycauselist_07122026/Supplementary%20Cause%20List%20-%2008.12.2026.pdf": {
+    "hash": "2282deb779d258e78740060260bbbe39b917089cfbba882ebde588dd966a9671",
+    "parser_version": "5-split-column-fix",
+    "watch_key": "08212a749c4c7e33",
+    "last_seen": "2026-12-07T16:41:21.643471"
+  },
+  "https://jkhighcourt.nic.in/upload/causelist/sgr/2026/Dec/weeklycauselist_07122026/Spl.Supplementary%20Cause%20List%20-%2008.12.2026.pdf": {
+    "hash": "7751e8d0898c6af4a6590a670edcb521c00f71d838add6424326e1576fabf52c",
+    "parser_version": "5-split-column-fix",
+    "watch_key": "08212a749c4c7e33",
+    "last_seen": "2026-12-07T16:41:22.320830"
   }
 }

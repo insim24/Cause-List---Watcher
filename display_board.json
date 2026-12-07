@@ -11,21 +11,24 @@
     "raw_status_rows": [],
     "messages": [
       {
-        "id": "8",
-        "text": "Immediate presence of GOVT ADVOCATES) is required in court"
+        "id": "13",
+        "text": "cases listed for Ladakh bench are being taken up for consideration."
+      },
+      {
+        "id": "7",
+        "text": "Immediate presence of MS SABREENA  is required in court"
       }
     ]
   },
   "Jammu Wing": {
-    "idle": false,
-    "courts": [
-      {
-        "court": "2",
-        "item": "1",
-        "coram": "HON'BLE MR. JUSTICE SANJEEV KUMAR, HON'BLE MR. JUSTICE SANJAY PARIHAR"
-      }
-    ],
+    "idle": true,
+    "courts": [],
     "raw_status_rows": [],
-    "messages": []
+    "messages": [
+      {
+        "id": "1",
+        "text": "Court stand adjourned"
+      }
+    ]
   }
 }
