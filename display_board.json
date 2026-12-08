@@ -1,18 +1,7 @@
 {
   "Srinagar Wing": {
-    "idle": false,
-    "courts": [
-      {
-        "court": "1",
-        "item": "2",
-        "coram": "HON'BLE THE CHIEF JUSTICE , HON'BLE MR. JUSTICE SANJAY PARIHAR"
-      },
-      {
-        "court": "7",
-        "item": "126",
-        "coram": "HON'BLE MR. JUSTICE RAHUL BHARTI"
-      }
-    ],
+    "idle": true,
+    "courts": [],
     "raw_status_rows": [],
     "messages": [
       {
@@ -26,14 +15,8 @@
     ]
   },
   "Jammu Wing": {
-    "idle": false,
-    "courts": [
-      {
-        "court": "6",
-        "item": "10",
-        "coram": "HON'BLE MR. JUSTICE MA CHOWDHARY"
-      }
-    ],
+    "idle": true,
+    "courts": [],
     "raw_status_rows": [],
     "messages": []
   }

@@ -9273,3 +9273,28 @@
 2026-12-08 16:15:46,204 [INFO] Fetching live display board
 2026-12-08 16:15:49,638 [INFO] Display board: {"Srinagar Wing": {"idle": false, "courts": [{"court": "1", "item": "2", "coram": "HON'BLE THE CHIEF JUSTICE , HON'BLE MR. JUSTICE SANJAY PARIHAR"}, {"court": "7", "item": "126", "coram": "HON'BLE MR. JUSTICE RAHUL BHARTI"}], "raw_status_rows": [], "messages": [{"id": "8", "text": "Mentioned matters are being taken up."}, {"id": "7", "text": "Immediate presence of Mr. ILYAS NAZIR WANI  is required in court"}]}, "Jammu Wing": {"idle": false, "courts": [{"court": "6", "item": "10", "coram": "HON'BLE MR. JUSTICE MA CHOWDHARY"}], "raw_status_rows": [], "messages": []}}
 2026-12-08 16:15:49,641 [INFO] Added 0 new match(es). Total saved: 237. Dashboard: /home/runner/work/Cause-List---Watcher/Cause-List---Watcher/causelist_dashboard.html
+2026-12-08 21:31:04,949 [INFO] Watching for: Syed Mohtasim, Syed Manzoor, Saqib Fayaz, Owais Ashraf
+2026-12-08 21:31:04,949 [INFO] Saved title searches: FAYAZ AHMAD PEERZADA, Syed iftikhar, Abdul Hamid dandroo, Tariq ahmad badder
+2026-12-08 21:31:04,950 [INFO] Fetching https://jkhighcourt.nic.in/causelistk.php
+2026-12-08 21:31:06,220 [INFO] Found 11 relevant causelist link(s) on the page (9 after filtering by list_types)
+2026-12-08 21:31:06,220 [INFO] Downloading Supplementary%20Cause%20List%20-%2009.12.2026.pdf (supplementary)
+2026-12-08 21:31:06,573 [INFO] Unchanged since last run, skipping re-parse: Supplementary%20Cause%20List%20-%2009.12.2026.pdf
+2026-12-08 21:31:06,573 [INFO] Downloading Spl.Supplementary%20Cause%20List%20-%2009.12.2026.pdf (supplementary)
+2026-12-08 21:31:06,850 [INFO] Unchanged since last run, skipping re-parse: Spl.Supplementary%20Cause%20List%20-%2009.12.2026.pdf
+2026-12-08 21:31:06,850 [INFO] Downloading causelist_07122026.pdf (daywise)
+2026-12-08 21:31:07,423 [INFO] Unchanged since last run, skipping re-parse: causelist_07122026.pdf
+2026-12-08 21:31:07,423 [INFO] Downloading causelist_08122026.pdf (daywise)
+2026-12-08 21:31:07,723 [INFO] Unchanged since last run, skipping re-parse: causelist_08122026.pdf
+2026-12-08 21:31:07,723 [INFO] Downloading causelist_09122026.pdf (daywise)
+2026-12-08 21:31:08,002 [INFO] Unchanged since last run, skipping re-parse: causelist_09122026.pdf
+2026-12-08 21:31:08,002 [INFO] Downloading causelist_10122026.pdf (daywise)
+2026-12-08 21:31:08,282 [INFO] Unchanged since last run, skipping re-parse: causelist_10122026.pdf
+2026-12-08 21:31:08,282 [INFO] Downloading causelist_11122026.pdf (daywise)
+2026-12-08 21:31:08,558 [INFO] Unchanged since last run, skipping re-parse: causelist_11122026.pdf
+2026-12-08 21:31:08,558 [INFO] Downloading entirelist_sgr.pdf (entire)
+2026-12-08 21:31:10,212 [INFO] Unchanged since last run, skipping re-parse: entirelist_sgr.pdf
+2026-12-08 21:31:10,212 [INFO] Downloading rjcourtsgr.pdf (registrar)
+2026-12-08 21:31:10,504 [INFO] Unchanged since last run, skipping re-parse: rjcourtsgr.pdf
+2026-12-08 21:31:10,510 [INFO] Fetching live display board
+2026-12-08 21:31:11,971 [INFO] Display board: {"Srinagar Wing": {"idle": true, "courts": [], "raw_status_rows": [], "messages": [{"id": "8", "text": "Mentioned matters are being taken up."}, {"id": "7", "text": "Immediate presence of Mr. ILYAS NAZIR WANI  is required in court"}]}, "Jammu Wing": {"idle": true, "courts": [], "raw_status_rows": [], "messages": []}}
+2026-12-08 21:31:11,974 [INFO] Added 0 new match(es). Total saved: 237. Dashboard: /home/runner/work/Cause-List---Watcher/Cause-List---Watcher/causelist_dashboard.html
