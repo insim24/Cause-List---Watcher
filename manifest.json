@@ -1875,5 +1875,41 @@
     "parser_version": "5-split-column-fix",
     "watch_key": "08212a749c4c7e33",
     "last_seen": "2026-12-07T16:41:22.320830"
+  },
+  "https://jkhighcourt.nic.in/upload/causelist/sgr/2026/Dec/weeklycauselist_07122026/Supplementary%20Cause%20List%20-1-%2008.12.2026.pdf": {
+    "hash": "15fcea7e8e7d0c8697770c310db4610af081accc44df841b76b9f4e4f2b8770f",
+    "parser_version": "5-split-column-fix",
+    "watch_key": "08212a749c4c7e33",
+    "last_seen": "2026-12-08T07:15:44.027846"
+  },
+  "https://jkhighcourt.nic.in/upload/causelist/sgr/2026/Dec/weeklycauselist_07122026/Supplementary%20Cause%20List%20-2-%2008.12.2026.pdf": {
+    "hash": "af9049382355f0a6707ce678f509eb5d8338405078cbc75e2a517ded0ec1cbc3",
+    "parser_version": "5-split-column-fix",
+    "watch_key": "08212a749c4c7e33",
+    "last_seen": "2026-12-08T07:15:44.344951"
+  },
+  "https://jkhighcourt.nic.in/upload/causelist/sgr/2026/Dec/weeklycauselist_07122026/causelist_08122026.pdf": {
+    "hash": "d9a7d9e089e9fcd314a7a037e53f9c597da3134fdf467efbc4ff5e9be4002e57",
+    "parser_version": "5-split-column-fix",
+    "watch_key": "08212a749c4c7e33",
+    "last_seen": "2026-12-08T07:15:45.329043"
+  },
+  "https://jkhighcourt.nic.in/upload/causelist/sgr/2026/Dec/weeklycauselist_07122026/causelist_09122026.pdf": {
+    "hash": "246ee27583b9b2b29fe548b588c532507236f0182a9a16c9f969775eacba9783",
+    "parser_version": "5-split-column-fix",
+    "watch_key": "08212a749c4c7e33",
+    "last_seen": "2026-12-08T07:15:48.657835"
+  },
+  "https://jkhighcourt.nic.in/upload/causelist/sgr/2026/Dec/weeklycauselist_07122026/causelist_10122026.pdf": {
+    "hash": "11d1c1dc8f4f94397563ac2381796141136eb6e358b5ea5b82095d41dbfd2f09",
+    "parser_version": "5-split-column-fix",
+    "watch_key": "08212a749c4c7e33",
+    "last_seen": "2026-12-08T07:15:51.137413"
+  },
+  "https://jkhighcourt.nic.in/upload/causelist/sgr/2026/Dec/weeklycauselist_07122026/causelist_11122026.pdf": {
+    "hash": "32088e51eacbce4bd65c951b6cbd7372bd13549f8c5e1abf38dccb75495bda8b",
+    "parser_version": "5-split-column-fix",
+    "watch_key": "08212a749c4c7e33",
+    "last_seen": "2026-12-08T07:15:54.488134"
   }
 }
