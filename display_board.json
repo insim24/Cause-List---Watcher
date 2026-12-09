@@ -3,16 +3,7 @@
     "idle": true,
     "courts": [],
     "raw_status_rows": [],
-    "messages": [
-      {
-        "id": "8",
-        "text": "Mentioned matters are being taken up."
-      },
-      {
-        "id": "7",
-        "text": "Immediate presence of Mr. ILYAS NAZIR WANI  is required in court"
-      }
-    ]
+    "messages": []
   },
   "Jammu Wing": {
     "idle": true,
