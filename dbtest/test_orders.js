@@ -158,6 +158,46 @@ const todayIsoStr = () => { const d = new Date(); return d.getFullYear() + '-' +
 const TODAY_CASE = { person: 'Syed Mohtasim', people: ['Syed Mohtasim'], court: '2', sr: '5', caseNo: 'WP(C) 7777/2026',
   caseName: 'TODAY PARTY Vs STATE', bench: 'HON\'BLE MR. JUSTICE Z', date: todayIsoStr(), source: 't', id: 'today-1' };
 
+test('wings: the same case number in Jammu and Srinagar is two cases, each with its own orders and tag', opt, async () => {
+  const hearing = (wing, name, id) => Object.assign({}, TODAY_CASE, { caseNo: 'WP(C) 4242/2026', caseName: name,
+    date: '2026-11-20', id }, wing ? { wing } : {});
+  const matches = MATCHES.concat([hearing(null, 'SRINAGAR PARTY Vs UT', 's'), hearing('Jammu', 'JAMMU PARTY Vs UT', 'j'),
+    Object.assign({}, TODAY_CASE, { caseNo: 'OWP 5/2020', caseName: 'LADAKH PARTY Vs UT', date: '2026-11-21', id: 'l', wing: 'Ladakh' })]);
+  const index = caseIndex();
+  index.cases['WP(C) 4242/2026'] = { status: 'linked', wing: 'Srinagar', parties: 'SRINAGAR PARTY vs UT', orders: [order(1, '2026-10-01')] };
+  index.cases['WP(C) 4242/2026 [Jammu]'] = { status: 'linked', wing: 'Jammu', parties: 'JAMMU PARTY vs UT',
+    orders: [order(1, '2026-09-01'), order(2, '2026-11-15')] };
+  const latest = Object.assign({}, LATEST, {
+    'WP(C) 4242/2026 [Jammu]': { wing: 'Jammu', date: '2026-11-15', no: 2, judge: 'J', pdf: 'orders/x.pdf', text: 'ORDER\nJammu order text.', no_text: false } });
+  const { doc, errors } = await load({ index, status: STATUS, latest, matches });
+  const sgr = row(doc, /SRINAGAR PARTY/), jmu = row(doc, /JAMMU PARTY/), ldk = row(doc, /LADAKH PARTY/);
+  assert.ok(sgr && jmu && sgr !== jmu, 'not merged into one row');
+  assert.strictEqual(sgr.querySelector('.wing-tag').textContent, 'Srinagar');
+  assert.strictEqual(jmu.querySelector('.wing-tag').textContent, 'Jammu');
+  assert.strictEqual(ldk.querySelector('.wing-tag').textContent, 'Ladakh');
+  assert.strictEqual(jmu.querySelector('.wing-tag').title, 'Jammu Wing');
+  assert.strictEqual(ldk.querySelector('.wing-tag').title, 'Ladakh Bench');
+  // each row has its own wing's orders
+  assert.match(jmu.cells[3].textContent, /15 Nov 2026 · No\. 2.*Jammu order text\..*All 2 orders/);
+  assert.match(sgr.cells[3].textContent, /1 Oct 2026 · No\. 1.*All 1 order\b/);
+  jmu.querySelector('[data-orders-case]').click();
+  await settle();
+  const panel = row(doc, /JAMMU PARTY/).nextElementSibling;
+  assert.ok(panel.classList.contains('case-detail'));
+  assert.match(panel.querySelector('.cd-meta').textContent, /^JammuWP\(C\) 4242\/2026Next date/);
+  // Court orders card: the wing tag, and the key without its "[Jammu]" suffix
+  const orderRows = [...doc.querySelectorAll('#ordersBody tr')].filter((r) => /4242/.test(r.textContent));
+  assert.ok(orderRows.some((r) => /^15 Nov 2026JammuWP\(C\) 4242\/2026JAMMU PARTY/.test(r.textContent)));
+  assert.ok(orderRows.every((r) => !/\[Jammu\]/.test(r.textContent)));
+  // searching by wing finds the case
+  doc.getElementById('searchBox').value = 'jammu wing';
+  doc.getElementById('searchBox').dispatchEvent(new doc.defaultView.Event('input'));
+  await settle();
+  assert.ok(row(doc, /JAMMU PARTY/));
+  assert.ok(!row(doc, /SRINAGAR PARTY/));
+  assert.deepStrictEqual(errors, []);
+});
+
 test('All Cases columns: Date, Case (name over number), Next Date, Order', opt, async () => {
   const { doc, errors } = await load({ index: caseIndex(), status: STATUS, latest: LATEST });
   assert.deepStrictEqual([...doc.querySelectorAll('#tableHead th')].map((th) => th.textContent.trim().replace(/\s*[▲▼◆]$/, '')),

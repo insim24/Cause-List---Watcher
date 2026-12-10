@@ -27,7 +27,10 @@ QRY = BASE + "/cases_qry/"
 CAPTCHA_IMG = BASE + "/securimage/securimage_show.php"
 
 STATE_CODE = "12"  # High Court of Jammu and Kashmir and Ladakh
-BENCH_CODES = {"jammu": "1", "srinagar": "2"}
+# The portal's own bench list (index_qry.php?action_code=fillHCBench,
+# state_code=12) is "1~Jammu Wing#3~Ladakh Wing#2~Srinagar Wing", checked
+# 2026-12-10. The court_code is also the case's court_complex_code.
+BENCH_CODES = {"jammu": "1", "srinagar": "2", "ladakh": "3"}
 
 UA = (
     "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "

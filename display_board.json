@@ -3,11 +3,26 @@
     "idle": true,
     "courts": [],
     "raw_status_rows": [],
-    "messages": []
+    "messages": [
+      {
+        "id": "5",
+        "text": "Immediate presence of Mr.  Mohsin Qadri SrAAG (advocate) is required in court"
+      },
+      {
+        "id": "13",
+        "text": "cases pertaining to ladakh bench will be taken up for consideration shortly."
+      }
+    ]
   },
   "Jammu Wing": {
-    "idle": true,
-    "courts": [],
+    "idle": false,
+    "courts": [
+      {
+        "court": "2",
+        "item": "1",
+        "coram": "HON'BLE MR. JUSTICE SANJEEV KUMAR, HON'BLE MR. JUSTICE SANJAY PARIHAR"
+      }
+    ],
     "raw_status_rows": [],
     "messages": []
   }

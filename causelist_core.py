@@ -1,5 +1,6 @@
 """
-Core parsing helpers for the J&K High Court (Srinagar Wing) causelist watcher.
+Core parsing helpers for the J&K High Court causelist watcher (Srinagar and
+Jammu Wings, and the Ladakh Bench).
 
 The real cause list PDFs are a genuine 4-column table (Sr. No. | Case No. |
 Case Name | Advocate), each column wrapping independently across lines, with
@@ -15,12 +16,23 @@ from urllib.parse import urljoin
 BASE = "https://jkhighcourt.nic.in"
 CAUSELIST_PAGE = BASE + "/causelistk.php"
 
+# (wing, cause list page). Each wing publishes its own lists; court numbers
+# repeat across them ("Court No. 3" sits in all three), so every entry
+# carries the wing it came from. The site is case-sensitive about upload
+# folder names (Ladakh's are "Dec", "nov", "Oct"): URLs are used exactly as
+# the page gives them, never re-cased.
+WINGS = (
+    ("Srinagar", BASE + "/causelistk.php"),
+    ("Jammu", BASE + "/causelistj.php"),
+    ("Ladakh", BASE + "/causelistl.php"),
+)
+
 # Bump this whenever extraction/parsing logic changes materially. The watcher
 # stores this alongside each file's hash in manifest.json, so a code update
 # forces re-parsing even of files whose content hasn't changed — otherwise a
 # PDF fetched once under old, buggy parsing logic would stay wrong forever,
 # since "unchanged since last run" would keep skipping it.
-PARSER_VERSION = "5-split-column-fix"
+PARSER_VERSION = "7-all-wings-jammu-courts"
 
 PRIMARY_CASE_RE = re.compile(r"[A-Za-z()/\s]{2,20}?\d{1,6}/\d{4}")
 
@@ -38,6 +50,15 @@ def primary_case_id(case_no):
 COURT_RE = re.compile(r"court\s*no\.?\s*[:\-]?\s*([0-9]{1,3}|[ivxlcdm]{1,6})\b", re.I)
 BENCH_RE = re.compile(r"^\W*hon'?ble\s+.*justice.*$", re.I)
 BENCH_TYPE_RE = re.compile(r"bench\s*no\.?\s*:?\s*([A-Za-z]{1,4}-[IVXLCDM0-9]+)", re.I)
+# Every court section starts with a "BENCH NO.:" line ("DB-I", "SB-II",
+# Jammu's "SPECIAL DB").
+SECTION_RE = re.compile(r"\bbench\s*no\.?\s*:", re.I)
+# Srinagar and Ladakh print "COURT NO.: 2" under the bench line and "COURT
+# NO. : 2 (14) 10/12/26" atop each later page. Jammu prints no court line on
+# a section's first page, only "Court - 1 (268) 10/12/26(Thursday)" atop
+# each continuation page, so a section that fits on one page never says
+# which court it is in.
+PAGE_COURT_RE = re.compile(r"^\s*court\s*-\s*(\d{1,3})\s*\(\s*\d+\s*\)", re.I)
 LIST_TYPE_RE = re.compile(r"(SUPPLEMENTARY[-\s]?\d*|REGULAR)\s*CAUSE\s?LIST", re.I)
 HEADER_DATE_RE = re.compile(r"CAUSE\s?LIST\s+FOR\s+\w+\s*\(\s*(\d{1,2})[.\-/](\d{1,2})[.\-/](\d{4})", re.I)
 DATE_RE = re.compile(r"(\d{1,2})[.\-/](\d{1,2})[.\-/](\d{4})")
@@ -54,33 +75,59 @@ def normalize_href(href):
     return urljoin(BASE + "/", href.lstrip("/"))
 
 
+# Day-wise file names: "causelist_07122026.pdf", and on the Ladakh page also
+# "causelistl_16112026.pdf".
+DAYWISE_FILE_RE = re.compile(r"causelistl?_(\d{2})(\d{2})(\d{4})\.pdf$")
+# Dates in link text, which is typed by hand: "Dated:- 07-12-2026",
+# "Cause List - 11.12.2026", and Ladakh's "Dated:- 10 -12-2026".
+LINK_DATE_RE = re.compile(r"(\d{1,2})\s*[.\-/]\s*(\d{1,2})\s*[.\-/]\s*(\d{4})")
+
+
 def classify_link(href, text):
-    low = href.lower()
-    if "entirelist" in low:
+    """(type, ISO date or "") for a cause list link. The three wings name
+    their files differently, so the link text is checked as well:
+
+      entire        Srinagar "entirelist_sgr.pdf", Ladakh "entirelist_ldk.pdf" /
+                    "entirelist_ladakh.pdf", Jammu just "entire.pdf"
+      registrar     "rjcourtsgr.pdf", "rjcourt.pdf" (Ladakh has none)
+      supplementary Jammu's and Ladakh's file names ("supp1_11122026.pdf",
+                    "sup3a_...", "1 TO 1 Court_13 SUP_10Dec26.pdf") don't
+                    say so; their link text ("Supplementary Causelist
+                    Dated:- ...") does
+      daywise       "causelist_DDMMYYYY.pdf" / "causelistl_DDMMYYYY.pdf", or
+                    any other file linked as "Causelist Dated:- ..." (Ladakh's
+                    "DB Causelist 19-11-2026.pdf", "... ADVANCE_19Nov26.pdf")
+    """
+    low = href.replace("\\", "/").lower()
+    name = low.rsplit("/", 1)[-1]
+    ltext = text.lower()
+    day = DAYWISE_FILE_RE.search(name)
+    if "entirelist" in name or name == "entire.pdf":
         kind = "entire"
-    elif "rjcourt" in low:
+    elif "rjcourt" in name:
         kind = "registrar"
-    elif "supplementary" in low or "supplementary" in text.lower():
+    elif "supplementary" in name or "supplementary" in ltext:
         kind = "supplementary"
-    elif re.search(r"causelist_\d{8}\.pdf", low):
+    elif day or re.match(r"cause\s?list\s+dated", ltext):
         kind = "daywise"
     else:
         kind = "other"
 
     date_guess = ""
-    m = re.search(r"causelist_(\d{2})(\d{2})(\d{4})\.pdf", low)
-    if m:
-        date_guess = f"{m.group(3)}-{m.group(2)}-{m.group(1)}"
+    if day:
+        date_guess = f"{day.group(3)}-{day.group(2)}-{day.group(1)}"
     else:
-        m2 = DATE_RE.search(text)
+        m2 = LINK_DATE_RE.search(text)
         if m2:
             dd, mm, yyyy = m2.group(1).zfill(2), m2.group(2).zfill(2), m2.group(3)
-            date_guess = f"{yyyy}-{mm}-{dd}"
+            if 1 <= int(mm) <= 12 and 1 <= int(dd) <= 31:
+                date_guess = f"{yyyy}-{mm}-{dd}"
     return kind, date_guess
 
 
 def find_causelist_links(html):
-    """Extract cause-list PDF links from the causelistk.php page HTML."""
+    """Extract cause-list PDF links from a wing's cause list page HTML
+    (causelistk.php / causelistj.php / causelistl.php)."""
     from bs4 import BeautifulSoup
 
     soup = BeautifulSoup(html, "html.parser")
@@ -192,6 +239,18 @@ def _classify_word(x0, thresholds):
 # ---------------------------------------------------------------------------
 
 def _update_header_state(text, current):
+    if SECTION_RE.search(text):
+        current["section"] += 1
+        if current["courtFromPage"]:
+            current["court"] = ""   # a Jammu section's court is only known from its next page
+            current["courtFromPage"] = False
+        btm = BENCH_TYPE_RE.search(text)
+        current["benchType"] = btm.group(1).upper() if btm else ""   # never the previous section's
+    pm = PAGE_COURT_RE.match(text)
+    if pm:
+        current["court"] = pm.group(1)   # same section and judge, so the bench is kept
+        current["courtFromPage"] = True
+        return
     cm = COURT_RE.search(text)
     if cm:
         new_court = cm.group(1)
@@ -262,6 +321,27 @@ def _classify_word(x0, thresholds):
     return labels[idx]
 
 
+def _fill_courts(entries):
+    """Rows read before a Jammu section revealed its court (on its second
+    page) get it from the rows after; a section with no second page gets the
+    court its bench sat in elsewhere in the same PDF, when that is one court
+    only. Otherwise the court stays blank rather than guessed."""
+    by_section, by_bench = {}, {}
+    for e in entries:
+        if e["court"]:
+            by_section.setdefault(e["_section"], e["court"])
+            if e["benchType"]:
+                by_bench.setdefault((e["date"], e["benchType"]), set()).add(e["court"])
+    for e in entries:
+        if not e["court"]:
+            court = by_section.get(e["_section"])
+            if not court:
+                courts = by_bench.get((e["date"], e["benchType"])) if e["benchType"] else None
+                court = next(iter(courts)) if courts and len(courts) == 1 else ""
+            e["court"] = court
+    return entries
+
+
 def _finalize_entry(e):
     for k in ("caseNo", "caseName", "advocate"):
         e[k] = re.sub(r"\s+", " ", e[k]).strip()
@@ -269,7 +349,7 @@ def _finalize_entry(e):
     return e
 
 
-def extract_entries_from_pdf(path, fallback_date=""):
+def extract_entries_from_pdf(path, fallback_date="", wing=""):
     """Returns every case-table row found in the PDF (not yet filtered to
     any particular person), each tagged with the court/bench/date active on
     its page. This intentionally extracts everyone's cases, not just yours —
@@ -278,7 +358,8 @@ def extract_entries_from_pdf(path, fallback_date=""):
     Column positions are learned once from the whole document (they're a
     fixed template), and entries accumulate across page breaks rather than
     resetting per page, since a single case entry can run onto the next
-    page in these lists."""
+    page in these lists. `wing` (Srinagar / Jammu / Ladakh) is the page the
+    PDF was linked from, recorded on every entry."""
     import pdfplumber
 
     all_lines = []
@@ -296,7 +377,8 @@ def extract_entries_from_pdf(path, fallback_date=""):
     if thresholds is None:
         return []
 
-    current = {"court": "", "bench": "", "benchType": "", "listType": "Regular", "date": fallback_date}
+    current = {"court": "", "bench": "", "benchType": "", "listType": "Regular", "date": fallback_date,
+               "section": 0, "courtFromPage": False}
     entries = []
     cur = None
 
@@ -317,6 +399,8 @@ def extract_entries_from_pdf(path, fallback_date=""):
                 "court": current["court"], "bench": current["bench"],
                 "benchType": current["benchType"], "listType": current["listType"],
                 "date": current["date"] or fallback_date,
+                "wing": wing,
+                "_section": current["section"],
             }
             rest = lw[1:]
         else:
@@ -337,6 +421,9 @@ def extract_entries_from_pdf(path, fallback_date=""):
 
     if cur:
         entries.append(_finalize_entry(cur))
+    _fill_courts(entries)
+    for e in entries:
+        del e["_section"]
     return entries
 
 
@@ -385,6 +472,7 @@ def match_people(entries, people, source_name="", titles=()):
             "people": matched,
             "titles": hit_titles,
             "matchedBy": (["advocate"] if matched else []) + (["search"] if hit_titles else []),
+            "wing": e.get("wing", ""),
             "court": e.get("court", ""),
             "sr": e.get("sr", ""),
             "bench": e.get("bench", ""),

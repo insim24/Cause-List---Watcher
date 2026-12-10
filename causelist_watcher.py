@@ -2,9 +2,10 @@
 """
 causelist_watcher.py
 
-Checks the J&K High Court (Srinagar Wing) causelist page for PDFs, downloads
-the ones you've asked for (day-wise / entire / registrar / supplementary),
-searches them for your name, and keeps a running local record + dashboard.
+Checks the J&K High Court's cause list pages -- Srinagar Wing, Jammu Wing and
+the Ladakh Bench -- for PDFs, downloads the ones you've asked for (day-wise /
+entire / registrar / supplementary), searches them for your name, and keeps a
+running local record + dashboard. Every case found is tagged with its wing.
 
 Usage:
     python causelist_watcher.py            # normal run
@@ -21,15 +22,16 @@ import hashlib
 import json
 import logging
 import os
+import re
 import sys
 import time
-from datetime import datetime
+from datetime import datetime, timezone
 
 import requests
 
 from causelist_core import (
-    CAUSELIST_PAGE,
     PARSER_VERSION,
+    WINGS,
     build_people,
     build_title_watches,
     extract_entries_from_pdf,
@@ -43,12 +45,15 @@ from display_board import fetch_display_board
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 DOWNLOAD_DIR = os.path.join(HERE, "downloads")
+RUN_STATUS_FILE = os.path.join(HERE, "run_status.json")
 CERTS_DIR = os.path.join(HERE, "certs")   # extra trusted roots for the court sites (see court_ca_bundle)
 DATA_FILE = os.path.join(HERE, "cases_auto.json")
 MANIFEST_FILE = os.path.join(HERE, "manifest.json")
 DASHBOARD_FILE = os.path.join(HERE, "causelist_dashboard.html")
 DISPLAY_BOARD_FILE = os.path.join(HERE, "display_board.json")
 LOG_FILE = os.path.join(HERE, "watcher.log")
+# seconds; overridable so tests needn't wait
+RETRY_BACKOFF = float(os.environ.get("CAUSELIST_RETRY_BACKOFF", "5"))
 CONFIG_FILE = os.path.join(HERE, "config.json")
 # Ad-hoc case-title searches, written by the dashboard's Search button.
 TITLE_WATCH_FILE = os.path.join(HERE, "title_watches.json")
@@ -61,7 +66,7 @@ HEADERS = {
     "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
     "Accept-Language": "en-US,en;q=0.9",
 }
-PDF_HEADERS = dict(HEADERS, **{"Accept": "application/pdf,*/*", "Referer": CAUSELIST_PAGE})
+PDF_HEADERS = dict(HEADERS, **{"Accept": "application/pdf,*/*"})
 
 
 def setup_logging():
@@ -107,14 +112,89 @@ def load_config():
     return cfg
 
 
-def fetch_page(session):
-    resp = session.get(CAUSELIST_PAGE, headers=HEADERS, timeout=30)
+class RunProblem(Exception):
+    """Something unexpected that needs a code fix (the run fails, and the
+    auto-fix workflow picks it up). `kind` is shown on the dashboard."""
+
+    def __init__(self, kind, message):
+        super().__init__(message)
+        self.kind = kind
+        self.message = message
+
+
+def is_transient(e):
+    """The court site being down, slow or overloaded: worth retrying later,
+    not a bug. A rejected certificate is never transient."""
+    if isinstance(e, requests.exceptions.SSLError):
+        return False
+    if isinstance(e, requests.exceptions.HTTPError):
+        return e.response is not None and (e.response.status_code >= 500 or e.response.status_code == 429)
+    return isinstance(e, (requests.exceptions.ConnectionError, requests.exceptions.Timeout))
+
+
+def make_session():
+    """A session that retries brief network failures and 5xx/429 replies
+    (pausing 0s, then RETRY_BACKOFF*2, *4... between tries) but not
+    certificate errors, which waiting doesn't fix."""
+    from requests.adapters import HTTPAdapter
+    from urllib3.util.retry import Retry
+
+    retry = Retry(
+        total=4, connect=3, read=3, status=3, other=0,
+        backoff_factor=RETRY_BACKOFF,
+        status_forcelist=(429, 500, 502, 503, 504),
+        allowed_methods=frozenset({"GET"}),
+        raise_on_status=False,
+    )
+    session = requests.Session()
+    session.verify = court_ca_bundle()
+    adapter = HTTPAdapter(max_retries=retry)
+    session.mount("https://", adapter)
+    session.mount("http://", adapter)
+    return session
+
+
+def write_status(ok, problem=None, warnings=()):
+    """run_status.json: how the last run went, for the dashboard."""
+    prev = load_json(RUN_STATUS_FILE, {})
+    now = datetime.now(timezone.utc).isoformat(timespec="seconds")
+    save_json(RUN_STATUS_FILE, {
+        "last_run": now,
+        "ok": ok,
+        "last_success": now if ok else prev.get("last_success"),
+        "problem": {"kind": problem.kind, "message": problem.message} if problem else None,
+        "warnings": list(warnings),
+    })
+
+
+def fetch_page(session, page_url):
+    resp = session.get(page_url, headers=HEADERS, timeout=30)
     resp.raise_for_status()
     return resp.text
 
 
-def download_pdf(session, url, dest_path):
-    resp = session.get(url, headers=PDF_HEADERS, timeout=60)
+def local_pdf_path(wing, url):
+    """Where a wing's PDF is kept: downloads/<wing>/ plus the site's own
+    folders under upload/causelist/<wing code>/. File names repeat across
+    wings (Jammu and Srinagar both publish causelist_01122026.pdf) and even
+    within one (Ladakh's nov/ and Oct/ folders both hold entirelist_ldk.pdf),
+    so the bare file name isn't enough to keep them apart."""
+    from urllib.parse import unquote, urlparse
+
+    parts = [p for p in unquote(urlparse(url).path).split("/") if p]
+    low = [p.lower() for p in parts]
+    if "causelist" in low and low.index("causelist") + 2 < len(parts):
+        parts = parts[low.index("causelist") + 2:]   # drop upload/causelist/<sgr|jmu|ldk>
+    else:
+        parts = parts[-1:]
+    safe = [re.sub(r'[<>:"|?*\x00-\x1f]', "_", p).strip(" .") or "_" for p in parts]
+    return os.path.join(DOWNLOAD_DIR, wing, *safe)
+
+
+def download_pdf(session, url, dest_path, referer=None):
+    os.makedirs(os.path.dirname(dest_path), exist_ok=True)
+    headers = dict(PDF_HEADERS, Referer=referer) if referer else PDF_HEADERS
+    resp = session.get(url, headers=headers, timeout=60)
     resp.raise_for_status()
     content_type = resp.headers.get("Content-Type", "")
     if "pdf" not in content_type.lower() and resp.content[:4] != b"%PDF":
@@ -174,9 +254,11 @@ def watch_key(people, titles):
 
 
 def merge_matches(existing, new_results):
-    """Dedup key is (date, court, normalized primary case id) — NOT the raw
-    sr/caseNo strings, since those can vary slightly between the daywise and
-    entire-causelist PDFs for the exact same case. When the same case is
+    """Dedup key is (wing, date, court, normalized primary case id) — NOT the
+    raw sr/caseNo strings, since those can vary slightly between the daywise
+    and entire-causelist PDFs for the exact same case. The wing is part of
+    it because court numbers repeat across wings: "Court No. 3" on the same
+    day in Jammu and in Srinagar are different hearings. When the same case is
     seen again (whether from a different tracked person or a different
     source PDF), its 'people' list is merged rather than creating a
     duplicate row — this is what actually fixes cases appearing multiple
@@ -184,9 +266,11 @@ def merge_matches(existing, new_results):
     for item in existing:
         if "people" not in item:  # migrate pre-grouping saved data
             item["people"] = [item["person"]] if item.get("person") else []
+        if not item.get("wing"):  # saved before Jammu/Ladakh were read: all Srinagar
+            item["wing"] = "Srinagar"
 
     def key(r):
-        return (r.get("date"), r.get("court"), primary_case_id(r.get("caseNo")))
+        return (r.get("wing") or "Srinagar", r.get("date"), r.get("court"), primary_case_id(r.get("caseNo")))
 
     def absorb(target, r):
         merged = list(target.get("people", []))
@@ -247,64 +331,114 @@ def run(dry_run=False):
         logging.info("Saved title searches: %s", ", ".join(titles))
     wkey = watch_key(people, titles)
 
-    session = requests.Session()
-    session.verify = court_ca_bundle()
-    logging.info("Fetching %s", CAUSELIST_PAGE)
-    try:
-        html = fetch_page(session)
-    except Exception as e:
-        logging.error("Could not reach the causelist page: %s", e)
-        logging.error(
-            "The site may be temporarily down, or blocking automated requests. "
-            "Try again later, or download the PDF by hand and use the upload app instead."
-        )
-        sys.exit(2)
-
-    links = find_causelist_links(html)
-    wanted = [l for l in links if l["type"] in cfg["list_types"]]
-    logging.info(
-        "Found %d relevant causelist link(s) on the page (%d after filtering by list_types)",
-        len(links),
-        len(wanted),
-    )
-
-    new_results_total = []
-    for link in wanted:
-        fname = os.path.basename(link["url"].split("?")[0])
-        dest = os.path.join(DOWNLOAD_DIR, fname)
+    session = make_session()
+    warnings = []
+    pages = []          # (wing, page url, links) for each wing whose page loaded
+    unreachable = []
+    for wing, page_url in WINGS:
+        logging.info("Fetching %s (%s)", page_url, wing)
         try:
-            logging.info("Downloading %s (%s)", fname, link["type"])
-            file_hash = download_pdf(session, link["url"], dest)
+            html = fetch_page(session, page_url)
+        except Exception as e:
+            if not is_transient(e):
+                kind = "certificate" if isinstance(e, requests.exceptions.SSLError) else "site_error"
+                raise RunProblem(kind, f"Could not load the {wing} cause list page: {e}")
+            logging.warning("%s cause list page unreachable after retries: %s", wing, e)
+            unreachable.append(e)
+            warnings.append(f"The {wing} cause list page didn't respond")
+            continue
+        links = find_causelist_links(html)
+        if not links:
+            raise RunProblem("no_links", f"The {wing} cause list page loaded but had no cause list links on it; "
+                                         "the site's layout may have changed.")
+        pages.append((wing, page_url, links))
+
+    if not pages:
+        # The site is down or overloaded even after retries: a known, temporary
+        # state. Keep the last good data, still refresh the live board, and let
+        # the next scheduled run try again.
+        logging.warning("Court site unreachable after retries, keeping the last good data: %s", unreachable[0])
+        problem = RunProblem("site_unreachable", f"The cause list site didn't respond: {unreachable[0]}")
+        if not dry_run:
+            refresh_board_and_dashboard(session, matches, people_label)
+            write_status(False, problem)
+        return
+
+    wanted = []
+    for wing, page_url, links in pages:
+        mine = [dict(l, wing=wing, page=page_url) for l in links if l["type"] in cfg["list_types"]]
+        logging.info("%s: found %d causelist link(s) on the page (%d after filtering by list_types)",
+                     wing, len(links), len(mine))
+        wanted.extend(mine)
+
+    stats = {wing: {"pdfs": 0, "parsed": 0, "rows": 0, "matches": 0} for wing, _, _ in pages}
+    new_results_total = []
+    download_errors = []
+    parsed = 0
+    rows_read = 0
+    for link in wanted:
+        wing = link["wing"]
+        fname = os.path.basename(link["url"].split("?")[0])
+        dest = local_pdf_path(wing, link["url"])
+        stats[wing]["pdfs"] += 1
+        try:
+            logging.info("Downloading %s: %s (%s)", wing, fname, link["type"])
+            file_hash = download_pdf(session, link["url"], dest, referer=link["page"])
         except Exception as e:
             logging.warning("Could not download %s: %s", link["url"], e)
+            download_errors.append(e)
+            warnings.append(f"Couldn't download {wing} {fname}")
             continue
 
         prev = manifest.get(link["url"])
         if (prev and prev.get("hash") == file_hash and prev.get("parser_version") == PARSER_VERSION
                 and prev.get("watch_key") == wkey):
-            logging.info("Unchanged since last run, skipping re-parse: %s", fname)
+            logging.info("Unchanged since last run, skipping re-parse: %s %s", wing, fname)
             continue
         manifest[link["url"]] = {
             "hash": file_hash,
             "parser_version": PARSER_VERSION,
             "watch_key": wkey,
+            "wing": wing,
             "last_seen": datetime.now().isoformat(),
         }
 
         try:
             date_guess = link.get("date") or guess_date_from_filename(fname)
-            entries = extract_entries_from_pdf(dest, fallback_date=date_guess)
+            entries = extract_entries_from_pdf(dest, fallback_date=date_guess, wing=wing)
         except Exception as e:
-            logging.warning("Could not read text from %s: %s (may be a scanned/image PDF)", fname, e)
+            logging.warning("Could not read text from %s %s: %s (may be a scanned/image PDF)", wing, fname, e)
+            warnings.append(f"Couldn't read {wing} {fname}")
             continue
+        parsed += 1
+        rows_read += len(entries)
+        stats[wing]["parsed"] += 1
+        stats[wing]["rows"] += len(entries)
 
         if not entries:
-            logging.info("No case entries found in %s (empty, scanned, or an unrecognized layout) — skipping", fname)
+            logging.info("No case entries found in %s %s (empty, scanned, or an unrecognized layout) — skipping", wing, fname)
             continue
 
         results = match_people(entries, people, fname, titles)
-        logging.info("%s: %d case row(s) read, %d potential match(es)", fname, len(entries), len(results))
+        stats[wing]["matches"] += len(results)
+        logging.info("%s %s: %d case row(s) read, %d potential match(es)", wing, fname, len(entries), len(results))
         new_results_total.extend(results)
+
+    for wing, st in stats.items():
+        logging.info("%s: %d PDF(s), %d parsed, %d case row(s) read, %d match(es)",
+                     wing, st["pdfs"], st["parsed"], st["rows"], st["matches"])
+
+    if wanted and len(download_errors) == len(wanted):
+        if not all(is_transient(e) for e in download_errors):
+            raise RunProblem("downloads_failed", f"None of the {len(wanted)} cause list PDFs could be downloaded: {download_errors[0]}")
+        logging.warning("Every PDF download failed (site unreachable), keeping the last good data")
+        if not dry_run:
+            refresh_board_and_dashboard(session, matches, people_label)
+            write_status(False, RunProblem("site_unreachable", f"The cause list PDFs couldn't be downloaded: {download_errors[0]}"))
+        return
+    if parsed >= 2 and rows_read == 0:
+        raise RunProblem("nothing_parsed", f"Read {parsed} cause list PDFs but found no case rows in any of them; "
+                                           "the PDF layout may have changed.")
 
     if dry_run:
         logging.info("Dry run — nothing saved. Would have added up to %d match(es).", len(new_results_total))
@@ -316,7 +450,19 @@ def run(dry_run=False):
     matches, added = merge_matches(matches, new_results_total)
     save_json(DATA_FILE, matches)
     save_json(MANIFEST_FILE, manifest)
+    refresh_board_and_dashboard(session, matches, people_label)
+    write_status(True, warnings=warnings)
 
+    logging.info("Added %d new match(es). Total saved: %d. Dashboard: %s", added, len(matches), DASHBOARD_FILE)
+    for r in new_results_total:
+        logging.info(
+            "  -> [%s] %s | %s | Court %s | Sr %s | %s",
+            r.get("person") or ("search: " + ", ".join(r.get("titles", []))), r.get("date"), r.get("wing"),
+            r.get("court"), r.get("sr"), r.get("caseNo"),
+        )
+
+
+def refresh_board_and_dashboard(session, matches, people_label):
     board = None
     try:
         logging.info("Fetching live display board")
@@ -336,16 +482,28 @@ def run(dry_run=False):
     with open(DASHBOARD_FILE, "w", encoding="utf-8") as f:
         f.write(dashboard_html)
 
-    logging.info("Added %d new match(es). Total saved: %d. Dashboard: %s", added, len(matches), DASHBOARD_FILE)
-    for r in new_results_total:
-        logging.info(
-            "  -> [%s] %s | Court %s | Sr %s | %s",
-            r.get("person") or ("search: " + ", ".join(r.get("titles", []))), r.get("date"), r.get("court"), r.get("sr"), r.get("caseNo"),
-        )
+
+def main(argv=None):
+    """Exit code 0: data is current, or the site was only unreachable
+    (handled: last good data kept, next run retries). 1: something
+    unexpected that needs fixing (the auto-fix workflow picks these up)."""
+    parser = argparse.ArgumentParser(description="Check the J&K High Court cause lists (Srinagar, Jammu, Ladakh) for your cases.")
+    parser.add_argument("--dry-run", action="store_true", help="Fetch and parse but don't save or update the dashboard")
+    args = parser.parse_args(argv)
+    try:
+        run(dry_run=args.dry_run)
+    except RunProblem as p:
+        logging.error("%s", p.message)
+        if not args.dry_run:
+            write_status(False, p)
+        return 1
+    except Exception as e:
+        logging.exception("Unexpected error")
+        if not args.dry_run:
+            write_status(False, RunProblem("crash", f"{type(e).__name__}: {e}"))
+        return 1
+    return 0
 
 
 if __name__ == "__main__":
-    parser = argparse.ArgumentParser(description="Check the J&K High Court (Srinagar) causelist for your cases.")
-    parser.add_argument("--dry-run", action="store_true", help="Fetch and parse but don't save or update the dashboard")
-    args = parser.parse_args()
-    run(dry_run=args.dry_run)
+    sys.exit(main())

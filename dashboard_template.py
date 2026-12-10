@@ -147,6 +147,11 @@ TEMPLATE = """<!DOCTYPE html>
     padding:0 5px;border-radius:50%;}}
   .title-watch button:hover,.title-watch button:focus-visible{{background:var(--brass-line);outline:none;}}
   .title-watch-note{{font-size:11px;color:var(--parchment-faint);}}
+  /* which wing/bench a case is listed in: court numbers repeat across them */
+  .wing-tag{{display:inline-block;font-family:var(--font-mono);font-size:9.5px;letter-spacing:.5px;text-transform:uppercase;
+    padding:1px 6px;border-radius:4px;border:1px solid var(--line);color:var(--parchment-dim);background:var(--ink-700);
+    vertical-align:middle;white-space:nowrap;margin-right:6px;}}
+  .case-wing{{margin-top:4px;}}
   .found-by{{display:inline-block;font-family:var(--font-mono);font-size:9.5px;letter-spacing:.5px;text-transform:uppercase;
     padding:1px 6px;border-radius:4px;border:1px solid var(--brass-line);color:var(--brass);background:var(--brass-soft);
     vertical-align:middle;white-space:nowrap;}}
@@ -737,6 +742,7 @@ function docketHtml(e){{
   var caseNameLine = e.caseName ? '<div style="margin-bottom:8px;font-size:13px">'+esc(e.caseName)+'</div>' : '';
   return '<div class="docket"><div class="docket-meta">'+
     personRow+
+    '<div><span>Wing</span>'+esc(WING_NAMES[caseWing(e)] || caseWing(e))+'</div>'+
     '<div><span>Court No</span>'+esc(e.court||'\\u2014')+'</div>'+
     '<div><span>Sr No</span>'+shortCellHtml(e.sr, 8)+'</div>'+
     '<div><span>Case No</span>'+esc(e.caseNo||'\\u2014')+'</div>'+
@@ -912,7 +918,10 @@ var nextDatesSaveTimer = null;
 var nextDatesSaving = false;
 
 function nextDateId(e){{
-  return [e.date||'', e.court||'', e.caseNo||e.caseName||'', e.sr||''].join('|');
+  var id = [e.date||'', e.court||'', e.caseNo||e.caseName||'', e.sr||''].join('|');
+  // Srinagar ids are unchanged from before Jammu/Ladakh were read, so dates
+  // already saved in next_dates.json still apply
+  return caseWing(e) === 'Srinagar' ? id : caseWing(e) + '|' + id;
 }}
 function applyPending(base){{
   var out = Object.assign({{}}, base);
@@ -1081,7 +1090,7 @@ function nextDateCellHtml(e){{
 // The next date the case's most recent order gives, if it's after the hearing
 // this row is for (an older order's date has already passed).
 function orderNextFor(e){{
-  var info = ORDERS_BY_CASE[caseKey(e.caseNo)];
+  var info = ORDERS_BY_CASE[entryCaseKey(e)];
   if (!info || !info.orders.length) return null;
   var newest = info.orders[0].date;
   var o = info.orders.filter(function(x){{ return x.date === newest && x.nextDate; }})[0];
@@ -1108,6 +1117,7 @@ function tableRowHtml(e, pinned){{
     '<td class="mono">'+esc(e.date||'\\u2014')+alsoToday+earlier+'</td>'+
     '<td class="wrap-cell case-cell" title="'+esc(title)+'"><div class="case-title">'+esc(title)+'</div>'+
       (e.caseName && e.caseNo ? '<div class="case-no">'+esc(e.caseNo)+'</div>' : '')+
+      '<div class="case-wing">'+wingTagHtml(e)+'</div>'+
       (title.length + (e.caseNo||'').length > 160 ? '<button type="button" class="case-more" data-case-more>more</button>' : '')+'</td>'+
     nextDateCellHtml(e)+
     '<td class="order-cell">'+orderCellHtml(e)+'</td>'+
@@ -1144,7 +1154,7 @@ function latestFromIndex(ck){{
   return {{date: o.date, no: o.no, judge: o.judge, pdf: o.pdf, next_date: o.nextDate, text: '', no_text: o.noText, textMissing: !o.noText}};
 }}
 function orderCellHtml(e){{
-  var ck = caseKey(e.caseNo), lo = e.latestOrder, info = ORDERS_BY_CASE[ck];
+  var ck = entryCaseKey(e), lo = e.latestOrder, info = ORDERS_BY_CASE[ck];
   if (!lo) return '<span class="ord-none">No orders yet</span>';
   var html = '<div class="ord-meta">'+esc(fmtOrderDate(lo.date))+(lo.no != null ? ' \\u00b7 No. '+esc(lo.no) : '')+'</div>';
   if (lo.textMissing){{
@@ -1179,6 +1189,24 @@ function caseKey(caseNo){{
   }}
   return null;
 }}
+// The wing/bench a hearing is listed in. Rows saved before Jammu and Ladakh
+// were read have no wing: they all came from the Srinagar list.
+var WING_NAMES = {{Srinagar: 'Srinagar Wing', Jammu: 'Jammu Wing', Ladakh: 'Ladakh Bench'}};
+function caseWing(e){{ return (e && e.wing) || 'Srinagar'; }}
+function wingTagHtml(e){{
+  var w = caseWing(e);
+  return '<span class="wing-tag" title="'+esc(WING_NAMES[w] || w)+'">'+esc(w)+'</span>';
+}}
+// Case numbers are per wing (a Jammu WP(C) 1/2026 is not the Srinagar one),
+// so the wing is part of a case's identity. Srinagar keys stay bare.
+function wingKey(k, wing){{
+  if (!k) return k;
+  return (!wing || wing === 'Srinagar') ? k : wing.toUpperCase() + ':' + k;
+}}
+function entryCaseKey(e){{ return wingKey(caseKey(e.caseNo), caseWing(e)); }}
+// orders_index.json / latest_orders.json name Jammu and Ladakh cases
+// "WP(C) 1/2026 [Jammu]"; show them without the suffix, next to a wing tag.
+function plainCaseKey(key){{ return String(key||'').replace(/\s*\[[^\]]*\]\s*$/, ''); }}
 function effectiveNextDate(e){{
   var id = nextDateId(e);
   var mine = nextDates[id] || '', site = nextDates['site:' + id] || '';
@@ -1194,8 +1222,9 @@ function caveatKeys(caseNo){{
   return keys;
 }}
 function caseLinkKeys(e){{
+  var w = caseWing(e);
   var k = caseKey(e.caseNo) || ('name:' + String(e.caseName||'').toUpperCase().replace(/[^A-Z]/g, ''));
-  return [k].concat(caveatKeys(e.caseNo));
+  return [k].concat(caveatKeys(e.caseNo)).map(function(x){{ return wingKey(x, w); }});
 }}
 function groupByCase(list){{
   // union-find over hearings: any shared case number or caveat links them
@@ -1240,7 +1269,7 @@ function groupByCase(list){{
     var today = todayIso();
     latest.hasToday = rows.some(function(r){{ return r.date === today; }});
     latest.caseTitle = latest.caseName || latest.caseNo || '';
-    latest.latestOrder = LATEST_ORDERS[caseKey(latest.caseNo)] || latestFromIndex(caseKey(latest.caseNo));
+    latest.latestOrder = LATEST_ORDERS[entryCaseKey(latest)] || latestFromIndex(entryCaseKey(latest));
     latest.orderDate = latest.latestOrder ? latest.latestOrder.date || '' : '';
     latest.orderNext = orderNextFor(latest);
     if (latest.orderNext && !latest.nextDate){{   // pre-fill only; nothing is saved
@@ -1274,7 +1303,7 @@ function renderAllTable(q){{
     // every field, shown or not: court, Sr No, bench and advocate aren't
     // columns any more, and the latest order's full text is searched too
     list = list.filter(function(e){{
-      return ((e.court||'')+(e.sr||'')+(e.caseNo||'')+(e.caseName||'')+(e.date||'')+(e.snippet||'')+foundByText(e)+(e.bench||'')+(e.nextDate||'')+(e.earlierDates||[]).join(' ')+
+      return ((WING_NAMES[caseWing(e)]||'')+' '+(e.court||'')+(e.sr||'')+(e.caseNo||'')+(e.caseName||'')+(e.date||'')+(e.snippet||'')+foundByText(e)+(e.bench||'')+(e.nextDate||'')+(e.earlierDates||[]).join(' ')+
         ' '+(e.latestOrder ? (e.latestOrder.date||'')+' '+(e.latestOrder.text||'') : '')).toLowerCase().indexOf(q)!==-1;
     }});
   }}
@@ -1328,7 +1357,7 @@ function renderTodayWidget(){{
   var today = todayIso();
   var list = filtered().filter(function(m){{return m.date===today;}});
   list = list.slice().sort(function(a,b){{
-    var c = courtSortKey(a)-courtSortKey(b);
+    var c = caseWing(a).localeCompare(caseWing(b)) || courtSortKey(a)-courtSortKey(b);
     return c!==0 ? c : srSortKey(a)-srSortKey(b);
   }});
   document.getElementById('twCount').textContent = list.length;
@@ -1343,7 +1372,7 @@ function renderTodayWidget(){{
     return '<div class="tw-row">'+
       '<div class="tw-sr">'+shortCellHtml(e.sr, 8)+'</div>'+
       '<div class="tw-court">Crt<b>'+esc(e.court||'\\u2014')+'</b></div>'+
-      '<div class="tw-case">'+esc(e.caseName||e.caseNo||'\\u2014')+advLine+liveCaseLineHtml(liveCaseInfo(e))+'</div>'+
+      '<div class="tw-case">'+wingTagHtml(e)+esc(e.caseName||e.caseNo||'\\u2014')+advLine+liveCaseLineHtml(liveCaseInfo(e))+'</div>'+
       '</div>';
   }}).join('');
 }}
@@ -1380,10 +1409,10 @@ function renderBoard(){{
     if (!w.idle && w.courts && w.courts.length){{
       body += w.courts.map(function(c){{
         var coram = c.coram ? '<div class="board-court-coram">'+esc(c.coram)+'</div>' : '';
-        var mine = myCasesToday(c.court).slice().sort(function(a,b){{ return srSortKey(a)-srSortKey(b); }});
+        var mine = myCasesToday(c.court, name).slice().sort(function(a,b){{ return srSortKey(a)-srSortKey(b); }});
         var mineHtml = '';
         if (mine.length){{
-          var cd = myCourtData[String(c.court)];
+          var cd = myCourtData[courtDataKey(name, c.court)];
           mineHtml = '<div class="board-mine">' + mine.map(function(m){{
             return '<div class="board-mine-row"><span>Your Sr <b>'+shortCellHtml(m.sr, 8)+'</b></span>'+
               liveCaseParts(liveCaseInfo(m), false)+'</div>';
@@ -1479,26 +1508,34 @@ function normCaseNo(s){{ return String(s||'').toUpperCase().replace(/[^A-Z0-9]/g
 // now" comes only from the Sr No on the main board.
 var STATUS_LABELS = {{disposed: 'Disposed', to_be_heard: 'To Be Heard', hearing_complete: 'Hearing Complete'}};
 var MY_COURT_REFRESH_MS = 60000;
-var myCourtData = {{}};      // court -> {{data, at, error}}
+var myCourtData = {{}};      // courtDataKey(board wing, court) -> {{data, at, error}}
 var myCourtInflight = {{}};
 
 function statusPill(status){{
   if (!STATUS_LABELS[status]) return '';
   return '<span class="st-pill st-'+status+'">'+STATUS_LABELS[status]+'</span>';
 }}
-function boardEntryFor(court){{
+// Court numbers repeat across wings, so a case is only ever looked up on its
+// own wing's part of the board ("Srinagar Wing", "Jammu Wing"). The board has
+// no Ladakh section, so a Ladakh case has no live status rather than a wrong one.
+function boardWingFor(m){{
   if (!BOARD) return null;
-  var wings = Object.keys(BOARD);
-  for (var i = 0; i < wings.length; i++){{
-    var c = boardCourt(wings[i], court);
-    if (c) return {{wing: wings[i], court: c}};
-  }}
+  var w = caseWing(m).toLowerCase();
+  var names = Object.keys(BOARD);
+  for (var i = 0; i < names.length; i++) if (names[i].toLowerCase().indexOf(w) === 0) return names[i];
   return null;
 }}
-function myCasesToday(court){{
+function boardEntryFor(m){{
+  var wing = boardWingFor(m);
+  var c = wing ? boardCourt(wing, m.court) : null;
+  return c ? {{wing: wing, court: c}} : null;
+}}
+function courtDataKey(boardWing, court){{ return boardWing + '|' + String(court); }}
+// Today's tracked cases, optionally only those in one court of one board wing.
+function myCasesToday(court, boardWing){{
   var today = todayIso();
   return MATCHES.filter(function(m){{
-    return m.date === today && (court == null || String(m.court) === String(court));
+    return m.date === today && (court == null || (String(m.court) === String(court) && boardWingFor(m) === boardWing));
   }});
 }}
 // "CRM(M) 333/2022 CrlM(226/2025)" -> "CRMM3332022": just the main case number.
@@ -1534,7 +1571,7 @@ function courtRowForMatch(m, data){{
 }}
 // The court page's data for this court, from the status fetch or the open panel.
 function courtPageData(wing, court){{
-  var cd = myCourtData[String(court)];
+  var cd = myCourtData[courtDataKey(wing, court)];
   if (cd && cd.data) return cd.data;
   if (openCourt && openCourtData && openCourt.wing === wing && String(openCourt.court) === String(court)) return openCourtData;
   return null;
@@ -1561,9 +1598,9 @@ function nowAtListHtml(data, sr){{
 
 // {{status, row, nowAt, nowList, ahead}} for a tracked case today; fields are null when unknown.
 function liveCaseInfo(m){{
-  var entry = boardEntryFor(m.court);
+  var entry = boardEntryFor(m);
   var nowAt = entry && entry.court.item ? String(entry.court.item) : null;
-  var cd = myCourtData[String(m.court)];
+  var cd = entry ? myCourtData[courtDataKey(entry.wing, m.court)] : null;
   var row = cd && cd.data ? courtRowForMatch(m, cd.data) : null;
   var status = row ? row.status : null;
   var ahead = null;
@@ -1590,8 +1627,8 @@ function liveCaseLineHtml(info){{
 // The court page lists each case's next date once it's been heard. Keep it
 // (synced like manual dates, under a "site:" key) unless it's no later than
 // the hearing itself, which just means the date hasn't been updated yet.
-function recordSiteNextDates(court, data){{
-  myCasesToday(court).forEach(function(m){{
+function recordSiteNextDates(boardWing, court, data){{
+  myCasesToday(court, boardWing).forEach(function(m){{
     var row = courtRowForMatch(m, data);
     var site = row && row.nextDate;
     if (!site || site <= m.date) return;
@@ -1602,27 +1639,31 @@ function recordSiteNextDates(court, data){{
 
 function refreshMyCourts(force){{
   if (document.hidden) return;
-  var courts = Array.from(new Set(myCasesToday().map(function(m){{ return String(m.court||''); }}))).filter(Boolean);
-  courts.forEach(function(court){{
-    var entry = boardEntryFor(court);
-    if (!entry || myCourtInflight[court]) return;   // not in session, or already loading
-    var prev = myCourtData[court];
+  var seen = {{}};
+  myCasesToday().forEach(function(m){{
+    var court = String(m.court||'');
+    var entry = court && boardEntryFor(m);
+    if (!entry) return;   // not in session, or its wing isn't on the board
+    var key = courtDataKey(entry.wing, court);
+    if (seen[key] || myCourtInflight[key]) return;   // already handled, or already loading
+    seen[key] = true;
+    var prev = myCourtData[key];
     if (!force && prev && Date.now() - prev.at < MY_COURT_REFRESH_MS) return;
-    myCourtInflight[court] = true;
+    myCourtInflight[key] = true;
     var url = COURT_LIST_ENDPOINT + '?wing=' + encodeURIComponent(entry.wing) + '&court=' + encodeURIComponent(court);
     fetch(url, {{cache: 'no-store'}})
       .then(function(resp){{ return resp.json().catch(function(){{ return {{error: 'status ' + resp.status}}; }}); }})
       .then(function(data){{
         if (!data || data.error) throw new Error(data && data.error || 'bad response');
-        myCourtData[court] = {{data: data, at: Date.now()}};
-        recordSiteNextDates(court, data);
+        myCourtData[key] = {{data: data, at: Date.now()}};
+        recordSiteNextDates(entry.wing, court, data);
       }})
       .catch(function(err){{
-        console.warn('Court ' + court + ' status fetch failed:', err.message);
-        myCourtData[court] = {{data: prev && prev.data, at: Date.now(), error: err.message}};
+        console.warn(entry.wing + ' court ' + court + ' status fetch failed:', err.message);
+        myCourtData[key] = {{data: prev && prev.data, at: Date.now(), error: err.message}};
       }})
       .then(function(){{
-        myCourtInflight[court] = false;
+        myCourtInflight[key] = false;
         renderBoard();
         renderTodayWidget();
         renderAllTable(document.getElementById('searchBox').value);
@@ -1653,7 +1694,7 @@ function renderCourtList(data, scrollToCurrent){{
   var c = renderCourtListHeader();
   var current = c && c.item ? String(c.item) : null;
   var today = todayIso();
-  var mine = MATCHES.filter(function(m){{ return m.date === today && String(m.court) === String(openCourt.court); }});
+  var mine = myCasesToday(openCourt.court, openCourt.wing);
   var mineSr = mine.map(function(m){{ return String(m.sr||''); }}).filter(Boolean);
   var mineCase = mine.map(function(m){{ return normCaseNo(m.caseNo); }}).filter(function(s){{ return s.length > 3; }});
 
@@ -1714,9 +1755,9 @@ function loadCourtList(){{
       openCourtData = data;
       renderCourtList(data, true);
       renderBoard();   // the board card can now say which list "Now at Sr" is in
-      if (myCasesToday(req.court).length){{
-        myCourtData[String(req.court)] = {{data: data, at: Date.now()}};
-        recordSiteNextDates(req.court, data);
+      if (myCasesToday(req.court, req.wing).length){{
+        myCourtData[courtDataKey(req.wing, req.court)] = {{data: data, at: Date.now()}};
+        recordSiteNextDates(req.wing, req.court, data);
         renderBoard();
         renderTodayWidget();
         renderAllTable(document.getElementById('searchBox').value);
@@ -2057,7 +2098,7 @@ function toggleCaseOrders(ck){{
 // text of the most recent one. A scanned order with no text layer is
 // flagged rather than left blank.
 function caseDetailRowHtml(e){{
-  var ck = caseKey(e.caseNo), info = ORDERS_BY_CASE[ck];
+  var ck = entryCaseKey(e), info = ORDERS_BY_CASE[ck];
   if (!info || !expandedCases[ck]) return '';
   var last = info.orders[0];
   var nd = e.nextDate ? esc(fmtOrderDate(e.nextDate)) + (e.nextDateFromOrder ? ' (from the last order)' : e.nextDateFromSite ? ' (from court site)' : '') : 'not set';
@@ -2076,8 +2117,8 @@ function caseDetailRowHtml(e){{
     lastHtml = '<div class="cd-last-text" data-last-text="'+esc(last.text)+'">'+(typeof t === 'string' ? esc(t) : 'Loading\\u2026')+'</div>';
   }}
   return '<tr class="case-detail"><td colspan="'+TABLE_COLS.length+'"><div class="cd-box">'+
-    '<div class="cd-head"><div class="cd-title">'+esc(e.caseName || info.key)+'</div>'+
-    '<div class="cd-meta"><span>'+esc(info.key)+'</span><span>Next date of hearing: <b>'+nd+'</b></span></div></div>'+
+    '<div class="cd-head"><div class="cd-title">'+esc(e.caseName || plainCaseKey(info.key))+'</div>'+
+    '<div class="cd-meta"><span>'+wingTagHtml(e)+esc(plainCaseKey(info.key))+'</span><span>Next date of hearing: <b>'+nd+'</b></span></div></div>'+
     (info.noText ? '<div class="cd-flag cd-flag-block">'+info.noText+' of these orders '+(info.noText === 1 ? 'is a scanned image' : 'are scanned images')+
       ' with no text extracted yet.</div>' : '')+
     '<div class="table-scroll"><table class="cd-orders"><thead><tr><th>Order date</th><th>No.</th><th>Judge</th><th>Order</th><th>Next date in order</th></tr></thead><tbody>'+rows+'</tbody></table></div>'+
@@ -2144,7 +2185,7 @@ function loadOrders(){{
     ordersStatus = res[1];
     LATEST_ORDERS = {{}};
     Object.keys(res[2] || {{}}).forEach(function(key){{
-      var ck = caseKey(key);
+      var ck = wingKey(caseKey(key), res[2][key].wing);
       if (ck) LATEST_ORDERS[ck] = res[2][key];
     }});
     var fresh = {{}};
@@ -2154,7 +2195,7 @@ function loadOrders(){{
       var c = cases[key];
       (c.orders || []).forEach(function(o){{
         if (o.duplicate_of || !o.pdf) return;
-        ORDERS.push({{caseKey: key, parties: c.parties || c.title || '', no: o.no, date: o.date || '',
+        ORDERS.push({{caseKey: key, wing: c.wing || 'Srinagar', parties: c.parties || c.title || '', no: o.no, date: o.date || '',
           judge: o.judge || '', pdf: o.pdf, text: o.text, excerpt: o.excerpt || '', ocr: !!o.ocr,
           noText: !!o.no_text, isNew: !!fresh[key + '#' + o.no],
           nextDate: o.next_date || '', nextDateText: o.next_date_text || ''}});
@@ -2163,7 +2204,7 @@ function loadOrders(){{
     ORDERS.sort(function(a, b){{ return b.date.localeCompare(a.date) || a.caseKey.localeCompare(b.caseKey) || (b.no - a.no); }});
     ORDERS_BY_CASE = {{}};
     ORDERS.forEach(function(o){{
-      var ck = caseKey(o.caseKey);
+      var ck = wingKey(caseKey(o.caseKey), o.wing);
       if (!ck) return;
       var info = ORDERS_BY_CASE[ck] || (ORDERS_BY_CASE[ck] = {{key: o.caseKey, count: 0, latest: '', orders: [], noText: 0}});
       info.count++;
@@ -2216,7 +2257,7 @@ function renderOrders(){{
   var q = normWords(document.getElementById('ordersSearch').value);
   var words = q ? q.split(' ') : [];
   var list = !words.length ? ORDERS : ORDERS.filter(function(o){{
-    var hay = normWords([o.caseKey, o.parties, o.judge, o.date, fmtOrderDate(o.date), o.excerpt].join(' '));
+    var hay = normWords([o.caseKey, WING_NAMES[o.wing] || o.wing, o.parties, o.judge, o.date, fmtOrderDate(o.date), o.excerpt].join(' '));
     return words.every(function(w){{ return hay.indexOf(w) !== -1; }});
   }});
   document.getElementById('ordersCount').textContent = ORDERS.length;
@@ -2231,7 +2272,7 @@ function renderOrders(){{
         (o.ocr ? ' <span title="Text read by OCR from a scanned page">(OCR)</span>' : '');
       var excerpt = words.length && o.excerpt ? '<div class="order-excerpt">' + highlight(o.excerpt.slice(0, 220), words) + '\\u2026</div>' : '';
       return '<tr><td>' + esc(fmtOrderDate(o.date)) + (o.isNew ? '<span class="order-new">NEW</span>' : '') + '</td>' +
-        '<td>' + esc(o.caseKey) + '<div class="order-parties">' + esc(o.parties) + '</div>' + excerpt + '</td>' +
+        '<td>' + wingTagHtml(o) + esc(plainCaseKey(o.caseKey)) + '<div class="order-parties">' + esc(o.parties) + '</div>' + excerpt + '</td>' +
         '<td>' + esc(o.no == null ? '' : o.no) + '</td>' +
         '<td>' + esc(o.judge) + '</td><td>' + links + '</td></tr>';
     }}).join('');
@@ -2457,19 +2498,6 @@ function startMatchesPolling(){{
 var REMINDER_LOOKAHEAD = 3;
 var NOTIFY_PREF_KEY = 'reminder_notify_enabled';
 
-function currentItemsByCourt(){{
-  var map = {{}};
-  if (!BOARD) return map;
-  Object.keys(BOARD).forEach(function(wingName){{
-    var w = BOARD[wingName];
-    if (!w || !w.courts) return;
-    w.courts.forEach(function(c){{
-      var n = parseFloat(c.item);
-      if (!isNaN(n)) map[String(c.court).trim()] = n;
-    }});
-  }});
-  return map;
-}}
 function reminderKey(match, tier){{
   return 'reminder:' + todayIso() + ':' + match.id + ':' + tier;
 }}
@@ -2493,11 +2521,11 @@ function pruneOldReminderKeys(){{
 function checkCaseReminders(){{
   if (!Array.isArray(MATCHES) || !MATCHES.length) return;
   var today = todayIso();
-  var current = currentItemsByCourt();
   MATCHES.filter(function(m){{ return m.date === today; }}).forEach(function(m){{
-    var courtItem = current[String(m.court).trim()];
+    var entry = boardEntryFor(m);   // this case's own wing on the board
+    var courtItem = entry ? parseFloat(entry.court.item) : undefined;
     var caseSr = parseFloat(m.sr);
-    if (courtItem === undefined || isNaN(caseSr)) return;
+    if (courtItem === undefined || isNaN(courtItem) || isNaN(caseSr)) return;
     var diff = caseSr - courtItem;
     if (diff <= 0 && diff > -20){{
       var nowKey = reminderKey(m, 'now');

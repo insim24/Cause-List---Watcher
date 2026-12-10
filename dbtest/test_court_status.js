@@ -128,6 +128,9 @@ test('dashboard: statuses, "now at", scoped fetches, next-date pre-fill', { skip
     match(74),           // supplementary list
     match(20),           // to be heard
     { id: 'other', person: 'Test', people: ['Test'], court: '99', sr: '4', caseNo: 'WP(C) 1/2020', caseName: 'X Vs Y', date: today, listType: 'Regular' },
+    // Jammu's court 11 is not Srinagar's court 11 (and the board shows Jammu idle):
+    // this case must not pick up Sr 21's status from the Srinagar court page
+    Object.assign(match(21), { id: 'jammu', wing: 'Jammu', caseNo: 'WP(C) 7/2026', caseName: 'JAMMU CASE Vs UT' }),
   ];
   const manualId = [today, '11', matches[0].caseNo, '1'].join('|');
 
@@ -193,6 +196,10 @@ test('dashboard: statuses, "now at", scoped fetches, next-date pre-fill', { skip
   assert.match(wRow(73), /Hearing Complete.*court at Sr 73\s*Regular/);
   assert.match(wRow(20), /To Be Heard/);
   assert.doesNotMatch(wRow(4), /Hearing|To Be Heard/, 'court 99 has no status (not sitting)');
+  assert.match(wRow(21), /^21Crt11JammuJAMMU CASE Vs UT/, 'wing shown on the Today row');
+  assert.doesNotMatch(wRow(21), /Hearing|To Be Heard|court at Sr/, 'a Jammu case never gets a Srinagar court status');
+  assert.match(wRow(20), /Srinagar/);
+  assert.doesNotMatch(board, /Your Sr 21/, 'not listed under Srinagar court 11 on the board');
 
   const input = (sr) => [...doc.querySelectorAll('[data-nextid]')].find((i) => i.getAttribute('data-nextid').startsWith(today + '|11|') && i.getAttribute('data-nextid').endsWith('|' + sr));
   // my entry is kept; the site's differing date is shown alongside

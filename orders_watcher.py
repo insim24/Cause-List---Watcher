@@ -1,8 +1,10 @@
 """
-Order monitor for the J&K High Court (Srinagar Wing) on hcservices.ecourts.gov.in.
+Order monitor for the J&K High Court on hcservices.ecourts.gov.in -- Srinagar
+and Jammu Wings and the Ladakh Bench.
 
 Reads the cases the causelist watcher has already found (cases_auto.json --
-never modified here) and, for each distinct case:
+never modified here) and, for each distinct case, on the eCourts bench of the
+wing whose cause list it was found in:
 
   1. Links it once to its eCourts record (cino). That needs a Case Status >
      Case Number search, which is captcha-gated; the captcha is read by the
@@ -48,7 +50,9 @@ LOG_FILE = os.path.join(HERE, "orders.log")
 # converted to an RFA. Older causelist entries still carry the old number.
 ALIASES_FILE = os.path.join(HERE, "case_aliases.json")
 
-BENCH = "srinagar"            # the causelist watcher only reads the Srinagar lists
+# cases_auto.json's "wing" -> ecourts_client.BENCH_CODES. Rows saved before
+# the Jammu and Ladakh lists were read have no wing: they're all Srinagar.
+WING_BENCH = {"Srinagar": "srinagar", "Jammu": "jammu", "Ladakh": "ladakh"}
 REQUEST_GAP = 1.5             # seconds between portal requests -- keep the load light
 MAX_LINKS_PER_RUN = 120       # captcha-gated searches per run
 NOT_FOUND_RETRY = timedelta(days=14)
@@ -73,6 +77,21 @@ def norm_type(t):
 
 def case_key(ctype, number, year):
     return f"{ctype} {int(number)}/{year}"
+
+
+def wing_of(m):
+    return m.get("wing") or "Srinagar"
+
+
+def index_key(key, wing):
+    """orders_index.json key. Case numbers are per wing, so a Jammu or Ladakh
+    case is "WP(C) 1/2026 [Jammu]"; Srinagar keys stay bare, as they were
+    before the other wings were read (their orders/ folders don't move)."""
+    return key if wing == "Srinagar" else f"{key} [{wing}]"
+
+
+def plain_key(key):
+    return re.sub(r"\s*\[[^\]]*\]$", "", key)
 
 
 def case_slug(key):
@@ -107,11 +126,13 @@ def cases_in_entry(case_no_text):
 
 
 def tracked_cases(matches, aliases=None):
-    """{key: {type, number, year, title}} for every distinct case, with
-    renumbered cases (aliases) tracked under their current number only."""
+    """{index key: {type, number, year, title, wing}} for every distinct case
+    in each wing, with renumbered cases (aliases) tracked under their current
+    number only."""
     aliases = aliases or {}
     found = {}
     for m in matches:
+        wing = wing_of(m)
         for ctype, number, year in cases_in_entry(m.get("caseNo", "")):
             key = case_key(ctype, number, year)
             if key in aliases:
@@ -120,21 +141,21 @@ def tracked_cases(matches, aliases=None):
                     continue
                 ctype, number, year = renamed[0]
                 key = case_key(ctype, number, year)
-            found.setdefault(key, {"type": ctype, "number": number, "year": year,
-                                   "title": m.get("caseName", "")})
+            found.setdefault(index_key(key, wing), {"type": ctype, "number": number, "year": year,
+                                                    "title": m.get("caseName", ""), "wing": wing})
     return found
 
 
 # ---- portal access ---------------------------------------------------------
 
 class Portal:
-    """One requests session plus the case-type table, with a polite gap
-    between calls."""
+    """One requests session plus each bench's case-type table, with a polite
+    gap between calls."""
 
     def __init__(self, manual_captcha=False):
         self.session = ec.new_session()
         self.manual = manual_captcha
-        self._types = None
+        self._types = {}
         self._last = 0.0
 
     def wait(self):
@@ -143,17 +164,17 @@ class Portal:
             time.sleep(REQUEST_GAP - gap)
         self._last = time.monotonic()
 
-    def type_code(self, ctype):
-        if self._types is None:
+    def type_code(self, ctype, bench):
+        if bench not in self._types:
             self.wait()
-            raw = ec.fetch_case_types(self.session, BENCH)
-            self._types = {norm_type(k): v for k, v in raw.items()}
-        return self._types.get(norm_type(ctype))
+            raw = ec.fetch_case_types(self.session, bench)
+            self._types[bench] = {norm_type(k): v for k, v in raw.items()}
+        return self._types[bench].get(norm_type(ctype))
 
-    def search(self, code, number, year):
+    def search(self, code, number, year, bench):
         self.wait()
         return ec.search_by_case_number(
-            self.session, code, number, year, bench=BENCH,
+            self.session, code, number, year, bench=bench,
             tmp_captcha_path=os.path.join(HERE, "downloads", "_captcha.png"),
             auto=not self.manual,
         )
@@ -283,18 +304,20 @@ def latest_orders(cases):
             if os.path.exists(path):
                 with open(path, encoding="utf-8") as f:
                     text = f.read().strip()
-        out[key] = {"date": o.get("date"), "no": o.get("no"), "judge": o.get("judge", ""),
+        out[key] = {"wing": entry.get("wing") or "Srinagar",
+                    "date": o.get("date"), "no": o.get("no"), "judge": o.get("judge", ""),
                     "pdf": o.get("pdf"), "next_date": o.get("next_date"), "text": text,
                     "no_text": not text}
     return out
 
 
 def link_case(portal, key, entry):
-    code = portal.type_code(entry["type"])
+    bench = WING_BENCH[entry.get("wing") or "Srinagar"]
+    code = portal.type_code(entry["type"], bench)
     if not code:
-        entry.update(status="unknown_type", error=f"case type {entry['type']!r} not on the portal's list")
+        entry.update(status="unknown_type", error=f"case type {entry['type']!r} not on the {bench} bench's list")
         return False
-    results = portal.search(code, entry["number"], entry["year"])
+    results = portal.search(code, entry["number"], entry["year"], bench)
     label = f"{entry['type']}/{entry['number']}/{entry['year']}"
     hit = next((r for r in results if norm_type(r["case_label"]) == norm_type(label)), None)
     hit = hit or (results[0] if len(results) == 1 else None)
@@ -303,7 +326,7 @@ def link_case(portal, key, entry):
         return False
     entry.update(
         status="linked", error="", cino=hit["cino"], case_no=hit["case_no"],
-        court_code=hit["court_code"] or ec.BENCH_CODES[BENCH], linked_at=now_iso(),
+        court_code=hit["court_code"] or ec.BENCH_CODES[bench], linked_at=now_iso(),
         parties=" vs ".join(p for p in (hit["petitioner"], hit["respondent"]) if p),
     )
     return True
@@ -373,7 +396,7 @@ def check_case(portal, key, entry, download=True):
     return new
 
 
-def run(only=None, download=True, manual_captcha=False):
+def run(only=None, download=True, manual_captcha=False, wing=None):
     matches = load_json(CASES_FILE, [])
     index = load_json(INDEX_FILE, {})
     cases = index.setdefault("cases", {})
@@ -383,14 +406,15 @@ def run(only=None, download=True, manual_captcha=False):
     for old in aliases:
         cases.pop(old, None)  # its orders live under the new number
     tracked = tracked_cases(matches, aliases)
-    if only:
-        tracked = {k: v for k, v in tracked.items() if norm_type(k) == norm_type(only)}
+    if only or wing:
+        tracked = {k: v for k, v in tracked.items()
+                   if (not only or norm_type(plain_key(k)) == norm_type(only)) and (not wing or v["wing"] == wing)}
         if not tracked:
-            log.error("No tracked case matches %r", only)
+            log.error("No tracked case matches %r%s", only or "", f" in {wing}" if wing else "")
             return 1
     for key, info in tracked.items():
         entry = cases.setdefault(key, {"status": "new"})
-        entry.update(type=info["type"], number=info["number"], year=info["year"])
+        entry.update(type=info["type"], number=info["number"], year=info["year"], wing=info["wing"])
         entry.setdefault("title", info["title"])
 
     filled = backfill_next_dates(cases)
@@ -451,7 +475,7 @@ def run(only=None, download=True, manual_captcha=False):
 
     index["updated"] = now_iso()
     save_json(INDEX_FILE, index)
-    if not only:  # a one-case run would otherwise drop every other case
+    if not (only or wing):  # a partial run would otherwise drop every other case
         save_json(LATEST_FILE, latest_orders({k: cases[k] for k in tracked}))
     linked = sum(1 for k in tracked if cases[k].get("status") == "linked")
     if tracked and linked == 0 and status["link_failures"]:
@@ -475,6 +499,7 @@ def finish_status(status, cases):
 def main(argv=None):
     p = argparse.ArgumentParser(description="Download new J&K High Court orders for every tracked case.")
     p.add_argument("--case", help='only this case, e.g. "WP(C) 1394/2024"')
+    p.add_argument("--wing", choices=sorted(WING_BENCH), help="only cases listed in this wing")
     p.add_argument("--no-download", action="store_true", help="list new orders without downloading them")
     p.add_argument("--manual-captcha", action="store_true", help="type captchas yourself instead of using the model")
     args = p.parse_args(argv)
@@ -482,7 +507,7 @@ def main(argv=None):
         level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s",
         handlers=[logging.StreamHandler(sys.stdout), logging.FileHandler(LOG_FILE, encoding="utf-8")],
     )
-    return run(only=args.case, download=not args.no_download, manual_captcha=args.manual_captcha)
+    return run(only=args.case, download=not args.no_download, manual_captcha=args.manual_captcha, wing=args.wing)
 
 
 if __name__ == "__main__":

@@ -211,5 +211,34 @@ class LinkCase(unittest.TestCase):
         self.assertEqual(entry["status"], "unknown_type")
 
 
+class Wings(unittest.TestCase):
+    def test_same_number_in_two_wings_is_two_cases(self):
+        matches = [{"caseNo": "WP(C) 1/2026", "caseName": "Srinagar one"},   # saved before wings: Srinagar
+                   {"caseNo": "WP(C) 1/2026", "caseName": "Jammu one", "wing": "Jammu"},
+                   {"caseNo": "OWP 5/2020", "caseName": "Ladakh one", "wing": "Ladakh"}]
+        t = ow.tracked_cases(matches)
+        self.assertEqual(sorted(t), ["OWP 5/2020 [Ladakh]", "WP(C) 1/2026", "WP(C) 1/2026 [Jammu]"])
+        self.assertEqual(t["WP(C) 1/2026"]["wing"], "Srinagar")
+        self.assertEqual(t["WP(C) 1/2026 [Jammu]"]["title"], "Jammu one")
+        self.assertEqual(ow.case_slug("WP(C) 1/2026 [Jammu]"), "WP_C_1_2026_Jammu")
+        self.assertEqual(ow.plain_key("OWP 5/2020 [Ladakh]"), "OWP 5/2020")
+
+    def test_each_case_is_looked_up_on_its_own_bench(self):
+        for wing, bench, code in (("Srinagar", "srinagar", "2"), ("Jammu", "jammu", "1"), ("Ladakh", "ladakh", "3"), (None, "srinagar", "2")):
+            with self.subTest(wing=wing):
+                p = mock.Mock()
+                p.type_code.return_value = "300"
+                p.search.return_value = [{"case_label": "WP(C)/1/2026", "cino": "X", "case_no": "1",
+                                          "court_code": "", "petitioner": "A", "respondent": "B"}]
+                entry = {"type": "WP(C)", "number": 1, "year": "2026", "wing": wing}
+                self.assertTrue(ow.link_case(p, "k", entry))
+                p.type_code.assert_called_once_with("WP(C)", bench)
+                self.assertEqual(p.search.call_args.args[3], bench)
+                self.assertEqual(entry["court_code"], code, "falls back to the bench's own code")
+
+    def test_portal_knows_all_three_benches(self):
+        self.assertEqual(ec.BENCH_CODES, {"jammu": "1", "srinagar": "2", "ladakh": "3"})
+
+
 if __name__ == "__main__":
     unittest.main()

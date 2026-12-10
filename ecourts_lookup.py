@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 Look up cases by advocate name on the eCourts High Court Services portal
-(scoped here to the J&K High Court, Srinagar/Jammu wings), and optionally
+(scoped here to the J&K High Court: Srinagar/Jammu wings and the Ladakh bench), and optionally
 download any order/judgement PDFs attached to them.
 
 The portal gates every search behind an image captcha. This tool fetches
@@ -10,7 +10,7 @@ it never solves or bypasses the captcha itself, it just automates everything
 around that one manual step.
 
 Usage:
-    python ecourts_lookup.py advocate "Advocate Name" [--bench srinagar|jammu] [--status Pending|Disposed|Both]
+    python ecourts_lookup.py advocate "Advocate Name" [--bench srinagar|jammu|ladakh] [--status Pending|Disposed|Both]
 """
 import argparse
 import os
@@ -97,7 +97,7 @@ def main():
 
     p_adv = sub.add_parser("advocate", help="Search Case Status by advocate name")
     p_adv.add_argument("name", help="Advocate name (min 3 characters, as accepted by the portal)")
-    p_adv.add_argument("--bench", choices=["srinagar", "jammu"], default="srinagar")
+    p_adv.add_argument("--bench", choices=["srinagar", "jammu", "ladakh"], default="srinagar")
     p_adv.add_argument("--status", choices=["Pending", "Disposed", "Both"], default="Both")
     p_adv.add_argument("--no-orders", action="store_true",
                         help="Skip the order/judgement download prompt after listing cases")
