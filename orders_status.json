@@ -1,13 +1,35 @@
 {
- "last_run": "2026-12-10T04:21:41+00:00",
+ "last_run": "2026-12-11T06:42:22+00:00",
  "ok": true,
  "problem": null,
- "linked_now": [],
+ "linked_now": [
+  "WP(C) 1127/2025 [Ladakh]",
+  "WP(C) 1208/2026 [Ladakh]"
+ ],
  "link_failures": [],
- "new_orders": [],
+ "new_orders": [
+  {
+   "case": "OWP 1638/2018",
+   "no": 24,
+   "date": "2026-12-04",
+   "pdf": "orders/OWP_1638_2018/024_2026-12-04.pdf"
+  },
+  {
+   "case": "WP(C) 1127/2025 [Ladakh]",
+   "no": 1,
+   "date": "2026-12-08",
+   "pdf": "orders/WP_C_1127_2025_Ladakh/001_2026-12-08.pdf"
+  },
+  {
+   "case": "WP(C) 1870/2025",
+   "no": 4,
+   "date": "2026-12-02",
+   "pdf": "orders/WP_C_1870_2025/004_2026-12-02.pdf"
+  }
+ ],
  "errors": [],
- "cases_total": 119,
- "cases_linked": 119,
- "orders_total": 998,
+ "cases_total": 121,
+ "cases_linked": 121,
+ "orders_total": 1001,
  "unlinked": []
 }
