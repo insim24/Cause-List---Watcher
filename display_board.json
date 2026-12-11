@@ -1,23 +1,40 @@
 {
   "Srinagar Wing": {
-    "idle": true,
-    "courts": [],
+    "idle": false,
+    "courts": [
+      {
+        "court": "7",
+        "item": "85",
+        "coram": "HON'BLE MR. JUSTICE RAHUL BHARTI"
+      }
+    ],
     "raw_status_rows": [],
     "messages": [
       {
-        "id": "5",
-        "text": "Immediate presence of Mr.  Mohsin Qadri SrAAG (advocate) is required in court"
+        "id": "3",
+        "text": "Immediate presence of Mr.  (advocate RAMEEZ RAJA ) is required in court 3"
       },
       {
-        "id": "13",
-        "text": "cases pertaining to ladakh bench will be taken up for consideration shortly."
+        "id": "7",
+        "text": "Immediate presence of Mr. Hakim Aman Ali (Dy. AG) is required in court"
       }
     ]
   },
   "Jammu Wing": {
-    "idle": true,
-    "courts": [],
+    "idle": false,
+    "courts": [
+      {
+        "court": "14",
+        "item": "101",
+        "coram": "HON'BLE MR. JUSTICE  YASH PAUL BOURNEY"
+      }
+    ],
     "raw_status_rows": [],
-    "messages": []
+    "messages": [
+      {
+        "id": "4",
+        "text": "S no. 10 DB matter shall be taken up at 11 am sharp"
+      }
+    ]
   }
 }
