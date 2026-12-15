@@ -2412,5 +2412,12 @@
     "watch_key": "08212a749c4c7e33",
     "wing": "Ladakh",
     "last_seen": "2026-12-14T21:59:53.295092"
+  },
+  "https://jkhighcourt.nic.in/upload/causelist/jmu/Causelist_jmu_14_12_2026/Court_4_15Dec26_SUPPLEMENTARY%20(1)%20(1).pdf": {
+    "hash": "e63122c1996ebb10b9d0cc769d00e04564f9971d447a627018aa67ee7ef2d6a6",
+    "parser_version": "7-all-wings-jammu-courts",
+    "watch_key": "08212a749c4c7e33",
+    "wing": "Jammu",
+    "last_seen": "2026-12-15T06:55:35.393538"
   }
 }
