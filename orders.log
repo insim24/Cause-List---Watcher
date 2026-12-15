@@ -2258,3 +2258,10 @@
 2026-12-13 05:21:05,530 WARNING SWP 2371/2011 order 17: not a PDF (82 bytes), will retry next run
 2026-12-13 05:21:11,291 WARNING WP(C) 1208/2026 [Ladakh] order 1: not a PDF (145 bytes), will retry next run
 2026-12-13 05:21:55,416 INFO Done: 122/122 cases linked, 0 new orders
+2026-12-15 06:42:49,938 WARNING MA 85/2012 order 17: not a PDF (140 bytes), will retry next run
+2026-12-15 06:43:03,390 WARNING MA 86/2012 order 21: not a PDF (82 bytes), will retry next run
+2026-12-15 06:46:50,887 INFO New order: SWP 1283/2016 #17 (2026-12-09)
+2026-12-15 06:46:57,923 WARNING SWP 2224/2014 order 8: not a PDF (82 bytes), will retry next run
+2026-12-15 06:47:06,433 WARNING SWP 2371/2011 order 17: not a PDF (82 bytes), will retry next run
+2026-12-15 06:47:12,597 INFO New order: WP(C) 1208/2026 [Ladakh] #1 (2026-12-10)
+2026-12-15 06:50:40,125 INFO Done: 122/122 cases linked, 2 new orders
