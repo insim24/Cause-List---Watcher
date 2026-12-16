@@ -1,70 +1,13 @@
 {
   "Srinagar Wing": {
-    "idle": false,
-    "courts": [
-      {
-        "court": "2",
-        "item": "3",
-        "coram": "HON'BLE MR. JUSTICE SANJEEV KUMAR, HON'BLE MR. JUSTICE MOHD YOUSUF WANI"
-      },
-      {
-        "court": "3",
-        "item": "16",
-        "coram": "HON'BLE MS. JUSTICE SINDHU SHARMA"
-      },
-      {
-        "court": "5",
-        "item": "160",
-        "coram": "HON'BLE MR. JUSTICE SANJAY DHAR"
-      },
-      {
-        "court": "7",
-        "item": "4",
-        "coram": "HON'BLE MR. JUSTICE RAHUL BHARTI"
-      },
-      {
-        "court": "8",
-        "item": "5",
-        "coram": "HON'BLE MS. JUSTICE MOKSHA KHAJURIA KAZMI"
-      },
-      {
-        "court": "13",
-        "item": "44",
-        "coram": "HON'BLE MR. JUSTICE SHAHZAD AZEEM"
-      },
-      {
-        "court": "30",
-        "item": "13",
-        "coram": "REGISTRAR JUDICIAL"
-      }
-    ],
+    "idle": true,
+    "courts": [],
     "raw_status_rows": [],
     "messages": []
   },
   "Jammu Wing": {
-    "idle": false,
-    "courts": [
-      {
-        "court": "1",
-        "item": "70",
-        "coram": "HON'BLE THE CHIEF JUSTICE, HON'BLE MR. JUSTICE SANJAY PARIHAR"
-      },
-      {
-        "court": "4",
-        "item": "18",
-        "coram": "HON'BLE MR. JUSTICE RAJNESH OSWAL, HON'BLE MR. JUSTICE MA CHOWDHARY"
-      },
-      {
-        "court": "9",
-        "item": "12",
-        "coram": "HON'BLE MR.  JUSTICE WASIM SADIQ NARGAL"
-      },
-      {
-        "court": "10",
-        "item": "20",
-        "coram": "HON'BLE MR.  JUSTICE RAJESH SEKHRI"
-      }
-    ],
+    "idle": true,
+    "courts": [],
     "raw_status_rows": [],
     "messages": [
       {
@@ -74,10 +17,6 @@
       {
         "id": "12",
         "text": "Single Bench cases listed in supplementary-I will be taken up at 10.30 a.m. onwards."
-      },
-      {
-        "id": "6",
-        "text": "IN SECOND HALF OF THE DAY...THE COURT WILL RESUME AT 2PM."
       },
       {
         "id": "10",
