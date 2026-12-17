@@ -11,8 +11,19 @@
     ]
   },
   "Jammu Wing": {
-    "idle": true,
-    "courts": [],
+    "idle": false,
+    "courts": [
+      {
+        "court": "6",
+        "item": "3",
+        "coram": "HON'BLE MR. JUSTICE MA CHOWDHARY"
+      },
+      {
+        "court": "14",
+        "item": "1",
+        "coram": "HON'BLE MR. JUSTICE  YASH PAUL BOURNEY"
+      }
+    ],
     "raw_status_rows": [],
     "messages": [
       {
