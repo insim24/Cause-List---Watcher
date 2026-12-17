@@ -21,14 +21,8 @@
     ]
   },
   "Jammu Wing": {
-    "idle": false,
-    "courts": [
-      {
-        "court": "14",
-        "item": "16",
-        "coram": "HON'BLE MR. JUSTICE  YASH PAUL BOURNEY"
-      }
-    ],
+    "idle": true,
+    "courts": [],
     "raw_status_rows": [],
     "messages": [
       {
