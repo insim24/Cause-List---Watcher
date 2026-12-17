@@ -1,12 +1,22 @@
 {
   "Srinagar Wing": {
-    "idle": true,
-    "courts": [],
+    "idle": false,
+    "courts": [
+      {
+        "court": "5",
+        "item": "34",
+        "coram": "HON'BLE MR. JUSTICE SANJAY DHAR"
+      }
+    ],
     "raw_status_rows": [],
     "messages": [
       {
-        "id": "13",
-        "text": "Immediate presence of adv syed sajad geelani  is required in court"
+        "id": "8",
+        "text": "Immediate presence of Govt. Advocates is required in court."
+      },
+      {
+        "id": "7",
+        "text": "Immediate presence of Ld. Sr. AAG Mr. Mohsin Qadri is required in court"
       }
     ]
   },
@@ -14,13 +24,8 @@
     "idle": false,
     "courts": [
       {
-        "court": "6",
-        "item": "3",
-        "coram": "HON'BLE MR. JUSTICE MA CHOWDHARY"
-      },
-      {
         "court": "14",
-        "item": "1",
+        "item": "16",
         "coram": "HON'BLE MR. JUSTICE  YASH PAUL BOURNEY"
       }
     ],
@@ -28,11 +33,7 @@
     "messages": [
       {
         "id": "10",
-        "text": "Mr. Ravinder Gupta  AAG is required in court"
-      },
-      {
-        "id": "12",
-        "text": "The Single Bench matters listed in supplementary lists pertaining to Jammu Wing and Srinagar Wing shall be taken up at 2.30 pm onwards"
+        "text": "Mr. Ravinder Gupta AAG is required in court"
       }
     ]
   }
