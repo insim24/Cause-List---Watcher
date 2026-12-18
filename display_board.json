@@ -3,32 +3,52 @@
     "idle": false,
     "courts": [
       {
-        "court": "5",
-        "item": "34",
-        "coram": "HON'BLE MR. JUSTICE SANJAY DHAR"
+        "court": "3",
+        "item": "45",
+        "coram": "HON'BLE MS. JUSTICE SINDHU SHARMA"
+      },
+      {
+        "court": "11",
+        "item": "44",
+        "coram": "HON'BLE MR. JUSTICE MOHD YOUSUF WANI"
       }
     ],
     "raw_status_rows": [],
     "messages": [
       {
-        "id": "8",
-        "text": "Immediate presence of Govt. Advocates is required in court."
+        "id": "7",
+        "text": "Immediate presence of Mr. Adv. Zahoor Ahmad Shah is required in court"
       },
       {
-        "id": "7",
-        "text": "Immediate presence of Ld. Sr. AAG Mr. Mohsin Qadri is required in court"
+        "id": "2",
+        "text": "single bench matters would be taken up immediately after DB IS OVER"
+      },
+      {
+        "id": "8",
+        "text": "Mentioned matters: 57,58,61"
       }
     ]
   },
   "Jammu Wing": {
-    "idle": true,
-    "courts": [],
-    "raw_status_rows": [],
-    "messages": [
+    "idle": false,
+    "courts": [
       {
-        "id": "10",
-        "text": "Mr. Ravinder Gupta AAG is required in court"
+        "court": "4",
+        "item": "114",
+        "coram": "HON'BLE MR. JUSTICE RAJNESH OSWAL"
+      },
+      {
+        "court": "10",
+        "item": "55",
+        "coram": "HON'BLE MR.  JUSTICE RAJESH SEKHRI"
+      },
+      {
+        "court": "12",
+        "item": "25",
+        "coram": "HON'BLE MR. JUSTICE SANJAY PARIHAR"
       }
-    ]
+    ],
+    "raw_status_rows": [],
+    "messages": []
   }
 }
