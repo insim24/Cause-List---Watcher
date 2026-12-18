@@ -1,29 +1,10 @@
 {
- "last_run": "2026-12-17T18:32:07+00:00",
+ "last_run": "2026-12-18T18:13:54+00:00",
  "ok": true,
  "problem": null,
  "linked_now": [],
  "link_failures": [],
- "new_orders": [
-  {
-   "case": "CM(M) 161/2026",
-   "no": 10,
-   "date": "2026-12-03",
-   "pdf": "orders/CM_M_161_2026/010_2026-12-03.pdf"
-  },
-  {
-   "case": "CRM(M) 374/2022",
-   "no": 5,
-   "date": "2026-12-11",
-   "pdf": "orders/CRM_M_374_2022/005_2026-12-11.pdf"
-  },
-  {
-   "case": "CRM(M) 879/2026",
-   "no": 3,
-   "date": "2026-12-16",
-   "pdf": "orders/CRM_M_879_2026/003_2026-12-16.pdf"
-  }
- ],
+ "new_orders": [],
  "errors": [],
  "cases_total": 122,
  "cases_linked": 122,
