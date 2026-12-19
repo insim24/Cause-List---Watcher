@@ -2657,5 +2657,103 @@
     "watch_key": "08212a749c4c7e33",
     "wing": "Jammu",
     "last_seen": "2026-12-18T15:54:36.988250"
+  },
+  "https://jkhighcourt.nic.in/upload/causelist/sgr/2026/Dec/weeklycauselist_21122026/causelist_21122026.pdf": {
+    "hash": "5273eba9777f4b4ba2f4a36062c2d1723f2463b52263f14092b537fe33e39d38",
+    "parser_version": "7-all-wings-jammu-courts",
+    "watch_key": "08212a749c4c7e33",
+    "wing": "Srinagar",
+    "last_seen": "2026-12-19T10:28:32.214459"
+  },
+  "https://jkhighcourt.nic.in/upload/causelist/sgr/2026/Dec/weeklycauselist_21122026/causelist_22122026.pdf": {
+    "hash": "1fded68c54a2f6b57777ffebdff2d2a54ad78c8dab2ae8a74e72bbc0cc4f1d96",
+    "parser_version": "7-all-wings-jammu-courts",
+    "watch_key": "08212a749c4c7e33",
+    "wing": "Srinagar",
+    "last_seen": "2026-12-19T10:28:35.132538"
+  },
+  "https://jkhighcourt.nic.in/upload/causelist/sgr/2026/Dec/weeklycauselist_21122026/causelist_23122026.pdf": {
+    "hash": "85e50c5f3bc58d4e8107ba1d751f8e7ad65ff63100a8df5b7153b08b6638f477",
+    "parser_version": "7-all-wings-jammu-courts",
+    "watch_key": "08212a749c4c7e33",
+    "wing": "Srinagar",
+    "last_seen": "2026-12-19T10:28:37.982287"
+  },
+  "https://jkhighcourt.nic.in/upload/causelist/sgr/2026/Dec/weeklycauselist_21122026/causelist_24122026.pdf": {
+    "hash": "f1f669a71ac243ba78c49170f9826524bb14dc99df36ef5be7d208891904adca",
+    "parser_version": "7-all-wings-jammu-courts",
+    "watch_key": "08212a749c4c7e33",
+    "wing": "Srinagar",
+    "last_seen": "2026-12-19T10:28:41.132746"
+  },
+  "https://jkhighcourt.nic.in/upload/causelist/sgr/2026/Dec/weeklycauselist_21122026/entirelist_sgr.pdf": {
+    "hash": "3b63b139b52467e102187cb5e6415bc7db36559bc057141850f0e151bd35bab4",
+    "parser_version": "7-all-wings-jammu-courts",
+    "watch_key": "08212a749c4c7e33",
+    "wing": "Srinagar",
+    "last_seen": "2026-12-19T10:28:45.437494"
+  },
+  "https://jkhighcourt.nic.in/upload/causelist/sgr/2026/Dec/weeklycauselist_21122026/rjcourtsgr.pdf": {
+    "hash": "c1d683894e652a262868340a548963075704b969cf62b7fe6b1ca0e0828b91dc",
+    "parser_version": "7-all-wings-jammu-courts",
+    "watch_key": "08212a749c4c7e33",
+    "wing": "Srinagar",
+    "last_seen": "2026-12-19T10:28:58.198527"
+  },
+  "https://jkhighcourt.nic.in/upload/causelist/sgr/2026/Dec/weeklycauselist_14122026/Supplementary%20Cause%20List%20-1-%2019.12.2026.pdf": {
+    "hash": "defd53a608c10294408baf4d44cf19eaa271596136070786bf3d0a089680c3b0",
+    "parser_version": "7-all-wings-jammu-courts",
+    "watch_key": "08212a749c4c7e33",
+    "wing": "Srinagar",
+    "last_seen": "2026-12-19T10:28:58.998332"
+  },
+  "https://jkhighcourt.nic.in/upload/causelist/sgr/2026/Dec/weeklycauselist_14122026/Supplementary%20Cause%20List%20-2-%2019.12.2026.pdf": {
+    "hash": "cc1666d9ed754cdc9dbdc90fdce1da5cbe403fdfa347d58e835fa9130682b8f2",
+    "parser_version": "7-all-wings-jammu-courts",
+    "watch_key": "08212a749c4c7e33",
+    "wing": "Srinagar",
+    "last_seen": "2026-12-19T10:28:59.393969"
+  },
+  "https://jkhighcourt.nic.in/upload/causelist/sgr/2026/Dec/weeklycauselist_14122026/Supplementary%20Cause%20List%20-3-%2019.12.2026.pdf": {
+    "hash": "28a744b78521f795d2b1fe26ad54f6a8688372bda983e183596b1d0a1924fe74",
+    "parser_version": "7-all-wings-jammu-courts",
+    "watch_key": "08212a749c4c7e33",
+    "wing": "Srinagar",
+    "last_seen": "2026-12-19T10:28:59.721242"
+  },
+  "https://jkhighcourt.nic.in/upload/causelist/jmu/Causelist_jmu_14_12_2026/sup3abc_19122026.pdf": {
+    "hash": "9f19ebb4cad24d34faf3c4d431039beed1f8701f339ad12588c0a81804b9cc33",
+    "parser_version": "7-all-wings-jammu-courts",
+    "watch_key": "08212a749c4c7e33",
+    "wing": "Jammu",
+    "last_seen": "2026-12-19T10:29:08.111310"
+  },
+  "https://jkhighcourt.nic.in/upload/causelist/jmu/Causelist_jmu_14_12_2026/Court_3_19Dec26_SUPPLEMENTARY%20DB.pdf": {
+    "hash": "41bda058ee1ee63a6f842fdcf00e661ff517e622aaca63bd094fab5f3c508316",
+    "parser_version": "7-all-wings-jammu-courts",
+    "watch_key": "08212a749c4c7e33",
+    "wing": "Jammu",
+    "last_seen": "2026-12-19T10:29:08.455425"
+  },
+  "https://jkhighcourt.nic.in/upload/causelist/jmu/Causelist_jmu_14_12_2026/Court_10_19Dec26_SUPPLEMENTARY%202.pdf": {
+    "hash": "7f2c918f303c41e4abfcaf2d5a0576d5fd4fc367f6b8aa49c871962e5ee83cb2",
+    "parser_version": "7-all-wings-jammu-courts",
+    "watch_key": "08212a749c4c7e33",
+    "wing": "Jammu",
+    "last_seen": "2026-12-19T10:29:08.787013"
+  },
+  "https://jkhighcourt.nic.in/upload/causelist/jmu/Causelist_jmu_14_12_2026/Court_4_19Dec26_SUPPLEMENTARY%202.pdf": {
+    "hash": "d9856e8b0b36fb1cded31fc5c7d054857e7a2198c245a073f02af23c5b753073",
+    "parser_version": "7-all-wings-jammu-courts",
+    "watch_key": "08212a749c4c7e33",
+    "wing": "Jammu",
+    "last_seen": "2026-12-19T10:29:09.113993"
+  },
+  "https://jkhighcourt.nic.in/upload/causelist/ldk/2026/Dec/weeklycauselistladakh_07122026/1%20TO%201%20Court_13%20SUP_21Dec26.pdf": {
+    "hash": "6e5b2f7b111ce59c8e9a53f1d4441a4f993c8c3c7cb7fb6552a310126348323e",
+    "parser_version": "7-all-wings-jammu-courts",
+    "watch_key": "08212a749c4c7e33",
+    "wing": "Ladakh",
+    "last_seen": "2026-12-19T10:29:11.048368"
   }
 }

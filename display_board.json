@@ -3,31 +3,54 @@
     "idle": false,
     "courts": [
       {
-        "court": "3",
-        "item": "45",
-        "coram": "HON'BLE MS. JUSTICE SINDHU SHARMA"
+        "court": "1",
+        "item": "38",
+        "coram": "HON'BLE THE CHIEF JUSTICE , HON'BLE MS. JUSTICE MOKSHA KHAJURIA KAZMI"
+      },
+      {
+        "court": "5",
+        "item": "27",
+        "coram": "HON'BLE MR. JUSTICE SANJAY DHAR"
+      },
+      {
+        "court": "11",
+        "item": "46",
+        "coram": "HON'BLE MR. JUSTICE MOHD YOUSUF WANI"
+      }
+    ],
+    "raw_status_rows": [],
+    "messages": []
+  },
+  "Jammu Wing": {
+    "idle": false,
+    "courts": [
+      {
+        "court": "4",
+        "item": "42",
+        "coram": "HON'BLE MR. JUSTICE RAJNESH OSWAL"
+      },
+      {
+        "court": "9",
+        "item": "71",
+        "coram": "HON'BLE MR.  JUSTICE WASIM SADIQ NARGAL"
+      },
+      {
+        "court": "10",
+        "item": "84",
+        "coram": "HON'BLE MR.  JUSTICE RAJESH SEKHRI"
+      },
+      {
+        "court": "14",
+        "item": "55",
+        "coram": "HON'BLE MR. JUSTICE  YASH PAUL BOURNEY"
       }
     ],
     "raw_status_rows": [],
     "messages": [
       {
-        "id": "7",
-        "text": "Immediate presence of Mr. Adv. Zahoor Ahmad Shah is required in court"
-      },
-      {
-        "id": "2",
-        "text": "single bench matters would be taken up immediately after DB IS OVER"
-      },
-      {
-        "id": "8",
-        "text": "Mentioned matters: 57,58,61"
+        "id": "10",
+        "text": "Advocate Abrar Ahmed and Adarsh Bhagat GA is required in court"
       }
     ]
-  },
-  "Jammu Wing": {
-    "idle": true,
-    "courts": [],
-    "raw_status_rows": [],
-    "messages": []
   }
 }
