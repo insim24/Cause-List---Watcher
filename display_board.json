@@ -3,18 +3,13 @@
     "idle": false,
     "courts": [
       {
-        "court": "1",
-        "item": "38",
-        "coram": "HON'BLE THE CHIEF JUSTICE , HON'BLE MS. JUSTICE MOKSHA KHAJURIA KAZMI"
-      },
-      {
         "court": "5",
         "item": "27",
         "coram": "HON'BLE MR. JUSTICE SANJAY DHAR"
       },
       {
         "court": "11",
-        "item": "46",
+        "item": "48",
         "coram": "HON'BLE MR. JUSTICE MOHD YOUSUF WANI"
       }
     ],
@@ -25,24 +20,9 @@
     "idle": false,
     "courts": [
       {
-        "court": "4",
-        "item": "42",
-        "coram": "HON'BLE MR. JUSTICE RAJNESH OSWAL"
-      },
-      {
-        "court": "9",
-        "item": "71",
-        "coram": "HON'BLE MR.  JUSTICE WASIM SADIQ NARGAL"
-      },
-      {
         "court": "10",
         "item": "84",
         "coram": "HON'BLE MR.  JUSTICE RAJESH SEKHRI"
-      },
-      {
-        "court": "14",
-        "item": "55",
-        "coram": "HON'BLE MR. JUSTICE  YASH PAUL BOURNEY"
       }
     ],
     "raw_status_rows": [],
