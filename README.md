@@ -1,10 +1,15 @@
 # My Causelist Watcher
 
-Automatically checks the J&K High Court, Srinagar Wing causelist page
-(https://jkhighcourt.nic.in/causelistk.php), downloads the day-wise /
-entire / supplementary / registrar PDFs, searches them for your name, and
-keeps a running local file (`cases_auto.json`) plus a viewable dashboard
-(`causelist_dashboard.html`) with a calendar of your listing dates.
+Automatically checks the J&K High Court cause list pages for the Srinagar
+Wing (https://jkhighcourt.nic.in/causelistk.php), Jammu Wing (causelistj.php)
+and Ladakh Bench (causelistl.php), downloads the day-wise / entire /
+supplementary / registrar PDFs, searches them for your name, and keeps a
+running local file (`cases_auto.json`, each case tagged with its wing) plus a
+viewable dashboard (`causelist_dashboard.html`) with a calendar of your
+listing dates.
+
+On GitHub Actions it runs every day at about 11:00 am, 6:00 pm and 11:30 pm
+IST (`.github/workflows/watch.yml`); GitHub may start a run a few minutes late.
 
 This runs on **your own computer or a free GitHub Actions schedule** — not
 inside Claude — because Claude itself currently cannot fetch PDFs from this

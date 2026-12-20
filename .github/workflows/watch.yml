@@ -1,9 +1,12 @@
 name: Check causelist
 
 on:
+  # Every day, Sunday included (the next week's lists are often put up over
+  # the weekend). GitHub runs schedules in UTC, and may start a few minutes late.
   schedule:
-    - cron: "0 5 * * 1-6"
-    - cron: "30 9 * * 1-6"
+    - cron: "30 5 * * *"    # 11:00 am IST
+    - cron: "30 12 * * *"   # 6:00 pm IST
+    - cron: "0 18 * * *"    # 11:30 pm IST
   workflow_dispatch: {}
 
 permissions:
