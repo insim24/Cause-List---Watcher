@@ -1,7 +1,13 @@
 {
   "Srinagar Wing": {
-    "idle": true,
-    "courts": [],
+    "idle": false,
+    "courts": [
+      {
+        "court": "5",
+        "item": "48",
+        "coram": "HON'BLE MR. JUSTICE SANJAY DHAR"
+      }
+    ],
     "raw_status_rows": [],
     "messages": []
   },
