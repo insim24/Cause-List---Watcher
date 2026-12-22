@@ -2944,5 +2944,12 @@
     "watch_key": "08212a749c4c7e33",
     "wing": "Jammu",
     "last_seen": "2026-12-22T12:54:40.671460"
+  },
+  "https://jkhighcourt.nic.in/upload/causelist/sgr/2026/Dec/weeklycauselist_21122026/Supplementary%20Cause%20List%20-%2023.12.2026.pdf": {
+    "hash": "d3a2935cdbd4f6d64a4773938fb6171172272b10cbbb9f789d02b31326f8cbe1",
+    "parser_version": "7-all-wings-jammu-courts",
+    "watch_key": "08212a749c4c7e33",
+    "wing": "Srinagar",
+    "last_seen": "2026-12-22T19:30:43.798715"
   }
 }
