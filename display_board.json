@@ -6,14 +6,8 @@
     "messages": []
   },
   "Jammu Wing": {
-    "idle": false,
-    "courts": [
-      {
-        "court": "9",
-        "item": "35",
-        "coram": "HON'BLE MR.  JUSTICE WASIM SADIQ NARGAL"
-      }
-    ],
+    "idle": true,
+    "courts": [],
     "raw_status_rows": [],
     "messages": [
       {
