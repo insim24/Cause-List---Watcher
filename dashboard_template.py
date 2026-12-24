@@ -154,15 +154,18 @@ TEMPLATE = """<!DOCTYPE html>
   .title-search .fetch-btn{{flex-shrink:0;}}
   .title-search input::placeholder{{color:var(--parchment-faint);}}
   .title-search input:focus{{outline:none;border-color:var(--brass);}}
-  .title-watch-row{{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:-2px 0 12px;font-size:12px;}}
+  .title-watch-row{{margin:-2px 0 12px;}}
   .title-watch-row[hidden]{{display:none;}}
-  .title-watch-label{{font-family:var(--font-mono);font-size:10px;letter-spacing:.6px;text-transform:uppercase;color:var(--parchment-faint);}}
-  .title-watch{{display:inline-flex;align-items:center;gap:4px;background:var(--brass-soft);color:var(--brass);
-    border:1px solid var(--brass-line);border-radius:999px;padding:2px 4px 2px 10px;margin:0 6px 4px 0;}}
-  .title-watch button{{background:none;border:none;color:inherit;cursor:pointer;font-size:14px;line-height:1;
-    padding:0 5px;border-radius:50%;}}
-  .title-watch button:hover,.title-watch button:focus-visible{{background:var(--brass-line);outline:none;}}
-  .title-watch-note{{font-size:11px;color:var(--parchment-faint);}}
+  /* the popover itself is the .adv-filter dropdown; these are its rows */
+  #watchPop{{width:max-content;max-width:min(340px,calc(100vw - 48px));}}
+  .title-watch{{display:flex;align-items:center;justify-content:space-between;gap:9px;padding:4px 4px 4px 9px;border-radius:5px;
+    font-size:12.5px;color:var(--parchment);}}
+  .title-watch:hover{{background:var(--ink-700);}}
+  .title-watch span{{min-width:0;overflow-wrap:anywhere;}}
+  .title-watch button{{background:none;border:none;color:var(--parchment-dim);cursor:pointer;font-size:16px;line-height:1;
+    width:28px;height:28px;flex:none;padding:0;border-radius:50%;}}
+  .title-watch button:hover,.title-watch button:focus-visible{{background:var(--brass-soft);color:var(--brass);outline:none;}}
+  .title-watch-note{{font-size:11px;line-height:1.4;color:var(--parchment-faint);padding:4px 9px 5px;}}
   /* which wing/bench a case is listed in: court numbers repeat across them */
   .wing-tag{{display:inline-block;font-family:var(--font-mono);font-size:9.5px;letter-spacing:.5px;text-transform:uppercase;
     padding:1px 6px;border-radius:4px;border:1px solid var(--line);color:var(--parchment-dim);background:var(--ink-700);
@@ -551,9 +554,14 @@ TEMPLATE = """<!DOCTYPE html>
     <a href="#" class="fetch-manual-link" id="manualTokenLink">or paste a token manually</a>
   </div>
   <div class="title-watch-row" id="titleWatchRow" hidden>
-    <span class="title-watch-label">Saved searches</span>
-    <span id="titleWatchList"></span>
-    <span class="title-watch-note">Checked against every cause list on each fetch (whole words, any case).</span>
+    <div class="adv-filter" data-filter="watch">
+      <button type="button" class="adv-btn" id="watchBtn" aria-haspopup="true" aria-controls="watchPop" aria-expanded="false"><span class="adv-cap">Saved searches</span><b id="watchCount"></b><span class="adv-caret">&#9662;</span></button>
+      <div class="adv-pop" id="watchPop" role="group" aria-label="Saved searches" hidden>
+        <div id="titleWatchList"></div>
+        <div class="adv-sep"></div>
+        <div class="title-watch-note">Checked against every cause list on each fetch (whole words, any case).</div>
+      </div>
+    </div>
   </div>
   <div class="run-status" id="runStatus" role="status" hidden></div>
 
@@ -817,7 +825,10 @@ var FILTER_GROUPS = [
   {{id: 'adv', cap: 'Advocates', labels: function(m){{ return m.people || []; }}}},
   {{id: 'srch', cap: 'Found by search', labels: function(m){{ return (m.titles || []).map(searchLabel); }}}}
 ];
-var openFilter = null;   // 'adv' | 'srch' | null
+// The Saved searches popover (renderTitleWatches) is not a filter, but opens
+// and closes with these, so only one dropdown is ever open.
+var POP_IDS = FILTER_GROUPS.map(function(g){{ return g.id; }}).concat('watch');
+var openFilter = null;   // one of POP_IDS, or null
 var advPopOpen = false;  // kept in step with openFilter (older callers)
 function groupChoices(g){{
   return Array.from(new Set(MATCHES.reduce(function(acc, m){{ return acc.concat(g.labels(m)); }}, [])));
@@ -852,19 +863,19 @@ function renderChips(){{
         }}).join('')+
       '</div></div>';
   }});
-  if (!html){{ box.style.display = 'none'; openFilter = null; advPopOpen = false; box.innerHTML = ''; return; }}
-  if (openFilter && html.indexOf('id="'+openFilter+'Pop"') === -1) openFilter = null;   // its dropdown went away
+  if (openFilter && openFilter !== 'watch' && html.indexOf('id="'+openFilter+'Pop"') === -1) openFilter = null;   // its dropdown went away
   advPopOpen = openFilter === 'adv';
+  if (!html){{ box.style.display = 'none'; box.innerHTML = ''; return; }}
   box.style.display = 'flex';
   box.innerHTML = html;
 }}
-function setFilterPop(id){{   // open one dropdown (closing the other), or none
+function setFilterPop(id){{   // open one dropdown (closing the others), or none
   openFilter = id;
   advPopOpen = id === 'adv';
-  FILTER_GROUPS.forEach(function(g){{
-    var pop = document.getElementById(g.id + 'Pop'), btn = document.getElementById(g.id + 'Btn');
-    if (pop) pop.hidden = g.id !== id;
-    if (btn) btn.setAttribute('aria-expanded', g.id === id ? 'true' : 'false');
+  POP_IDS.forEach(function(p){{
+    var pop = document.getElementById(p + 'Pop'), btn = document.getElementById(p + 'Btn');
+    if (pop) pop.hidden = p !== id;
+    if (btn) btn.setAttribute('aria-expanded', p === id ? 'true' : 'false');
   }});
 }}
 function setAdvPop(open){{ setFilterPop(open ? 'adv' : null); }}
@@ -2846,12 +2857,16 @@ function normWords(s){{ return String(s||'').toLowerCase().replace(/[^a-z0-9]+/g
 function sameTerm(a, b){{ return normWords(a) === normWords(b); }}
 
 function renderTitleWatches(){{
-  var row = document.getElementById('titleWatchRow');
+  var row = document.getElementById('titleWatchRow'), listEl = document.getElementById('titleWatchList');
+  var hadFocus = listEl.contains(document.activeElement);
   row.hidden = !titleWatches.length;
-  document.getElementById('titleWatchList').innerHTML = titleWatches.map(function(w, i){{
-    return '<span class="title-watch">'+esc(w.term)+
-      '<button type="button" data-unwatch="'+i+'" title="Remove this saved search" aria-label="Remove saved search '+esc(w.term)+'">&times;</button></span>';
+  if (row.hidden && openFilter === 'watch') setFilterPop(null);
+  document.getElementById('watchCount').textContent = '(' + titleWatches.length + ')';
+  listEl.innerHTML = titleWatches.map(function(w, i){{
+    return '<div class="title-watch"><span>'+esc(w.term)+'</span>'+
+      '<button type="button" data-unwatch="'+i+'" title="Remove this saved search" aria-label="Remove saved search '+esc(w.term)+'">&times;</button></div>';
   }}).join('');
+  if (hadFocus && !row.hidden) document.getElementById('watchBtn').focus();   // the button in focus was redrawn
   row.querySelectorAll('[data-unwatch]').forEach(function(btn){{
     btn.addEventListener('click', function(){{
       var w = titleWatches[Number(btn.getAttribute('data-unwatch'))];
@@ -3152,13 +3167,15 @@ document.getElementById('boardToggleBtn').addEventListener('click', function(){{
   setMinimized('board', !isMinimized('board', true));
   renderBoard();
 }});
-// advocate filter
-document.getElementById('personChips').addEventListener('click', function(e){{
+// advocate / search filters, and the Saved searches popover
+function onPopBtnClick(e){{
   var btn = e.target.closest('.adv-btn');
   if (!btn) return;
   var id = btn.closest('.adv-filter').getAttribute('data-filter');
   setFilterPop(openFilter === id ? null : id);
-}});
+}}
+document.getElementById('personChips').addEventListener('click', onPopBtnClick);
+document.getElementById('titleWatchRow').addEventListener('click', onPopBtnClick);
 document.getElementById('personChips').addEventListener('change', function(e){{
   var t = e.target, name = t.getAttribute('data-adv');
   if (t.hasAttribute('data-adv-all')){{
