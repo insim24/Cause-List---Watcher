@@ -1,35 +1,11 @@
 {
-  "cases": {
-    "WPC463/2025": {
-      "keys": [
-        "WPC463/2025"
-      ],
-      "label": "WP(C) 463/2025 CM(1095/2025) CM(4969/2026) c/w i)CCP(S) 109/2025 ii)CCP(S) 167/2026 · DR SHABNAM ANDRABI AND ORS(SENIOR CITIZEN) Vs COLLECTOR AGRARIAN REFORMS/ASSISTANT COMMISSIONER (REVENUE DEPARTMENT) AND ORS DR SHABNAM ANDRABI AND ORS Vs SYED MANZOOR AHMAD, TEHSILDAR KAPRAN (REVENUE) AND ORS DR SHABNAM ANDRABI AND ORS Vs TARIQ AHMAD MALIK AND OTHERS",
-      "wing": "Srinagar",
-      "deleted_at": "2026-12-24T18:36:27.282Z",
-      "purge": true
-    },
-    "WPC3254/2026": {
-      "keys": [
-        "WPC3254/2026",
-        "CAVEAT3225/2026"
-      ],
-      "label": "CM(9176/2026) IN WP(C) 3254/2026 DISPENSING CM(9175/2026) Caveat 3225/2026 · MIAN SYED GHULAM MOHI-UD- DIN(SENIOR CITIZEN) Vs SYED MANZOOR AHMAD AND OTHERS SYED MANZOOR AHMAD Vs SYED GHULAM MOHI UD DIN",
-      "wing": "Srinagar",
-      "deleted_at": "2026-12-24T18:36:27.282Z",
-      "purge": true
-    },
-    "CRLAS6/2023": {
-      "keys": [
-        "CRLAS6/2023"
-      ],
-      "label": "CrlA(S) 6/2023 CrlM(1582/2023) CrlM(900/2023) · DEEPAK KAPOOR Vs STATE OF J AND K (HOME DEPARTMENT)",
-      "wing": "Srinagar",
-      "deleted_at": "2026-12-24T18:51:33.784Z",
-      "purge": true
-    }
-  },
+  "cases": {},
   "orders": {},
-  "purged_cases": [],
+  "purged_cases": [
+    "CAVEAT3225/2026",
+    "CRLAS6/2023",
+    "WPC3254/2026",
+    "WPC463/2025"
+  ],
   "purged_orders": {}
 }
