@@ -549,18 +549,34 @@ test('advocates and saved searches are two dropdowns, each with only its own kin
   };
   tick('srchPop', 'Search: Ghulam Nabi');
   assert.strictEqual(doc.getElementById('srchLabel').textContent, 'Search: Ghulam Nabi');
-  assert.strictEqual(doc.getElementById('advLabel').textContent, 'None');   // no advocate ticked: none of theirs shown
-  assert.deepStrictEqual(w.filtered().map((m) => m.caseNo), ['WP(C) 8882/2026']);
-  assert.strictEqual(doc.getElementById('srchPop').hidden, false);          // stays open while ticking
-  // ticking an advocate too adds their cases (still one OR-selection)
-  tick('advPop', 'Owais Ashraf');
-  assert.ok(w.filtered().some((m) => m.caseNo === 'WP(C) 8882/2026') && w.filtered().some((m) => (m.people || []).includes('Owais Ashraf')));
-  // "All cases" in either one clears both
-  const all = doc.querySelector('#advPop input[data-adv-all]');
-  all.checked = true; all.dispatchEvent(new w.Event('change', { bubbles: true }));
-  assert.strictEqual(w.filtered().length, w.MATCHES.length);
+  // the other dropdown is untouched: still "All", its cases still shown
+  const allBox = (pop) => doc.querySelector('#' + pop + ' input[data-adv-all]');
+  const shown = () => w.filtered().map((m) => m.caseNo);
+  const advCases = w.MATCHES.filter((m) => (m.people || []).length);
   assert.strictEqual(doc.getElementById('advLabel').textContent, 'All');
+  assert.strictEqual(allBox('advPop').checked, true);
+  assert.strictEqual(allBox('srchPop').checked, false);
+  assert.ok(shown().includes('WP(C) 8882/2026') && !shown().includes('WP(C) 8881/2026'));
+  assert.strictEqual(w.filtered().length, advCases.length + 1);
+  assert.strictEqual(doc.getElementById('srchPop').hidden, false);          // stays open while ticking
+  // ticking an advocate too narrows only the advocates' cases
+  tick('advPop', 'Owais Ashraf');
+  const owais = advCases.filter((m) => m.people.includes('Owais Ashraf')).length;
+  assert.ok(owais > 0 && owais < advCases.length);
+  assert.strictEqual(w.filtered().length, owais + 1);
+  assert.strictEqual(doc.getElementById('srchLabel').textContent, 'Search: Ghulam Nabi');
+  // "All cases" clears its own dropdown, not the other
+  const setAll = (pop, on) => { const b = allBox(pop); b.checked = on; b.dispatchEvent(new w.Event('change', { bubbles: true })); };
+  setAll('srchPop', true);
   assert.strictEqual(doc.getElementById('srchLabel').textContent, 'All');
+  assert.strictEqual(doc.getElementById('advLabel').textContent, 'Owais Ashraf');
+  assert.strictEqual(w.filtered().length, owais + 2);
+  // ...and stays ticked until a name in that same dropdown is picked
+  setAll('srchPop', false);
+  assert.strictEqual(allBox('srchPop').checked, true);
+  setAll('advPop', true);
+  assert.strictEqual(doc.getElementById('advLabel').textContent, 'All');
+  assert.strictEqual(w.filtered().length, w.MATCHES.length);
 });
 
 test('a ticked saved search keeps its dropdown even when it is the only search', opt, async () => {

@@ -188,8 +188,9 @@ test('dashboard: Search saves the term, runs a fetch, then shows the hits', { sk
   const ticked = [...doc.querySelectorAll('#srchPop input[data-adv]')].filter((x) => x.checked).map((x) => x.getAttribute('data-adv'));
   assert.deepStrictEqual(ticked, ['Search: Abdul Rashid Sofi']);
   const rows = [...doc.querySelectorAll('#tableBody tr')];
-  assert.strictEqual(rows.length, 1);
-  assert.match(rows[0].textContent, /WP\(C\) 3319\/2025/);
+  // the advocates' own cases stay listed too: each dropdown narrows only its own
+  assert.strictEqual(rows.filter((r) => /WP\(C\) 3319\/2025/.test(r.textContent)).length, 1);
+  assert.strictEqual(doc.getElementById('advLabel').textContent, 'All');
   // All Cases no longer has an Advocate / Search column: the active chip
   // above (and the docket card below) say how the case was found
   assert.match(doc.getElementById('titleWatchList').textContent, /Abdul Rashid Sofi/);
