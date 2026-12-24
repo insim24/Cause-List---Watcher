@@ -34,6 +34,7 @@ import pdfplumber
 import requests
 from bs4 import BeautifulSoup
 
+import deletions
 import ecourts_client as ec
 from order_dates import next_hearing_date
 
@@ -287,14 +288,17 @@ def backfill_next_dates(cases):
     return n
 
 
-def latest_orders(cases):
+def latest_orders(cases, hidden=None):
     """{case key: the case's most recent order, with its full text}. Among
     orders on the same date the highest-numbered one wins. Re-uploads and
     orders whose PDF couldn't be read as text are skipped for the text, but
-    a scanned latest order is still listed (flagged no_text)."""
+    a scanned latest order is still listed (flagged no_text). `hidden`
+    ({key: {tokens}}) leaves out orders in the dashboard's Recently deleted."""
     out = {}
+    hidden = hidden or {}
     for key, entry in cases.items():
-        orders = [o for o in entry.get("orders", []) if o.get("pdf") and not o.get("duplicate_of")]
+        orders = [o for o in entry.get("orders", []) if o.get("pdf") and not o.get("duplicate_of")
+                  and o.get("token") not in hidden.get(key, ())]
         if not orders:
             continue
         o = max(orders, key=lambda r: (r.get("date") or "", r.get("no") or 0))
@@ -341,8 +345,9 @@ def needs_link(entry, now):
     return True
 
 
-def check_case(portal, key, entry, download=True):
-    """Downloads new orders for one linked case. Returns the new order records."""
+def check_case(portal, key, entry, download=True, skip=()):
+    """Downloads new orders for one linked case. Returns the new order records.
+    Orders whose token is in `skip` (deleted from the dashboard) are left alone."""
     rows = parse_orders(portal.history(entry))
     entry["last_checked"] = now_iso()
     orders = entry.setdefault("orders", [])
@@ -351,7 +356,7 @@ def check_case(portal, key, entry, download=True):
     new = []
     slug = case_slug(key)
     for row in rows:
-        if row["token"] in seen_tokens:
+        if row["token"] in seen_tokens or row["token"] in skip:
             continue
         rec = {k: row[k] for k in ("no", "date", "judge", "token")}
         rec["fetched_at"] = now_iso()
@@ -406,6 +411,13 @@ def run(only=None, download=True, manual_captcha=False, wing=None):
     for old in aliases:
         cases.pop(old, None)  # its orders live under the new number
     tracked = tracked_cases(matches, aliases)
+    # cases deleted from the dashboard (Recently deleted or for good) aren't checked
+    deleted = deletions.load()
+    in_bin = set(deletions.deleted_case_keys(deleted)) - set(deleted.get("purged_cases", []))
+    gone = deletions.deleted_case_keys(deleted)
+    # Recently deleted cases keep their latest order, for when they're restored
+    restorable = {k for k, v in tracked.items() if deletions.index_case_key(k, v["wing"]) in in_bin}
+    tracked = {k: v for k, v in tracked.items() if deletions.index_case_key(k, v["wing"]) not in gone}
     if only or wing:
         tracked = {k: v for k, v in tracked.items()
                    if (not only or norm_type(plain_key(k)) == norm_type(only)) and (not wing or v["wing"] == wing)}
@@ -464,7 +476,8 @@ def run(only=None, download=True, manual_captcha=False, wing=None):
         if entry.get("status") != "linked":
             continue
         try:
-            for rec in check_case(portal, key, entry, download=download):
+            for rec in check_case(portal, key, entry, download=download,
+                                  skip=deletions.skip_tokens(deleted, key)):
                 status["new_orders"].append({"case": key, "no": rec.get("no"), "date": rec.get("date"),
                                              "pdf": rec.get("pdf")})
                 log.info("New order: %s #%s (%s)", key, rec.get("no"), rec.get("date"))
@@ -476,7 +489,8 @@ def run(only=None, download=True, manual_captcha=False, wing=None):
     index["updated"] = now_iso()
     save_json(INDEX_FILE, index)
     if not (only or wing):  # a partial run would otherwise drop every other case
-        save_json(LATEST_FILE, latest_orders({k: cases[k] for k in tracked}))
+        save_json(LATEST_FILE, latest_orders({k: cases[k] for k in set(tracked) | restorable if k in cases},
+                                             deletions.deleted_order_tokens(deleted)))
     linked = sum(1 for k in tracked if cases[k].get("status") == "linked")
     if tracked and linked == 0 and status["link_failures"]:
         status.update(ok=False, problem={"kind": "link_failed",

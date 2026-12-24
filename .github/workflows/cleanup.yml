@@ -1,0 +1,49 @@
+name: Apply deletions
+
+# Removes for good the cases and orders deleted from the dashboard (see
+# deletions.py): straight away when "Delete forever" is clicked (the
+# dashboard dispatches this), and every morning for anything that has been in
+# Recently deleted for 30 days.
+on:
+  schedule:
+    - cron: "15 0 * * *"   # 5:45 am IST
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+# same group as "Fetch new orders": both rewrite orders_index.json
+concurrency:
+  group: orders
+  cancel-in-progress: false
+
+jobs:
+  cleanup:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.11"
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+      - name: Remove deleted cases and orders
+        run: |
+          git config user.name "causelist-bot"
+          git config user.email "actions@users.noreply.github.com"
+          # deleted.json or cases_auto.json can change on GitHub while this
+          # runs; if the push is refused, start again from the latest copy
+          for attempt in 1 2 3; do
+            python deletions.py
+            for f in orders orders_index.json latest_orders.json cases_auto.json deleted.json causelist_dashboard.html; do
+              if [ -e "$f" ] || git ls-files --error-unmatch "$f" >/dev/null 2>&1; then git add -A "$f"; fi
+            done
+            if git diff --cached --quiet; then exit 0; fi
+            git commit -q -m "Remove deleted cases and orders"
+            if git pull --rebase origin main && git push; then exit 0; fi
+            git rebase --abort 2>/dev/null || true
+            git fetch -q origin main
+            git reset -q --hard origin/main
+          done
+          exit 1

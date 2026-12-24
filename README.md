@@ -245,6 +245,24 @@ Files: `orders/<case>/<NNN>_<date>.pdf` and `.txt`, `orders_index.json`
 order with its full text), `orders_status.json` (the last run, for the
 dashboard), `orders.log`.
 
+## Deleting cases and orders
+
+On the dashboard (signed in with GitHub, as for next dates), tick cases in
+**All cases**, or orders in **Court orders** or a case's orders panel, and
+click **Delete selected**. **Select all** ticks everything currently listed.
+
+- Deleted items move to **Recently deleted** at the bottom of the page. They
+  are hidden everywhere and can be **restored** for 30 days.
+- After 30 days, or straight away with **Delete forever**, they are removed for
+  good: a case's cause-list rows and its orders' PDF and text files, or an
+  order's files. Cases listed with it as connected matters keep their orders.
+- A case deleted for good is never added back, even if it is listed again, and
+  a deleted order is never downloaded again.
+
+The list is kept in `deleted.json`. The removal is done by `deletions.py`, run
+by the "Apply deletions" workflow (`.github/workflows/cleanup.yml`) when you
+click Delete forever and every morning at 5:45 am IST.
+
 ## Notes on accuracy
 
 Court No. / Sr. No. / Case No. are extracted heuristically from the text

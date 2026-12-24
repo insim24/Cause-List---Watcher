@@ -40,6 +40,7 @@ from causelist_core import (
     match_people,
     primary_case_id,
 )
+import deletions
 from dashboard_template import render_dashboard
 from display_board import fetch_display_board
 
@@ -447,6 +448,13 @@ def run(dry_run=False):
     pruned = prune_titles(matches, titles)
     if pruned:
         logging.info("Removed %d case(s) found only by searches that have since been removed", pruned)
+    # cases deleted for good from the dashboard are never saved again
+    deleted = deletions.load()
+    blocked = [r for r in new_results_total if deletions.row_blocked(r, deleted)]
+    if blocked:
+        logging.info("Skipped %d listing(s) of cases you deleted", len(blocked))
+        new_results_total = [r for r in new_results_total if not deletions.row_blocked(r, deleted)]
+    matches = [r for r in matches if not deletions.row_blocked(r, deleted)]
     matches, added = merge_matches(matches, new_results_total)
     save_json(DATA_FILE, matches)
     save_json(MANIFEST_FILE, manifest)
@@ -460,6 +468,17 @@ def run(dry_run=False):
             r.get("person") or ("search: " + ", ".join(r.get("titles", []))), r.get("date"), r.get("wing"),
             r.get("court"), r.get("sr"), r.get("caseNo"),
         )
+
+
+def rerender_dashboard():
+    """Rebuilds the dashboard from the saved data, without reading the cause
+    lists or the live board (used after deletions.py removes cases)."""
+    people_label = ", ".join(p["person"] for p in build_people(load_config()))
+    html = render_dashboard(load_json(DATA_FILE, []), people_label,
+                            source_note="updated " + datetime.now().strftime("%d %b %Y, %I:%M %p"),
+                            board=load_json(DISPLAY_BOARD_FILE, None))
+    with open(DASHBOARD_FILE, "w", encoding="utf-8") as f:
+        f.write(html)
 
 
 def refresh_board_and_dashboard(session, matches, people_label):
