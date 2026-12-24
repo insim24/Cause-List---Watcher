@@ -18,6 +18,15 @@
       "wing": "Srinagar",
       "deleted_at": "2026-12-24T18:36:27.282Z",
       "purge": false
+    },
+    "CRLAS6/2023": {
+      "keys": [
+        "CRLAS6/2023"
+      ],
+      "label": "CrlA(S) 6/2023 CrlM(1582/2023) CrlM(900/2023) · DEEPAK KAPOOR Vs STATE OF J AND K (HOME DEPARTMENT)",
+      "wing": "Srinagar",
+      "deleted_at": "2026-12-24T18:51:33.784Z",
+      "purge": false
     }
   },
   "orders": {},
