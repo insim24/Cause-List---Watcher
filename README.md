@@ -271,6 +271,19 @@ layout of each PDF — this generally works well but formatting varies. Treat
 matched text snippet for each entry so you can sanity-check it against the
 actual PDF if something looks off.
 
+## Alerts (push notifications)
+
+**Enable alerts** on the dashboard asks for notification permission, subscribes
+that device to Web Push and saves the subscription to `push_subscriptions.json`
+(same GitHub sign-in as Fetch). On iPad/iPhone this only works from the Home
+Screen app, on iOS 16.4 or later.
+
+Nothing sends pushes while the dashboard is closed yet. The sender will need
+these GitHub Actions secrets: `VAPID_PRIVATE_KEY` (never commit it),
+`VAPID_PUBLIC_KEY` (must match the one in `dashboard_template.py`) and
+`VAPID_SUBJECT` (a contact, `mailto:you@example.com`). Changing the key pair
+means every device has to turn alerts on again.
+
 ## Files
 
 - `causelist_watcher.py` — the script you run
@@ -279,6 +292,8 @@ actual PDF if something looks off.
 - `config.json` — your name/settings (create this from `config.example.json`)
 - `cases_auto.json` — accumulated saved matches (created after first run)
 - `title_watches.json` — case-title searches saved from the dashboard's Search box
+- `push_subscriptions.json` — devices that turned on alerts (created by the first one)
+- `sw.js` — service worker that shows push notifications
 - `manifest.json` — tracks which PDFs were already processed (created after first run)
 - `causelist_dashboard.html` — the viewable result (created/updated after each run)
 - `watcher.log` — run history / errors
