@@ -259,7 +259,7 @@ test('without latest_orders.json the Order column still shows the order, PDF and
   assert.match(cell.querySelector('[data-orders-case]').textContent, /All 2 orders/);
 });
 
-test('search covers hidden fields and order text; advocate chips still filter', opt, async () => {
+test('search covers hidden fields and order text; the advocate filter picks one or several', opt, async () => {
   const { w, doc } = await load({ index: caseIndex(), status: STATUS, latest: LATEST, matches: MATCHES.concat([TODAY_CASE]) });
   const box = doc.getElementById('searchBox');
   const search = (q) => { box.value = q; box.dispatchEvent(new w.Event('input')); return [...doc.querySelectorAll('#tableBody tr:not(.group-row):not(.case-detail)')]; };
@@ -268,12 +268,36 @@ test('search covers hidden fields and order text; advocate chips still filter', 
   assert.ok(search('mohtasim').length > 1);                                            // advocate
   search('');
   const all = doc.querySelectorAll('#tableBody tr:not(.group-row):not(.case-detail)').length;
-  const chip = [...doc.querySelectorAll('#personChips .chip-btn')].find((b) => b.textContent === 'Owais Ashraf');
-  chip.click();
-  const filtered = [...doc.querySelectorAll('#tableBody tr:not(.group-row):not(.case-detail)')];
-  assert.ok(filtered.length > 0 && filtered.length < all);
-  const grouped = w.groupByCase(w.filtered());
-  assert.ok(grouped.every((g) => /Owais Ashraf/.test(g.person)));
+  const rowsNow = () => doc.querySelectorAll('#tableBody tr:not(.group-row):not(.case-detail)').length;
+  const tickAdv = (name) => {
+    const box = [...doc.querySelectorAll('#advPop input[data-adv]')].find((x) => x.getAttribute('data-adv') === name);
+    box.checked = !box.checked;
+    box.dispatchEvent(new w.Event('change', { bubbles: true }));
+  };
+  assert.strictEqual(doc.getElementById('advLabel').textContent, 'All');
+  assert.strictEqual(doc.getElementById('advPop').hidden, true);
+  doc.getElementById('advBtn').click();
+  assert.strictEqual(doc.getElementById('advPop').hidden, false);
+  tickAdv('Owais Ashraf');
+  const one = rowsNow();
+  assert.ok(one > 0 && one < all);
+  assert.strictEqual(doc.getElementById('advLabel').textContent, 'Owais Ashraf');
+  assert.ok(w.groupByCase(w.filtered()).every((g) => /Owais Ashraf/.test(g.person)));
+  assert.strictEqual(doc.getElementById('advPop').hidden, false);   // stays open while ticking
+  // a second advocate adds their cases: the union, not the overlap
+  tickAdv('Saqib Fayaz');
+  assert.strictEqual(doc.getElementById('advLabel').textContent, '2 selected');
+  assert.ok(rowsNow() > one);
+  assert.ok(w.groupByCase(w.filtered()).every((g) => /Owais Ashraf|Saqib Fayaz/.test(g.person)));
+  assert.ok(w.filtered().some((m) => (m.people || []).includes('Saqib Fayaz') && !(m.people || []).includes('Owais Ashraf')));
+  // "All" clears the filter; clicking outside closes the list
+  const allBox = doc.querySelector('#advPop input[data-adv-all]');
+  allBox.checked = true;
+  allBox.dispatchEvent(new w.Event('change', { bubbles: true }));
+  assert.strictEqual(rowsNow(), all);
+  assert.strictEqual(doc.getElementById('advLabel').textContent, 'All');
+  doc.body.click();
+  assert.strictEqual(doc.getElementById('advPop').hidden, true);
 });
 
 test('sorting: Case sorts by case name; today\'s cases stay pinned on top', opt, async () => {
@@ -365,25 +389,41 @@ test('the 5-minute poll refreshes All Cases and the order data', opt, async () =
   assert.strictEqual(row(doc, /CRM\(M\) 333\/2022/).cells[3].querySelector('.ord-gist').textContent, 'Disposed of.');
 });
 
-test('Upcoming minimizes from its header and stays minimized on the next visit', opt, async () => {
+test('Upcoming Cases starts hidden behind a labelled button and remembers your choice', opt, async () => {
   let r = await load({ index: caseIndex(), status: STATUS });
   const card = () => r.doc.getElementById('agendaCard');
-  assert.ok(!card().classList.contains('collapsed'));
-  r.doc.getElementById('agendaTitle').click();
+  const btn = () => r.doc.getElementById('agendaToggle');
   assert.ok(card().classList.contains('collapsed'));
-  assert.strictEqual(r.doc.getElementById('agendaToggle').getAttribute('aria-expanded'), 'false');
+  assert.strictEqual(btn().textContent, 'Show Upcoming Cases');
+  assert.strictEqual(btn().getAttribute('aria-expanded'), 'false');
+  btn().click();
+  assert.ok(!card().classList.contains('collapsed'));
+  assert.strictEqual(btn().textContent, 'Hide Upcoming Cases');
+  assert.strictEqual(r.w.localStorage.getItem('minimized:agenda'), '0');
+  r = await load({ index: caseIndex(), status: STATUS, storage: { 'minimized:agenda': '0' } });
+  assert.ok(!card().classList.contains('collapsed'));   // still shown on the next visit
+  r.doc.getElementById('agendaTitle').click();           // the header works too
+  assert.ok(card().classList.contains('collapsed'));
   assert.strictEqual(r.w.localStorage.getItem('minimized:agenda'), '1');
   r = await load({ index: caseIndex(), status: STATUS, storage: { 'minimized:agenda': '1' } });
   assert.ok(card().classList.contains('collapsed'));
-  r.doc.getElementById('agendaToggle').click();
-  assert.ok(!card().classList.contains('collapsed'));
-  assert.strictEqual(r.w.localStorage.getItem('minimized:agenda'), null);
 });
 
-test('each wing card minimizes on its own and stays so across refreshes and visits', opt, async () => {
+test('the Display Board opens from one button; each wing still minimizes on its own, remembered across visits', opt, async () => {
   const BOARD = { 'Srinagar Wing': { idle: true }, 'Jammu Wing': { idle: true } };
   let r = await load({ index: caseIndex(), status: STATUS });
   r.w.BOARD = BOARD; r.w.renderBoard();
+  // the whole board starts hidden behind one button
+  const row = () => r.doc.getElementById('boardRow');
+  assert.strictEqual(r.doc.getElementById('boardToggleRow').hidden, false);
+  assert.strictEqual(row().style.display, 'none');
+  assert.strictEqual(r.doc.getElementById('boardToggleBtn').textContent, 'Show Display Board');
+  r.doc.getElementById('boardToggleBtn').click();
+  assert.strictEqual(row().style.display, 'grid');
+  assert.strictEqual(r.doc.getElementById('boardToggleBtn').textContent, 'Hide Display Board');
+  r.w.renderBoard();   // stays open across the 15-second refresh
+  assert.strictEqual(row().style.display, 'grid');
+  assert.strictEqual(r.w.localStorage.getItem('minimized:board'), '0');
   const wing = (name) => [...r.doc.querySelectorAll('.wing-card')].find((c) => c.querySelector('h3').textContent.startsWith(name));
   wing('Jammu Wing').querySelector('.panel-toggle').click();
   assert.ok(wing('Jammu Wing').classList.contains('collapsed'));
@@ -392,8 +432,9 @@ test('each wing card minimizes on its own and stays so across refreshes and visi
   assert.ok(wing('Jammu Wing').classList.contains('collapsed'));
   assert.strictEqual(r.w.localStorage.getItem('minimized:wing:Jammu Wing'), '1');
   assert.strictEqual(r.w.localStorage.getItem('minimized:wing:Srinagar Wing'), null);
-  r = await load({ index: caseIndex(), status: STATUS, storage: { 'minimized:wing:Srinagar Wing': '1' } });
+  r = await load({ index: caseIndex(), status: STATUS, storage: { 'minimized:wing:Srinagar Wing': '1', 'minimized:board': '0' } });
   r.w.BOARD = BOARD; r.w.renderBoard();
+  assert.strictEqual(row().style.display, 'grid');   // remembered as open
   assert.ok(wing('Srinagar Wing').classList.contains('collapsed'));
   assert.ok(!wing('Jammu Wing').classList.contains('collapsed'));
   wing('Srinagar Wing').querySelector('h3').click();
@@ -448,4 +489,43 @@ test('a failed order run says so and re-enables the button', opt, async () => {
   await new Promise((r) => setTimeout(r, 300));
   assert.match(doc.getElementById('fetchStatus').textContent, /failure/);
   assert.strictEqual(doc.getElementById('ordersBtn').disabled, false);
+});
+
+test('calendar: a next date known only from the last order shows, marked apart, and opens its cases', opt, async () => {
+  const d = new Date(); d.setDate(d.getDate() + 20);
+  const nd = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+  const latest = { 'CRM(M) 333/2022': Object.assign({}, LATEST['CRM(M) 333/2022'], { next_date: nd }) };
+  const { w, doc, errors } = await load({ index: caseIndex(), status: STATUS, latest });
+  assert.deepStrictEqual(errors, []);
+  const cell = () => doc.querySelector('[data-day="' + nd + '"]');
+  // shows as soon as the orders load, without the calendar being redrawn by hand
+  if (nd.slice(0, 7) === w.todayIso().slice(0, 7)) assert.ok(cell().classList.contains('has-order-date'));
+  w.calCursor = new Date(nd + 'T00:00:00');
+  w.renderCalendar();
+  assert.ok(cell().classList.contains('has-order-date'), cell().className);
+  assert.ok(!cell().classList.contains('has-case'));
+  assert.strictEqual(cell().querySelector('.stamp.order').textContent, '1');
+  assert.match(cell().getAttribute('title'), /next date in the last order/);
+  // clicking it lists the case in the agenda (shown even though Upcoming starts hidden) and filters All Cases
+  cell().click();
+  assert.ok(!doc.getElementById('agendaCard').classList.contains('collapsed'));
+  assert.match(doc.getElementById('agendaBody').textContent, /not on a cause list yet/);
+  assert.match(doc.getElementById('agendaBody').textContent, /CRM\(M\) 333\/2022/);
+  const rows = [...doc.querySelectorAll('#tableBody tr:not(.group-row):not(.case-detail)')];
+  assert.strictEqual(rows.length, 1);
+  assert.match(rows[0].textContent, /CRM\(M\) 333\/2022/);
+  assert.strictEqual(w.localStorage.getItem('minimized:agenda'), null);   // your saved choice is untouched
+});
+
+test('calendar: an order date the case is already listed on is not counted twice', opt, async () => {
+  // CRM(M) 333/2022 is listed on 2026-10-05 in the fixture
+  const latest = { 'CRM(M) 333/2022': Object.assign({}, LATEST['CRM(M) 333/2022'], { next_date: '2026-10-05' }) };
+  const { w, doc } = await load({ index: caseIndex(), status: STATUS, latest });
+  w.calCursor = new Date('2026-10-05T00:00:00');
+  w.renderCalendar();
+  const cell = doc.querySelector('[data-day="2026-10-05"]');
+  assert.ok(cell.classList.contains('has-case'));
+  assert.strictEqual(cell.querySelector('.stamp.order'), null);
+  const listed = w.filtered().filter((m) => m.date === '2026-10-05').length;
+  assert.strictEqual(cell.querySelector('.stamp').textContent, String(listed));
 });

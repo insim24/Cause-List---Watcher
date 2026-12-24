@@ -218,6 +218,15 @@ TEMPLATE = """<!DOCTYPE html>
   .cal-cell.has-case{{cursor:pointer;border-color:var(--seal-line);}}
   .cal-cell.has-case:hover{{background:var(--seal-soft);transform:translateY(-1px);}}
   .cal-cell.today{{outline:1.5px solid var(--brass);outline-offset:-1px;}}
+  /* a next hearing date known only from the last order, not yet on a cause list */
+  .cal-cell.has-order-date{{cursor:pointer;border-style:dashed;border-color:var(--brass);}}
+  .cal-cell.has-order-date:hover{{background:var(--brass-soft);transform:translateY(-1px);}}
+  .stamp.order{{right:auto;left:2px;background:transparent;color:var(--brass);border:1px solid var(--brass);box-shadow:none;}}
+  .cal-legend{{display:flex;gap:16px;flex-wrap:wrap;font-size:11px;color:var(--parchment-dim);margin-top:12px;}}
+  .cal-legend i{{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:-1px;}}
+  .cal-legend .lg-list{{background:var(--seal);}}
+  .cal-legend .lg-order{{border:1px solid var(--brass);}}
+  .order-date-note{{font-size:11.5px;color:var(--brass);margin:0 0 6px;}}
   .cal-cell.selected{{background:var(--brass-soft);border-color:var(--brass);}}
   .stamp{{position:absolute;top:2px;right:2px;background:var(--seal);color:#F5F0E6;
     font-family:var(--font-mono);font-size:9px;border-radius:50%;width:15px;height:15px;
@@ -230,6 +239,29 @@ TEMPLATE = """<!DOCTYPE html>
   .agenda-head-right{{display:flex;align-items:center;gap:6px;}}
   .collapsible-head{{cursor:pointer;user-select:none;}}
   .panel-toggle{{line-height:1;}}
+  /* labelled show/hide buttons (Display Board, Upcoming Cases) */
+  .panel-btn{{background:var(--ink-800);border:1px solid var(--brass);color:var(--brass);padding:6px 13px;border-radius:6px;
+    font-size:12.5px;font-weight:600;cursor:pointer;font-family:inherit;}}
+  .panel-btn:hover{{background:var(--brass-soft);}}
+  .board-toggle-row{{margin:0 0 18px;}}
+  .board-toggle-row[hidden]{{display:none;}}
+  /* advocate filter: multi-select dropdown */
+  /* own line under the title, left: the floating Today's Board covers the hero's right side */
+  #personChips{{flex-basis:100%;}}
+  .adv-filter{{position:relative;display:inline-block;}}
+  .adv-btn{{background:var(--ink-800);border:1px solid var(--line);color:var(--parchment);padding:8px 14px;border-radius:999px;
+    font-size:12.5px;cursor:pointer;font-family:inherit;display:flex;align-items:center;gap:8px;}}
+  .adv-btn:hover,.adv-btn[aria-expanded="true"]{{border-color:var(--brass);}}
+  .adv-btn b{{color:var(--brass);font-weight:600;}}
+  .adv-cap{{color:var(--parchment-dim);}}
+  .adv-caret{{color:var(--parchment-dim);font-size:10px;}}
+  .adv-pop{{position:absolute;z-index:60;top:calc(100% + 6px);left:0;min-width:250px;max-height:340px;overflow:auto;
+    background:var(--ink-800);border:1px solid var(--line);border-radius:8px;padding:6px;box-shadow:0 10px 28px rgba(0,0,0,.4);}}
+  .adv-pop[hidden]{{display:none;}}
+  .adv-opt{{display:flex;align-items:center;gap:9px;padding:7px 9px;border-radius:5px;font-size:12.5px;color:var(--parchment);cursor:pointer;}}
+  .adv-opt:hover{{background:var(--ink-700);}}
+  .adv-opt input{{accent-color:var(--brass);width:15px;height:15px;margin:0;}}
+  .adv-sep{{border-top:1px solid var(--line-soft);margin:4px 2px;}}
   #agendaCard.collapsed #agendaBody{{display:none;}}
   #agendaCard.collapsed .agenda-head{{margin-bottom:0;}}
   .wing-card.collapsed .wing-body{{display:none;}}
@@ -504,6 +536,9 @@ TEMPLATE = """<!DOCTYPE html>
 
   <div class="stats-row" id="statsRow"></div>
 
+  <div class="board-toggle-row" id="boardToggleRow" hidden>
+    <button type="button" class="panel-btn" id="boardToggleBtn" aria-controls="boardRow" aria-expanded="false">Show Display Board</button>
+  </div>
   <div class="board-row" id="boardRow" style="display:none"></div>
 
   <div class="court-modal" id="courtModal" hidden role="dialog" aria-modal="true" aria-labelledby="courtModalTitle">
@@ -532,15 +567,16 @@ TEMPLATE = """<!DOCTYPE html>
         <button data-calnav="next">&#8250;</button>
       </div>
       <div class="cal-grid" id="calGrid"></div>
+      <div class="cal-legend"><span><i class="lg-list"></i>Listed in a cause list</span><span><i class="lg-order"></i>Next date from the last order (not listed yet)</span></div>
       <button class="link-btn" id="todayBtn">Jump to today</button>
     </div>
 
     <div class="card" id="agendaCard">
-      <div class="agenda-head collapsible-head" id="agendaHead" title="Click to minimize or expand">
+      <div class="agenda-head collapsible-head" id="agendaHead" title="Click to show or hide">
         <h2 id="agendaTitle">Upcoming</h2>
         <span class="agenda-head-right">
           <button class="link-btn" id="backToUpcoming" style="display:none">&larr; back to upcoming</button>
-          <button type="button" class="tw-toggle panel-toggle" id="agendaToggle" aria-expanded="true" aria-controls="agendaBody" aria-label="Minimize or expand Upcoming">&#8722;</button>
+          <button type="button" class="panel-btn" id="agendaToggle" aria-expanded="false" aria-controls="agendaBody">Show Upcoming Cases</button>
         </span>
       </div>
       <div id="agendaBody"></div>
@@ -682,7 +718,7 @@ applyTheme(loadSavedTheme());
 var ALL_MATCHES = {matches_json};
 var MATCHES = ALL_MATCHES;   // ALL_MATCHES less the cases in deleted.json (applyDeleted)
 var BOARD = {board_json};
-var selectedPerson = null;
+var selectedPeople = {{}};   // advocate / saved-search labels ticked in the filter; none ticked = all cases
 var selectedDate = null;
 
 function esc(s){{ return String(s==null?'':s).replace(/[&<>"']/g,function(c){{return {{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}}[c];}}); }}
@@ -727,27 +763,41 @@ function foundByHtml(e){{
   return parts.join(' ');
 }}
 
+// A case shows if ANY of the people/searches that found it is ticked, so
+// ticking several shows all of their cases together.
 function filtered(){{
-  return selectedPerson ? MATCHES.filter(function(m){{return matchLabels(m).indexOf(selectedPerson)!==-1;}}) : MATCHES;
+  if (!Object.keys(selectedPeople).length) return MATCHES;
+  return MATCHES.filter(function(m){{ return matchLabels(m).some(function(l){{ return selectedPeople[l]; }}); }});
 }}
 
+var advPopOpen = false;
+function advLabelText(){{
+  var sel = Object.keys(selectedPeople);
+  return !sel.length ? 'All' : sel.length === 1 ? sel[0] : sel.length + ' selected';
+}}
 function renderChips(){{
   var people = Array.from(new Set(MATCHES.reduce(function(acc,m){{return acc.concat(matchLabels(m));}},[])));
   var box = document.getElementById('personChips');
-  if (selectedPerson && people.indexOf(selectedPerson) === -1) selectedPerson = null;
-  if (people.length < 2){{ box.style.display='none'; return; }}
+  Object.keys(selectedPeople).forEach(function(p){{ if (people.indexOf(p) === -1) delete selectedPeople[p]; }});
+  if (people.length < 2){{ box.style.display='none'; advPopOpen = false; return; }}
   box.style.display='flex';
-  var html = '<button class="chip-btn'+(!selectedPerson?' active':'')+'" data-p="">All</button>';
-  people.forEach(function(p){{
-    html += '<button class="chip-btn'+(selectedPerson===p?' active':'')+'" data-p="'+esc(p)+'">'+esc(p)+'</button>';
-  }});
-  box.innerHTML = html;
-  box.querySelectorAll('[data-p]').forEach(function(btn){{
-    btn.addEventListener('click', function(){{
-      selectedPerson = btn.getAttribute('data-p') || null;
-      renderEverything();
-    }});
-  }});
+  var none = !Object.keys(selectedPeople).length;
+  box.innerHTML = '<div class="adv-filter">'+
+    '<button type="button" class="adv-btn" id="advBtn" aria-haspopup="true" aria-controls="advPop" aria-expanded="'+(advPopOpen ? 'true' : 'false')+'">'+
+      '<span class="adv-cap">Advocates</span><b id="advLabel">'+esc(advLabelText())+'</b><span class="adv-caret">&#9662;</span></button>'+
+    '<div class="adv-pop" id="advPop" role="group" aria-label="Show the cases of"'+(advPopOpen ? '' : ' hidden')+'>'+
+      '<label class="adv-opt"><input type="checkbox" data-adv-all'+(none ? ' checked' : '')+'> All</label>'+
+      '<div class="adv-sep"></div>'+
+      people.map(function(p){{
+        return '<label class="adv-opt"><input type="checkbox" data-adv="'+esc(p)+'"'+(selectedPeople[p] ? ' checked' : '')+'> '+esc(p)+'</label>';
+      }}).join('')+
+    '</div></div>';
+}}
+function setAdvPop(open){{
+  advPopOpen = open;
+  var pop = document.getElementById('advPop'), btn = document.getElementById('advBtn');
+  if (pop) pop.hidden = !open;
+  if (btn) btn.setAttribute('aria-expanded', open ? 'true' : 'false');
 }}
 
 function statCardHtml(num, label, sub, hot){{
@@ -799,28 +849,45 @@ function renderCalendar(){{
   document.getElementById('calTitle').textContent = calCursor.toLocaleDateString('en-IN',{{month:'long',year:'numeric'}});
   var counts = {{}};
   filtered().forEach(function(mt){{ if(mt.date) counts[mt.date]=(counts[mt.date]||0)+1; }});
+  // plus each case's next hearing date from its last order, when that day
+  // isn't already one of its cause-list listings
+  var orderCounts = {{}};
+  groupByCase(filtered()).forEach(function(e){{
+    var nd = orderNextDateOf(e);
+    if (nd && !caseListedOn(e, nd)) orderCounts[nd] = (orderCounts[nd]||0) + 1;
+  }});
   var first=new Date(y,m,1), startDow=first.getDay(), total=daysInMonth(y,m);
   var html='';
   ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].forEach(function(d){{ html+='<div class="cal-dow">'+d+'</div>'; }});
   for (var i=0;i<startDow;i++) html += '<div class="cal-cell empty"></div>';
   for (var d=1; d<=total; d++){{
     var iso=y+'-'+String(m+1).padStart(2,'0')+'-'+String(d).padStart(2,'0');
-    var cnt=counts[iso]||0;
-    var cls='cal-cell'+(cnt>0?' has-case':'')+(iso===todayIso()?' today':'')+(iso===selectedDate?' selected':'');
-    html += '<div class="'+cls+'" data-day="'+iso+'">'+d+(cnt>0?'<span class="stamp">'+cnt+'</span>':'')+'</div>';
+    var cnt=counts[iso]||0, oc=orderCounts[iso]||0;
+    var cls='cal-cell'+(cnt>0?' has-case':oc>0?' has-order-date':'')+(iso===todayIso()?' today':'')+(iso===selectedDate?' selected':'');
+    var tip = [cnt ? cnt+' listed in a cause list' : '', oc ? oc+' with this next date in the last order' : ''].filter(Boolean).join(', ');
+    html += '<div class="'+cls+'" data-day="'+iso+'"'+(tip ? ' title="'+esc(tip)+'"' : '')+'>'+d+
+      (cnt>0?'<span class="stamp">'+cnt+'</span>':'')+(oc>0?'<span class="stamp order">'+oc+'</span>':'')+'</div>';
   }}
   document.getElementById('calGrid').innerHTML = html;
   document.querySelectorAll('[data-day]').forEach(function(cell){{
     cell.addEventListener('click', function(){{
       var iso = cell.getAttribute('data-day');
-      var entries = filtered().filter(function(mt){{return mt.date===iso;}});
-      if (!entries.length) return;
+      if (!counts[iso] && !orderCounts[iso]) return;
       selectedDate = iso;
+      showAgendaForNow();
       renderCalendar();
       renderAgenda();
       renderAllTable(document.getElementById('searchBox').value);
     }});
   }});
+}}
+
+// The next hearing date the case's last order gives (latest_orders.json),
+// for the calendar and the date filter.
+function orderNextDateOf(e){{ return (e && e.latestOrder && e.latestOrder.next_date) || ''; }}
+// Cases whose last order sets this date, but that aren't on a cause list for it.
+function orderDateCases(iso){{
+  return groupByCase(filtered()).filter(function(e){{ return orderNextDateOf(e) === iso && !caseListedOn(e, iso); }});
 }}
 
 // Clears the calendar's date selection everywhere it applies: the agenda
@@ -854,7 +921,15 @@ function renderAgenda(){{
     title.textContent = fmtDate(selectedDate);
     backBtn.style.display = 'inline-block';
     var entries = list.filter(function(m){{return m.date===selectedDate;}});
-    body.innerHTML = entries.length ? entries.map(docketHtml).join('') : '<div class="empty-state">No saved cases on this date.</div>';
+    var fromOrders = orderDateCases(selectedDate);
+    var html = entries.map(docketHtml).join('');
+    if (fromOrders.length){{
+      html += '<div class="agenda-day-label">Next date from the last order \\u00b7 not on a cause list yet</div>' +
+        fromOrders.map(function(e){{
+          return '<p class="order-date-note">The order of '+esc(fmtOrderDate(e.latestOrder.date))+' gives this as the next date.</p>'+docketHtml(e);
+        }}).join('');
+    }}
+    body.innerHTML = html || '<div class="empty-state">No saved cases on this date.</div>';
     return;
   }}
   backBtn.style.display = 'none';
@@ -1334,6 +1409,7 @@ function groupByCase(list){{
 function caseListedOn(e, iso){{
   return e.date === iso || (e.earlierDates || []).indexOf(iso) !== -1;
 }}
+function caseOnCalendarDay(e, iso){{ return caseListedOn(e, iso) || orderNextDateOf(e) === iso; }}
 function updateAllDateFilterChip(n){{
   var chip = document.getElementById('allDateFilter');
   if (!selectedDate){{ chip.style.display = 'none'; return; }}
@@ -1342,7 +1418,7 @@ function updateAllDateFilterChip(n){{
 }}
 function renderAllTable(q){{
   var list = groupByCase(filtered());
-  if (selectedDate) list = list.filter(function(e){{ return caseListedOn(e, selectedDate); }});
+  if (selectedDate) list = list.filter(function(e){{ return caseOnCalendarDay(e, selectedDate); }});
   document.getElementById('allCount').textContent = list.length;
   updateAllDateFilterChip(list.length);
   if (q){{
@@ -1427,29 +1503,42 @@ function renderTodayWidget(){{
   }}).join('');
 }}
 
-// Minimized panels (Upcoming, each wing of Live Court Status) stay as you left
-// them across visits; saved per panel in localStorage like the theme.
-function isMinimized(key){{
-  try {{ return localStorage.getItem('minimized:' + key) === '1'; }} catch (e){{ return false; }}
+// Hidden/minimized panels (the Display Board, Upcoming Cases, each wing of
+// the board) stay as you left them across visits; saved per panel in
+// localStorage like the theme ('1' hidden, '0' shown). `dflt` is used until
+// you've chosen: the Display Board and Upcoming Cases start hidden.
+function isMinimized(key, dflt){{
+  try {{
+    var v = localStorage.getItem('minimized:' + key);
+    return v === '1' ? true : v === '0' ? false : !!dflt;
+  }} catch (e){{ return !!dflt; }}
 }}
 function setMinimized(key, on){{
-  try {{ if (on) localStorage.setItem('minimized:' + key, '1'); else localStorage.removeItem('minimized:' + key); }} catch (e){{}}
+  try {{ localStorage.setItem('minimized:' + key, on ? '1' : '0'); }} catch (e){{}}
 }}
 function toggleIconHtml(collapsed){{ return collapsed ? '&#9633;' : '&#8722;'; }}
-function applyAgendaMinimized(){{
-  var on = isMinimized('agenda');
-  document.getElementById('agendaCard').classList.toggle('collapsed', on);
+function setAgendaShown(shown){{
+  document.getElementById('agendaCard').classList.toggle('collapsed', !shown);
   var btn = document.getElementById('agendaToggle');
-  btn.innerHTML = toggleIconHtml(on);
-  btn.setAttribute('aria-expanded', on ? 'false' : 'true');
+  btn.textContent = shown ? 'Hide Upcoming Cases' : 'Show Upcoming Cases';
+  btn.setAttribute('aria-expanded', shown ? 'true' : 'false');
 }}
+function applyAgendaMinimized(){{ setAgendaShown(!isMinimized('agenda', true)); }}
+// a calendar day was picked: show its cases, without changing the saved choice
+function showAgendaForNow(){{ setAgendaShown(true); }}
 
 function renderBoard(){{
   var row = document.getElementById('boardRow');
-  if (!BOARD || typeof BOARD !== 'object'){{ row.style.display = 'none'; return; }}
-  var wings = Object.keys(BOARD);
-  if (!wings.length){{ row.style.display = 'none'; return; }}
-  row.style.display = 'grid';
+  var toggleRow = document.getElementById('boardToggleRow');
+  var wings = (BOARD && typeof BOARD === 'object') ? Object.keys(BOARD) : [];
+  if (!wings.length){{ row.style.display = 'none'; toggleRow.hidden = true; return; }}
+  // the whole board sits behind one button, hidden until you open it
+  var shown = !isMinimized('board', true);
+  toggleRow.hidden = false;
+  var tbtn = document.getElementById('boardToggleBtn');
+  tbtn.textContent = shown ? 'Hide Display Board' : 'Show Display Board';
+  tbtn.setAttribute('aria-expanded', shown ? 'true' : 'false');
+  row.style.display = shown ? 'grid' : 'none';
   row.innerHTML = wings.map(function(name){{
     var w = BOARD[name];
     var badge = w.idle
@@ -2298,6 +2387,8 @@ function buildOrders(){{
     }});
     document.getElementById('ordersJump').hidden = !ORDERS.length;
     renderOrders();
+    renderCalendar();   // next hearing dates from the orders
+    if (selectedDate) renderAgenda();
     renderAllTable(document.getElementById('searchBox').value);  // adds the "N orders" links
 }}
 function renderOrdersNote(){{
@@ -2708,7 +2799,8 @@ function searchOutcome(term){{
     ghStatus('No case titled \\u201C' + term + '\\u201D in the cause lists published right now. The search stays saved and is checked on every fetch (twice a day, Mon\\u2013Sat).', '');
     return;
   }}
-  selectedPerson = searchLabel(hits[0].titles.filter(function(t){{ return sameTerm(t, term); }})[0]);
+  selectedPeople = {{}};
+  selectedPeople[searchLabel(hits[0].titles.filter(function(t){{ return sameTerm(t, term); }})[0])] = true;
   renderEverything();
   ghStatus('Found ' + hits.length + ' case' + (hits.length === 1 ? '' : 's') + ' for \\u201C' + term + '\\u201D \\u2014 shown below.', 'ok');
 }}
@@ -2966,10 +3058,39 @@ function renderEverything(){{
 
 document.getElementById('agendaHead').addEventListener('click', function(e){{
   if (e.target.closest('#backToUpcoming')) return;   // that button does its own thing
-  setMinimized('agenda', !isMinimized('agenda'));
+  setMinimized('agenda', !isMinimized('agenda', true));
   applyAgendaMinimized();
 }});
 applyAgendaMinimized();
+document.getElementById('boardToggleBtn').addEventListener('click', function(){{
+  setMinimized('board', !isMinimized('board', true));
+  renderBoard();
+}});
+// advocate filter
+document.getElementById('personChips').addEventListener('click', function(e){{
+  if (e.target.closest('#advBtn')) setAdvPop(!advPopOpen);
+}});
+document.getElementById('personChips').addEventListener('change', function(e){{
+  var t = e.target, name = t.getAttribute('data-adv');
+  if (t.hasAttribute('data-adv-all')){{
+    if (t.checked) selectedPeople = {{}};
+    else if (!Object.keys(selectedPeople).length){{ t.checked = true; return; }}   // "All" stays ticked until a name is
+  }} else if (name != null){{
+    if (t.checked) selectedPeople[name] = true; else delete selectedPeople[name];
+  }} else return;
+  renderEverything();
+  // keep the keyboard on the box just ticked (the list was redrawn)
+  var again = [].filter.call(document.querySelectorAll('#advPop input'), function(x){{
+    return name != null ? x.getAttribute('data-adv') === name : x.hasAttribute('data-adv-all');
+  }})[0];
+  if (again) again.focus();
+}});
+document.addEventListener('click', function(e){{
+  if (advPopOpen && !e.target.closest('.adv-filter')) setAdvPop(false);
+}});
+document.addEventListener('keydown', function(e){{
+  if (e.key === 'Escape' && advPopOpen){{ setAdvPop(false); var b = document.getElementById('advBtn'); if (b) b.focus(); }}
+}});
 document.getElementById('boardRow').addEventListener('click', function(e){{
   var head = e.target.closest('[data-wing-head]');
   if (!head) return;
