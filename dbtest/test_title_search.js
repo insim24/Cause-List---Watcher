@@ -182,8 +182,10 @@ test('dashboard: Search saves the term, runs a fetch, then shows the hits', { sk
   assert.match(status(), /Found 1 case for “Abdul Rashid Sofi”/);
 
   // shown with the existing UI, filtered to the search's chip
-  assert.strictEqual(doc.getElementById('advLabel').textContent, 'Search: Abdul Rashid Sofi');
-  const ticked = [...doc.querySelectorAll('#advPop input[data-adv]')].filter((x) => x.checked).map((x) => x.getAttribute('data-adv'));
+  // shown under the Saved searches dropdown, not Advocates
+  assert.strictEqual(doc.getElementById('srchLabel').textContent, 'Search: Abdul Rashid Sofi');
+  assert.ok(![...doc.querySelectorAll('#advPop input[data-adv]')].some((x) => /^Search:/.test(x.getAttribute('data-adv'))));
+  const ticked = [...doc.querySelectorAll('#srchPop input[data-adv]')].filter((x) => x.checked).map((x) => x.getAttribute('data-adv'));
   assert.deepStrictEqual(ticked, ['Search: Abdul Rashid Sofi']);
   const rows = [...doc.querySelectorAll('#tableBody tr')];
   assert.strictEqual(rows.length, 1);

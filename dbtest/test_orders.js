@@ -529,3 +529,79 @@ test('calendar: an order date the case is already listed on is not counted twice
   const listed = w.filtered().filter((m) => m.date === '2026-10-05').length;
   assert.strictEqual(cell.querySelector('.stamp').textContent, String(listed));
 });
+
+test('advocates and saved searches are two dropdowns, each with only its own kind', opt, async () => {
+  const S1 = Object.assign({}, TODAY_CASE, { caseNo: 'WP(C) 8881/2026', people: [], person: '', titles: ['Abdul Rashid'] });
+  const S2 = Object.assign({}, TODAY_CASE, { caseNo: 'WP(C) 8882/2026', people: [], person: '', titles: ['Ghulam Nabi'] });
+  const { w, doc, errors } = await load({ index: caseIndex(), status: STATUS, latest: LATEST, matches: MATCHES.concat([TODAY_CASE, S1, S2]) });
+  assert.deepStrictEqual(errors, []);
+  const opts = (id) => [...doc.querySelectorAll('#' + id + ' input[data-adv]')].map((x) => x.getAttribute('data-adv'));
+  assert.ok(opts('advPop').length >= 2 && opts('advPop').every((l) => !/^Search:/.test(l)), opts('advPop').join());
+  assert.deepStrictEqual(opts('srchPop').sort(), ['Search: Abdul Rashid', 'Search: Ghulam Nabi']);
+  // opening one closes the other
+  doc.getElementById('advBtn').click();
+  doc.getElementById('srchBtn').click();
+  assert.strictEqual(doc.getElementById('advPop').hidden, true);
+  assert.strictEqual(doc.getElementById('srchPop').hidden, false);
+  const tick = (pop, name) => {
+    const box = [...doc.querySelectorAll('#' + pop + ' input[data-adv]')].find((x) => x.getAttribute('data-adv') === name);
+    box.checked = !box.checked; box.dispatchEvent(new w.Event('change', { bubbles: true }));
+  };
+  tick('srchPop', 'Search: Ghulam Nabi');
+  assert.strictEqual(doc.getElementById('srchLabel').textContent, 'Search: Ghulam Nabi');
+  assert.strictEqual(doc.getElementById('advLabel').textContent, 'None');   // no advocate ticked: none of theirs shown
+  assert.deepStrictEqual(w.filtered().map((m) => m.caseNo), ['WP(C) 8882/2026']);
+  assert.strictEqual(doc.getElementById('srchPop').hidden, false);          // stays open while ticking
+  // ticking an advocate too adds their cases (still one OR-selection)
+  tick('advPop', 'Owais Ashraf');
+  assert.ok(w.filtered().some((m) => m.caseNo === 'WP(C) 8882/2026') && w.filtered().some((m) => (m.people || []).includes('Owais Ashraf')));
+  // "All cases" in either one clears both
+  const all = doc.querySelector('#advPop input[data-adv-all]');
+  all.checked = true; all.dispatchEvent(new w.Event('change', { bubbles: true }));
+  assert.strictEqual(w.filtered().length, w.MATCHES.length);
+  assert.strictEqual(doc.getElementById('advLabel').textContent, 'All');
+  assert.strictEqual(doc.getElementById('srchLabel').textContent, 'All');
+});
+
+test('a ticked saved search keeps its dropdown even when it is the only search', opt, async () => {
+  const S1 = Object.assign({}, TODAY_CASE, { caseNo: 'WP(C) 8881/2026', people: [], person: '', titles: ['Abdul Rashid'] });
+  const { w, doc } = await load({ index: caseIndex(), status: STATUS, matches: MATCHES.concat([S1]) });
+  assert.strictEqual(doc.getElementById('srchBtn'), null);   // one choice: nothing to pick between
+  w.selectedPeople = { 'Search: Abdul Rashid': true }; w.renderEverything();
+  assert.strictEqual(doc.getElementById('srchLabel').textContent, 'Search: Abdul Rashid');   // so it can be cleared
+});
+
+test('Court orders starts hidden, opens from its button, and remembers', opt, async () => {
+  let r = await load({ index: caseIndex(), status: STATUS, latest: LATEST });
+  const card = () => r.doc.getElementById('ordersCard');
+  const btn = () => r.doc.getElementById('ordersToggleBtn');
+  assert.strictEqual(card().hidden, true);
+  assert.strictEqual(btn().textContent, 'Show Court Orders');
+  assert.strictEqual(btn().getAttribute('aria-controls'), 'ordersCard');
+  assert.ok(r.doc.querySelectorAll('#ordersBody tr').length > 0);   // filled, just not shown
+  btn().click();
+  assert.strictEqual(card().hidden, false);
+  assert.strictEqual(btn().textContent, 'Hide Court Orders');
+  assert.strictEqual(btn().getAttribute('aria-expanded'), 'true');
+  assert.strictEqual(r.w.localStorage.getItem('minimized:orders'), '0');
+  r = await load({ index: caseIndex(), status: STATUS, latest: LATEST, storage: { 'minimized:orders': '0' } });
+  assert.strictEqual(card().hidden, false);
+  r.doc.getElementById('ordersHide').click();
+  assert.strictEqual(card().hidden, true);
+  assert.strictEqual(r.w.localStorage.getItem('minimized:orders'), '1');
+  // a case's own orders still open from its row in All cases
+  const link = [...r.doc.querySelectorAll('#tableBody [data-orders-case]')][0];
+  assert.ok(link, 'no "All N orders" link');
+  link.click();
+  assert.ok(r.doc.querySelector('#tableBody tr.case-detail'), 'case orders did not open');
+  assert.strictEqual(card().hidden, true);
+});
+
+test('Upcoming opened by a calendar day hides again from its button in one click', opt, async () => {
+  const { w, doc } = await load({ index: caseIndex(), status: STATUS });
+  w.calCursor = new Date('2026-10-05T00:00:00'); w.renderCalendar();
+  doc.querySelector('[data-day="2026-10-05"]').click();
+  assert.ok(!doc.getElementById('agendaCard').classList.contains('collapsed'));
+  doc.getElementById('agendaToggle').click();
+  assert.ok(doc.getElementById('agendaCard').classList.contains('collapsed'));
+});
