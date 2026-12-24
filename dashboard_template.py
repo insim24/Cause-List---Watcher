@@ -13,9 +13,10 @@ TEMPLATE = """<!DOCTYPE html>
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-<link rel="manifest" href="site.webmanifest?v=2" />
-<link rel="icon" href="icon-192.png?v=2" type="image/png" />
-<link rel="apple-touch-icon" href="apple-touch-icon.png?v=2" />
+<link rel="manifest" href="site.webmanifest?v=3" />
+<link rel="icon" href="icon-32.png?v=3" sizes="32x32" type="image/png" />
+<link rel="icon" href="icon-192.png?v=3" sizes="192x192" type="image/png" />
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=3" />
 <meta name="theme-color" content="#0B1319" />
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
@@ -3078,7 +3079,7 @@ function notifyEnabled(){{
 function sendBrowserNotification(title, body){{
   if (!('Notification' in window)) return;
   if (Notification.permission !== 'granted' || !notifyEnabled()) return;
-  try {{ new Notification(title, {{body: body, icon: 'icon-192.png?v=2'}}); }} catch (e){{}}
+  try {{ new Notification(title, {{body: body, icon: 'icon-192.png?v=3'}}); }} catch (e){{}}
 }}
 function updateReminderButton(){{
   var btn = document.getElementById('reminderBtn');
