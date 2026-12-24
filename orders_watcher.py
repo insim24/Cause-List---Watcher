@@ -15,7 +15,8 @@ wing whose cause list it was found in:
      fallback for scanned pages, when it's installed).
 
 Everything is recorded in orders_index.json, with the PDFs and .txt files
-under orders/<case>/. orders_status.json summarises the latest run for the
+under orders/<case>/. Only the latest MAX_ORDERS_PER_CASE orders of a case
+are kept; `--trim-orders` applies that to what's already stored. orders_status.json summarises the latest run for the
 dashboard.
 """
 import argparse
@@ -56,6 +57,10 @@ WING_BENCH = {"Srinagar": "srinagar", "Jammu": "jammu", "Ladakh": "ladakh"}
 REQUEST_GAP = 1.5             # seconds between portal requests -- keep the load light
 MAX_LINKS_PER_RUN = 120       # captcha-gated searches per run
 NOT_FOUND_RETRY = timedelta(days=14)
+# Only each case's most recent orders are kept (by order date, then number);
+# older ones are dropped from orders_index.json and their files deleted. Older
+# orders on the portal are never downloaded in the first place.
+MAX_ORDERS_PER_CASE = 10
 EXCERPT_LEN = 400
 
 log = logging.getLogger("orders")
@@ -350,8 +355,14 @@ def check_case(portal, key, entry, download=True):
     by_hash = {o["sha256"]: o for o in orders if o.get("sha256") and not o.get("duplicate_of")}
     new = []
     slug = case_slug(key)
-    for row in rows:
-        if row["token"] in seen_tokens:
+    # Orders that wouldn't make the latest MAX_ORDERS_PER_CASE are skipped, so
+    # orders dropped by trim_orders() aren't fetched again as "new".
+    unseen = [r for r in rows if r["token"] not in seen_tokens]
+    ranks = sorted([order_rank(o) for o in orders if not o.get("duplicate_of")]
+                   + [order_rank(r) for r in unseen], reverse=True)
+    floor = ranks[MAX_ORDERS_PER_CASE - 1] if len(ranks) > MAX_ORDERS_PER_CASE else None
+    for row in unseen:
+        if floor is not None and order_rank(row) < floor:
             continue
         rec = {k: row[k] for k in ("no", "date", "judge", "token")}
         rec["fetched_at"] = now_iso()
@@ -393,7 +404,72 @@ def check_case(portal, key, entry, download=True):
         by_hash[digest] = rec
         new.append(rec)
     orders.sort(key=lambda o: (o.get("no") or 0))
+    if download:
+        trim_orders(key, entry)
     return new
+
+
+def order_rank(o):
+    """Newest first by this: order date, then order number (as latest_orders)."""
+    return (o.get("date") or "", o.get("no") or 0)
+
+
+def trim_orders(key, entry, keep=None):
+    """Keeps a case's `keep` most recent orders (MAX_ORDERS_PER_CASE) and
+    deletes the PDF and text files of the older ones. A re-upload stub
+    (duplicate_of) stays only while the order it points to does. Returns
+    (orders dropped, files deleted, bytes freed)."""
+    keep = keep or MAX_ORDERS_PER_CASE
+    orders = entry.get("orders", [])
+    real = [o for o in orders if not o.get("duplicate_of")]
+    if len(real) <= keep:
+        return 0, 0, 0
+    kept = sorted(real, key=order_rank, reverse=True)[:keep]
+    kept_ids = {id(o) for o in kept}
+    kept_nos = {o.get("no") for o in kept}
+    stays = lambda o: id(o) in kept_ids or (o.get("duplicate_of") and o["duplicate_of"] in kept_nos)  # noqa: E731
+    entry["orders"] = [o for o in orders if stays(o)]
+    dropped = [o for o in orders if not stays(o)]
+    files = freed = 0
+    for o in dropped:
+        for rel in (o.get("pdf"), o.get("text")):
+            if not rel:
+                continue
+            path = os.path.join(HERE, rel)
+            try:
+                size = os.path.getsize(path)
+                os.remove(path)
+            except FileNotFoundError:
+                continue
+            except OSError as e:
+                log.warning("%s: could not delete %s: %s", key, rel, e)
+                continue
+            files += 1
+            freed += size
+    stubs = sum(1 for o in dropped if o.get("duplicate_of"))
+    log.info("%s: kept the latest %d orders, removed %d older%s, %d files deleted",
+             key, len(kept), len(dropped) - stubs, f" (+{stubs} re-upload records)" if stubs else "", files)
+    return len(dropped), files, freed
+
+
+def trim_all():
+    """One-off cleanup: applies the MAX_ORDERS_PER_CASE cap to everything
+    already in orders_index.json and orders/. No portal access."""
+    index = load_json(INDEX_FILE, {})
+    cases = index.get("cases", {})
+    dropped = files = freed = 0
+    for key in sorted(cases):
+        d, f, b = trim_orders(key, cases[key])
+        dropped, files, freed = dropped + d, files + f, freed + b
+    save_json(INDEX_FILE, index)
+    status = load_json(STATUS_FILE, None)
+    if status:  # orders_total would otherwise still count the dropped ones
+        status["orders_total"] = sum(1 for c in cases.values() for o in c.get("orders", [])
+                                     if not o.get("duplicate_of"))
+        save_json(STATUS_FILE, status)
+    log.info("Trimmed %d orders from %d cases: %d files deleted, %.1f MB freed",
+             dropped, len(cases), files, freed / 1e6)
+    return 0
 
 
 def run(only=None, download=True, manual_captcha=False, wing=None):
@@ -502,11 +578,15 @@ def main(argv=None):
     p.add_argument("--wing", choices=sorted(WING_BENCH), help="only cases listed in this wing")
     p.add_argument("--no-download", action="store_true", help="list new orders without downloading them")
     p.add_argument("--manual-captcha", action="store_true", help="type captchas yourself instead of using the model")
+    p.add_argument("--trim-orders", action="store_true",
+                   help=f"only drop stored orders past each case's latest {MAX_ORDERS_PER_CASE}, deleting their files")
     args = p.parse_args(argv)
     logging.basicConfig(
         level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s",
         handlers=[logging.StreamHandler(sys.stdout), logging.FileHandler(LOG_FILE, encoding="utf-8")],
     )
+    if args.trim_orders:
+        return trim_all()
     return run(only=args.case, download=not args.no_download, manual_captcha=args.manual_captcha, wing=args.wing)
 
 

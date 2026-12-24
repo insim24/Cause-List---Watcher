@@ -2317,3 +2317,38 @@
 2026-12-23 19:44:17,576 WARNING SWP 2224/2014 order 8: not a PDF (82 bytes), will retry next run
 2026-12-23 19:44:29,550 WARNING SWP 2371/2011 order 17: not a PDF (82 bytes), will retry next run
 2026-12-23 19:46:04,980 INFO Done: 122/122 cases linked, 1 new orders
+2026-12-24 20:33:23,683 INFO Arb P 13/2024: kept the latest 10 orders, removed 10 older, 20 files deleted
+2026-12-24 20:33:23,690 INFO CM(M) 201/2022: kept the latest 10 orders, removed 7 older, 14 files deleted
+2026-12-24 20:33:23,698 INFO CONC 17/2019: kept the latest 10 orders, removed 9 older, 18 files deleted
+2026-12-24 20:33:23,698 INFO CRM(M) 333/2022: kept the latest 10 orders, removed 3 older, 6 files deleted
+2026-12-24 20:33:23,715 INFO CRM(M) 463/2021: kept the latest 10 orders, removed 11 older, 22 files deleted
+2026-12-24 20:33:23,715 INFO CRM(M) 557/2022: kept the latest 10 orders, removed 10 older, 20 files deleted
+2026-12-24 20:33:23,725 INFO CRMC 246/2017: kept the latest 10 orders, removed 5 older, 10 files deleted
+2026-12-24 20:33:23,731 INFO FAO(WC) 5/2022: kept the latest 10 orders, removed 6 older, 12 files deleted
+2026-12-24 20:33:23,737 INFO LPA 117/2020: kept the latest 10 orders, removed 7 older, 14 files deleted
+2026-12-24 20:33:23,737 INFO LPA 136/2019: kept the latest 10 orders, removed 2 older (+2 re-upload records), 4 files deleted
+2026-12-24 20:33:23,747 INFO LPA 176/2019: kept the latest 10 orders, removed 14 older (+3 re-upload records), 28 files deleted
+2026-12-24 20:33:23,748 INFO LPA 211/2019: kept the latest 10 orders, removed 1 older (+1 re-upload records), 2 files deleted
+2026-12-24 20:33:23,757 INFO LPA 329/2019: kept the latest 10 orders, removed 15 older (+9 re-upload records), 30 files deleted
+2026-12-24 20:33:23,789 INFO LPA 74/2020: kept the latest 10 orders, removed 61 older (+1 re-upload records), 122 files deleted
+2026-12-24 20:33:23,796 INFO LPA 82/2020: kept the latest 10 orders, removed 11 older, 22 files deleted
+2026-12-24 20:33:23,799 INFO LPASW 26/2019: kept the latest 10 orders, removed 5 older, 10 files deleted
+2026-12-24 20:33:23,802 INFO MA 85/2012: kept the latest 10 orders, removed 17 older (+1 re-upload records), 34 files deleted
+2026-12-24 20:33:23,814 INFO MA 86/2012: kept the latest 10 orders, removed 16 older (+3 re-upload records), 32 files deleted
+2026-12-24 20:33:23,818 INFO OWP 1417/2018: kept the latest 10 orders, removed 11 older, 22 files deleted
+2026-12-24 20:33:23,823 INFO OWP 1638/2018: kept the latest 10 orders, removed 14 older, 28 files deleted
+2026-12-24 20:33:23,824 INFO OWP 1645/2018: kept the latest 10 orders, removed 3 older, 6 files deleted
+2026-12-24 20:33:23,829 INFO OWP 2196/2017: kept the latest 10 orders, removed 9 older, 18 files deleted
+2026-12-24 20:33:23,829 INFO OWP 2347/2015: kept the latest 10 orders, removed 10 older (+1 re-upload records), 20 files deleted
+2026-12-24 20:33:23,829 INFO OWP 2422/2018: kept the latest 10 orders, removed 5 older, 10 files deleted
+2026-12-24 20:33:23,839 INFO OWP 31/2015: kept the latest 10 orders, removed 15 older, 30 files deleted
+2026-12-24 20:33:23,843 INFO OWP 394/2018: kept the latest 10 orders, removed 4 older (+1 re-upload records), 8 files deleted
+2026-12-24 20:33:23,843 INFO RFA 41/2023: kept the latest 10 orders, removed 3 older (+2 re-upload records), 6 files deleted
+2026-12-24 20:33:23,843 INFO SWP 1283/2016: kept the latest 10 orders, removed 7 older, 14 files deleted
+2026-12-24 20:33:23,843 INFO SWP 1424/2006: kept the latest 10 orders, removed 18 older, 36 files deleted
+2026-12-24 20:33:23,843 INFO SWP 2224/2014: kept the latest 10 orders, removed 2 older, 4 files deleted
+2026-12-24 20:33:23,862 INFO SWP 2371/2011: kept the latest 10 orders, removed 12 older, 24 files deleted
+2026-12-24 20:33:23,862 INFO WP(C) 2934/2023: kept the latest 10 orders, removed 1 older, 2 files deleted
+2026-12-24 20:33:23,862 INFO WP(C) 463/2025: kept the latest 10 orders, removed 4 older, 8 files deleted
+2026-12-24 20:33:23,862 INFO WP(C) 693/2024: kept the latest 10 orders, removed 1 older, 2 files deleted
+2026-12-24 20:33:23,886 INFO Trimmed 353 orders from 123 cases: 658 files deleted, 117.9 MB freed
