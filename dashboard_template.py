@@ -66,6 +66,7 @@ TEMPLATE = """<!DOCTYPE html>
   .theme-swatch-btn:hover{{background:var(--ink-700);}}
   .theme-swatch-btn.active{{border-color:var(--brass);background:var(--brass-soft);}}
   .theme-swatch-dot{{width:16px;height:16px;border-radius:50%;flex:none;border:1px solid rgba(255,255,255,0.15);}}
+  .brand-logo{{display:block;height:60px;width:auto;flex:none;border-radius:9px;box-shadow:0 0 0 1px var(--brass-line);}}
   .seal{{width:54px;height:54px;border-radius:50%;border:1.5px solid var(--brass);
     display:flex;align-items:center;justify-content:center;font-family:var(--font-serif);
     font-size:32px;color:var(--brass);flex:none;box-shadow:0 0 0 4px var(--ink-900), 0 0 0 5px var(--brass-line);}}
@@ -492,6 +493,7 @@ TEMPLATE = """<!DOCTYPE html>
   @media (max-width:520px){{
     .hero{{align-items:flex-start;}}
     h1{{font-size:22px;}}
+    .brand-logo{{height:46px;}}
     .stat-num{{font-size:23px;}}
     .docket-meta{{gap:10px 16px;}}
   }}
@@ -519,7 +521,7 @@ TEMPLATE = """<!DOCTYPE html>
 
   <div class="hero">
     <div class="hero-left">
-      <div class="seal">§</div>
+      <img class="brand-logo" src="logo-lockup.png" alt="SMA Law Associates" width="200" height="60" />
       <div>
         <h1>My Causelist Docket</h1>
         <p class="hero-sub">{name} &middot; <span id="lastChecked">last checked {generated_at}</span></p>
