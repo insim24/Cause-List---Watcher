@@ -13,10 +13,10 @@ TEMPLATE = """<!DOCTYPE html>
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-<link rel="manifest" href="site.webmanifest?v=3" />
-<link rel="icon" href="icon-32.png?v=3" sizes="32x32" type="image/png" />
-<link rel="icon" href="icon-192.png?v=3" sizes="192x192" type="image/png" />
-<link rel="apple-touch-icon" href="apple-touch-icon.png?v=3" />
+<link rel="manifest" href="site.webmanifest?v=4" />
+<link rel="icon" href="icon-32.png?v=4" sizes="32x32" type="image/png" />
+<link rel="icon" href="icon-192.png?v=4" sizes="192x192" type="image/png" />
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=4" />
 <meta name="theme-color" content="#0B1319" />
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
@@ -67,7 +67,7 @@ TEMPLATE = """<!DOCTYPE html>
   .theme-swatch-btn:hover{{background:var(--ink-700);}}
   .theme-swatch-btn.active{{border-color:var(--brass);background:var(--brass-soft);}}
   .theme-swatch-dot{{width:16px;height:16px;border-radius:50%;flex:none;border:1px solid rgba(255,255,255,0.15);}}
-  .brand-logo{{display:block;height:88px;width:auto;flex:none;border-radius:10px;box-shadow:0 0 0 1px var(--brass-line);}}
+  .brand-logo{{display:block;height:96px;width:auto;flex:none;border-radius:10px;box-shadow:0 0 0 1px var(--brass-line);}}
   /* the firm's name leads; the app's name and the sync line sit under it */
   .firm-name{{font-family:var(--font-serif);color:var(--brass);font-size:30px;font-weight:700;line-height:1.1;margin:0 0 3px;letter-spacing:.3px;}}
   .seal{{width:54px;height:54px;border-radius:50%;border:1.5px solid var(--brass);
@@ -497,7 +497,7 @@ TEMPLATE = """<!DOCTYPE html>
     .hero{{align-items:flex-start;}}
     h1{{font-size:15px;}}
     .brand-logo{{height:56px;}}
-    .firm-name{{font-size:18.5px;}}
+    .firm-name{{font-size:18px;}}
     .hero-left{{gap:12px;}}
     .stat-num{{font-size:23px;}}
     .docket-meta{{gap:10px 16px;}}
@@ -526,7 +526,7 @@ TEMPLATE = """<!DOCTYPE html>
 
   <div class="hero">
     <div class="hero-left">
-      <img src="assets/logo.png" class="brand-logo" alt="SMA Law Associates" width="112" height="88" />
+      <img src="assets/logo.png" class="brand-logo" alt="SMA Law Associates" width="124" height="96" />
       <div>
         <p class="firm-name">SMA Law Associates</p>
         <h1>My Causelist Docket</h1>
@@ -3079,7 +3079,7 @@ function notifyEnabled(){{
 function sendBrowserNotification(title, body){{
   if (!('Notification' in window)) return;
   if (Notification.permission !== 'granted' || !notifyEnabled()) return;
-  try {{ new Notification(title, {{body: body, icon: 'icon-192.png?v=3'}}); }} catch (e){{}}
+  try {{ new Notification(title, {{body: body, icon: 'icon-192.png?v=4'}}); }} catch (e){{}}
 }}
 function updateReminderButton(){{
   var btn = document.getElementById('reminderBtn');

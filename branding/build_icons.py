@@ -71,7 +71,7 @@ def main():
     # trim to the artwork itself
     box = ImageChops.difference(art, Image.new("RGB", art.size, NAVY)).convert("L").point(lambda v: 255 if v > 25 else 0).getbbox()
     art = art.crop(box)
-    plain = square(art, 0.86)
+    plain = square(art, 0.97)
     # maskable: the emblem's corners inside the circle of radius 40% of the side
     mask_side = math.ceil(math.hypot(art.width, art.height) / 2 / 0.40)
     masked = Image.new("RGB", (mask_side, mask_side), NAVY)
