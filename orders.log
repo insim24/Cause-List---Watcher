@@ -3161,3 +3161,14 @@
 2026-12-25 19:26:49,146 WARNING SWP 2224/2014 order 8: not a PDF (82 bytes), will retry next run
 2026-12-25 19:26:52,270 WARNING SWP 2371/2011 order 17: not a PDF (82 bytes), will retry next run
 2026-12-25 19:27:46,645 INFO Done: 119/119 cases linked, 0 new orders
+2026-12-26 18:16:56,112 WARNING MA 85/2012 order 17: not a PDF (140 bytes), will retry next run
+2026-12-26 18:17:03,124 WARNING MA 86/2012 order 21: not a PDF (82 bytes), will retry next run
+2026-12-26 18:17:44,911 WARNING PIL 159/2002 order 698: not a PDF (82 bytes), will retry next run
+2026-12-26 18:17:46,599 WARNING PIL 159/2002 order 741: not a PDF (82 bytes), will retry next run
+2026-12-26 18:17:48,011 WARNING PIL 159/2002 order 742: not a PDF (82 bytes), will retry next run
+2026-12-26 18:17:49,451 WARNING PIL 159/2002 order 743: not a PDF (82 bytes), will retry next run
+2026-12-26 18:17:50,967 WARNING PIL 159/2002 order 746: not a PDF (82 bytes), will retry next run
+2026-12-26 18:17:52,772 WARNING PIL 159/2002 order 749: not a PDF (82 bytes), will retry next run
+2026-12-26 18:18:11,489 WARNING SWP 2224/2014 order 8: not a PDF (82 bytes), will retry next run
+2026-12-26 18:18:14,842 WARNING SWP 2371/2011 order 17: not a PDF (82 bytes), will retry next run
+2026-12-26 18:19:08,071 INFO Done: 119/119 cases linked, 0 new orders
