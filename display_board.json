@@ -1,16 +1,28 @@
 {
   "Srinagar Wing": {
-    "idle": true,
-    "courts": [],
+    "idle": false,
+    "courts": [
+      {
+        "court": "3",
+        "item": "49",
+        "coram": "HON'BLE MS. JUSTICE SINDHU SHARMA"
+      },
+      {
+        "court": "4",
+        "item": "1",
+        "coram": "HON'BLE MR. JUSTICE RAJNESH OSWAL"
+      },
+      {
+        "court": "11",
+        "item": "92",
+        "coram": "HON'BLE MR. JUSTICE MOHD YOUSUF WANI"
+      }
+    ],
     "raw_status_rows": [],
     "messages": [
       {
-        "id": "11",
-        "text": "Immediate presence of Mr.  advocate Hakeem suhail  is required in court"
-      },
-      {
         "id": "13",
-        "text": "Immediate presence of adv bakhat parvaiz  for item 51 listed in regular cause list  is required in court"
+        "text": "Immediate presence of adv malik mushtaq is required in court"
       }
     ]
   },
@@ -18,6 +30,15 @@
     "idle": true,
     "courts": [],
     "raw_status_rows": [],
-    "messages": []
+    "messages": [
+      {
+        "id": "4",
+        "text": "ITEM NO. 186 WILL BE TAKEN UP IMMEDIATELY AFTER LUNCH BREAK"
+      },
+      {
+        "id": "12",
+        "text": "Mentioned Matters are:- 147, 167,168 ,198 and Mr. Raman Sharma ld. AAG is required."
+      }
+    ]
   }
 }
