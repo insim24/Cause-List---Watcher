@@ -3220,3 +3220,11 @@
 2026-12-30 20:26:13,895 WARNING SWP 2224/2014 order 8: not a PDF (82 bytes), will retry next run
 2026-12-30 20:26:18,494 WARNING SWP 2371/2011 order 17: not a PDF (82 bytes), will retry next run
 2026-12-30 20:27:23,184 INFO Done: 119/119 cases linked, 0 new orders
+2026-12-31 20:38:22,840 INFO New order: CRM(M) 153/2026 #3 (2026-12-30)
+2026-12-31 20:38:31,734 INFO New order: CRM(M) 216/2024 #9 (2026-12-29)
+2026-12-31 20:38:50,676 INFO New order: CRM(M) 792/2026 #5 (2026-12-30)
+2026-12-31 20:39:44,264 WARNING MA 85/2012 order 17: not a PDF (140 bytes), will retry next run
+2026-12-31 20:41:55,906 WARNING Could not check PIL 159/2002: HTTPSConnectionPool(host='hcservices.ecourts.gov.in', port=443): Read timed out. (read timeout=30)
+2026-12-31 20:42:23,109 WARNING SWP 2224/2014 order 8: not a PDF (82 bytes), will retry next run
+2026-12-31 20:42:29,377 WARNING SWP 2371/2011 order 17: not a PDF (82 bytes), will retry next run
+2026-12-31 20:43:25,913 INFO Done: 119/119 cases linked, 3 new orders
