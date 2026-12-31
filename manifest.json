@@ -3497,5 +3497,12 @@
     "watch_key": "02c026e4a0ad1650",
     "wing": "Ladakh",
     "last_seen": "2026-12-31T13:23:36.352547"
+  },
+  "https://jkhighcourt.nic.in/upload/causelist/sgr/2026/Dec/weeklycauselist_28122026/Supplementary%20Cause%20List%20-%2001.01.2027.pdf": {
+    "hash": "92d6caff735893dd0aa0a88d04ded773455f70dbc75862f10a6b250b7c73e110",
+    "parser_version": "7-all-wings-jammu-courts",
+    "watch_key": "02c026e4a0ad1650",
+    "wing": "Srinagar",
+    "last_seen": "2026-12-31T20:02:15.565509"
   }
 }
