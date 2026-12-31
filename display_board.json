@@ -1,12 +1,27 @@
 {
   "Srinagar Wing": {
-    "idle": true,
-    "courts": [],
+    "idle": false,
+    "courts": [
+      {
+        "court": "2",
+        "item": "1",
+        "coram": "HON'BLE MR. JUSTICE SANJEEV KUMAR, HON'BLE MR. JUSTICE M.A. CHOWDHARY"
+      },
+      {
+        "court": "11",
+        "item": "8",
+        "coram": "HON'BLE MR. JUSTICE MOHD YOUSUF WANI"
+      }
+    ],
     "raw_status_rows": [],
     "messages": [
       {
-        "id": "13",
-        "text": "Immediate presence of adv malik mushtaq is required in court"
+        "id": "11",
+        "text": "MR MOHSIN QADIRI SR AAg is required in this court immediately."
+      },
+      {
+        "id": "7",
+        "text": "Immediate presence of Mr. shuja ul haq (advocate) is required in court"
       }
     ]
   },
@@ -14,15 +29,6 @@
     "idle": true,
     "courts": [],
     "raw_status_rows": [],
-    "messages": [
-      {
-        "id": "4",
-        "text": "ITEM NO. 186 WILL BE TAKEN UP IMMEDIATELY AFTER LUNCH BREAK"
-      },
-      {
-        "id": "12",
-        "text": "Mentioned Matters are:- 147, 167,168 ,198 and Mr. Raman Sharma ld. AAG is required."
-      }
-    ]
+    "messages": []
   }
 }
