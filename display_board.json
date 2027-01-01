@@ -1,16 +1,28 @@
 {
   "Srinagar Wing": {
-    "idle": true,
-    "courts": [],
+    "idle": false,
+    "courts": [
+      {
+        "court": "1",
+        "item": "1",
+        "coram": "HON'BLE THE CHIEF JUSTICE , HON'BLE MS. JUSTICE SINDHU SHARMA"
+      },
+      {
+        "court": "3",
+        "item": "50",
+        "coram": "HON'BLE MS. JUSTICE SINDHU SHARMA"
+      },
+      {
+        "court": "5",
+        "item": "27",
+        "coram": "HON'BLE MR. JUSTICE SANJAY DHAR"
+      }
+    ],
     "raw_status_rows": [],
     "messages": [
       {
-        "id": "11",
-        "text": "MR MOHSIN QADIRI SR AAg is required in this court immediately."
-      },
-      {
         "id": "7",
-        "text": "Immediate presence of Mr. shuja ul haq (advocate) is required in court"
+        "text": "supplementary cause list will be taken up in the first instance"
       }
     ]
   },
