@@ -18923,3 +18923,156 @@
 2027-01-01 13:53:28,601 [INFO] Fetching live display board
 2027-01-01 13:53:32,030 [INFO] Display board: {"Srinagar Wing": {"idle": false, "courts": [{"court": "1", "item": "1", "coram": "HON'BLE THE CHIEF JUSTICE , HON'BLE MS. JUSTICE SINDHU SHARMA"}, {"court": "3", "item": "50", "coram": "HON'BLE MS. JUSTICE SINDHU SHARMA"}, {"court": "5", "item": "27", "coram": "HON'BLE MR. JUSTICE SANJAY DHAR"}], "raw_status_rows": [], "messages": [{"id": "7", "text": "supplementary cause list will be taken up in the first instance"}]}, "Jammu Wing": {"idle": true, "courts": [], "raw_status_rows": [], "messages": []}}
 2027-01-01 13:53:32,033 [INFO] Added 0 new match(es). Total saved: 268. Dashboard: /home/runner/work/Cause-List---Watcher/Cause-List---Watcher/causelist_dashboard.html
+2027-01-01 20:12:16,143 [INFO] Watching for: Syed Mohtasim, Syed Manzoor, Saqib Fayaz, Owais Ashraf
+2027-01-01 20:12:16,143 [INFO] Saved title searches: FAYAZ AHMAD PEERZADA, Syed iftikhar, Abdul Hamid dandroo, Tariq ahmad badder, Syed Iqbal Tahir Geelani
+2027-01-01 20:12:16,144 [INFO] Fetching https://jkhighcourt.nic.in/causelistk.php (Srinagar)
+2027-01-01 20:12:17,273 [INFO] Fetching https://jkhighcourt.nic.in/causelistj.php (Jammu)
+2027-01-01 20:12:17,572 [INFO] Fetching https://jkhighcourt.nic.in/causelistl.php (Ladakh)
+2027-01-01 20:12:17,873 [INFO] Srinagar: found 17 causelist link(s) on the page (14 after filtering by list_types)
+2027-01-01 20:12:17,873 [INFO] Jammu: found 18 causelist link(s) on the page (17 after filtering by list_types)
+2027-01-01 20:12:17,873 [INFO] Ladakh: found 40 causelist link(s) on the page (38 after filtering by list_types)
+2027-01-01 20:12:17,873 [INFO] Downloading Srinagar: Supplementary%20Cause%20List%20-%2001.01.2027.pdf (supplementary)
+2027-01-01 20:12:18,376 [INFO] Unchanged since last run, skipping re-parse: Srinagar Supplementary%20Cause%20List%20-%2001.01.2027.pdf
+2027-01-01 20:12:18,376 [INFO] Downloading Srinagar: Supplementary%20Cause%20List%20-2-%2001.01.2027.pdf (supplementary)
+2027-01-01 20:12:18,630 [INFO] Unchanged since last run, skipping re-parse: Srinagar Supplementary%20Cause%20List%20-2-%2001.01.2027.pdf
+2027-01-01 20:12:18,630 [INFO] Downloading Srinagar: Supplementary%20Cause%20List%20-3-%2001.01.2027.pdf (supplementary)
+2027-01-01 20:12:18,883 [INFO] Unchanged since last run, skipping re-parse: Srinagar Supplementary%20Cause%20List%20-3-%2001.01.2027.pdf
+2027-01-01 20:12:18,883 [INFO] Downloading Srinagar: Supplementary%20Cause%20List%20-4-%2001.01.2027.pdf (supplementary)
+2027-01-01 20:12:19,134 [INFO] Unchanged since last run, skipping re-parse: Srinagar Supplementary%20Cause%20List%20-4-%2001.01.2027.pdf
+2027-01-01 20:12:19,134 [INFO] Downloading Srinagar: Supplementary%20Cause%20List%20-5-%2001.01.2027.pdf (supplementary)
+2027-01-01 20:12:19,392 [INFO] Unchanged since last run, skipping re-parse: Srinagar Supplementary%20Cause%20List%20-5-%2001.01.2027.pdf
+2027-01-01 20:12:19,393 [INFO] Downloading Srinagar: Supplementary%20Cause%20List%20-6-%2001.01.2027.pdf (supplementary)
+2027-01-01 20:12:19,647 [INFO] Unchanged since last run, skipping re-parse: Srinagar Supplementary%20Cause%20List%20-6-%2001.01.2027.pdf
+2027-01-01 20:12:19,647 [INFO] Downloading Srinagar: Spl.Supplementary%20Cause%20List%20-%2001.01.2027.pdf (supplementary)
+2027-01-01 20:12:19,904 [WARNING] Could not download https://jkhighcourt.nic.in/upload/causelist/sgr/2026/Dec/weeklycauselist_28122026/Spl.Supplementary%20Cause%20List%20-%2001.01.2027.pdf: 404 Client Error: Not Found for url: https://jkhighcourt.nic.in/upload/causelist/sgr/2026/Dec/weeklycauselist_28122026/Spl.Supplementary%20Cause%20List%20-%2001.01.2027.pdf
+2027-01-01 20:12:19,904 [INFO] Downloading Srinagar: causelist_28122026.pdf (daywise)
+2027-01-01 20:12:20,196 [INFO] Unchanged since last run, skipping re-parse: Srinagar causelist_28122026.pdf
+2027-01-01 20:12:20,196 [INFO] Downloading Srinagar: causelist_29122026.pdf (daywise)
+2027-01-01 20:12:20,451 [INFO] Unchanged since last run, skipping re-parse: Srinagar causelist_29122026.pdf
+2027-01-01 20:12:20,451 [INFO] Downloading Srinagar: causelist_30122026.pdf (daywise)
+2027-01-01 20:12:20,709 [INFO] Unchanged since last run, skipping re-parse: Srinagar causelist_30122026.pdf
+2027-01-01 20:12:20,709 [INFO] Downloading Srinagar: causelist_31122026.pdf (daywise)
+2027-01-01 20:12:20,970 [INFO] Unchanged since last run, skipping re-parse: Srinagar causelist_31122026.pdf
+2027-01-01 20:12:20,970 [INFO] Downloading Srinagar: causelist_01012027.pdf (daywise)
+2027-01-01 20:12:21,223 [INFO] Unchanged since last run, skipping re-parse: Srinagar causelist_01012027.pdf
+2027-01-01 20:12:21,223 [INFO] Downloading Srinagar: entirelist_sgr.pdf (entire)
+2027-01-01 20:12:22,715 [INFO] Unchanged since last run, skipping re-parse: Srinagar entirelist_sgr.pdf
+2027-01-01 20:12:22,715 [INFO] Downloading Srinagar: rjcourtsgr.pdf (registrar)
+2027-01-01 20:12:22,957 [INFO] Unchanged since last run, skipping re-parse: Srinagar rjcourtsgr.pdf
+2027-01-01 20:12:22,957 [INFO] Downloading Jammu: causelist_28122026.pdf (daywise)
+2027-01-01 20:12:23,447 [INFO] Unchanged since last run, skipping re-parse: Jammu causelist_28122026.pdf
+2027-01-01 20:12:23,447 [INFO] Downloading Jammu: causelist_29122026.pdf (daywise)
+2027-01-01 20:12:23,936 [INFO] Unchanged since last run, skipping re-parse: Jammu causelist_29122026.pdf
+2027-01-01 20:12:23,936 [INFO] Downloading Jammu: causelist_30122026.pdf (daywise)
+2027-01-01 20:12:24,442 [INFO] Unchanged since last run, skipping re-parse: Jammu causelist_30122026.pdf
+2027-01-01 20:12:24,442 [INFO] Downloading Jammu: causelist_31122026.pdf (daywise)
+2027-01-01 20:12:24,698 [INFO] Unchanged since last run, skipping re-parse: Jammu causelist_31122026.pdf
+2027-01-01 20:12:24,698 [INFO] Downloading Jammu: causelist_01012027.pdf (daywise)
+2027-01-01 20:12:24,956 [INFO] Unchanged since last run, skipping re-parse: Jammu causelist_01012027.pdf
+2027-01-01 20:12:24,956 [INFO] Downloading Jammu: entire.pdf (entire)
+2027-01-01 20:12:26,820 [INFO] Unchanged since last run, skipping re-parse: Jammu entire.pdf
+2027-01-01 20:12:26,820 [INFO] Downloading Jammu: rjcourt.pdf (registrar)
+2027-01-01 20:12:27,079 [INFO] Unchanged since last run, skipping re-parse: Jammu rjcourt.pdf
+2027-01-01 20:12:27,079 [INFO] Downloading Jammu: sup_vc_01012027.pdf (supplementary)
+2027-01-01 20:12:27,329 [INFO] Unchanged since last run, skipping re-parse: Jammu sup_vc_01012027.pdf
+2027-01-01 20:12:27,330 [INFO] Downloading Jammu: supp_01012027.pdf (supplementary)
+2027-01-01 20:12:27,587 [INFO] Unchanged since last run, skipping re-parse: Jammu supp_01012027.pdf
+2027-01-01 20:12:27,587 [INFO] Downloading Jammu: Court_1_01Jan27_SUPPLEMENTARY%20(2).pdf (supplementary)
+2027-01-01 20:12:27,839 [INFO] Unchanged since last run, skipping re-parse: Jammu Court_1_01Jan27_SUPPLEMENTARY%20(2).pdf
+2027-01-01 20:12:27,839 [INFO] Downloading Jammu: sup3a_01012027.pdf (supplementary)
+2027-01-01 20:12:28,090 [INFO] Unchanged since last run, skipping re-parse: Jammu sup3a_01012027.pdf
+2027-01-01 20:12:28,090 [INFO] Downloading Jammu: sup5abb_01012027.pdf (supplementary)
+2027-01-01 20:12:28,349 [INFO] Unchanged since last run, skipping re-parse: Jammu sup5abb_01012027.pdf
+2027-01-01 20:12:28,349 [INFO] Downloading Jammu: sup6aab_01012027.pdf (supplementary)
+2027-01-01 20:12:28,598 [INFO] Unchanged since last run, skipping re-parse: Jammu sup6aab_01012027.pdf
+2027-01-01 20:12:28,599 [INFO] Downloading Jammu: sup7a_01012027.pdf (supplementary)
+2027-01-01 20:12:28,846 [INFO] Unchanged since last run, skipping re-parse: Jammu sup7a_01012027.pdf
+2027-01-01 20:12:28,846 [INFO] Downloading Jammu: sup8a_01012027.pdf (supplementary)
+2027-01-01 20:12:29,099 [INFO] Unchanged since last run, skipping re-parse: Jammu sup8a_01012027.pdf
+2027-01-01 20:12:29,100 [INFO] Downloading Jammu: Court_3_01Jan27_SUPPLEMENTARY%202.pdf (supplementary)
+2027-01-01 20:12:29,357 [INFO] Unchanged since last run, skipping re-parse: Jammu Court_3_01Jan27_SUPPLEMENTARY%202.pdf
+2027-01-01 20:12:29,357 [INFO] Downloading Jammu: Court_7_18May26_SUPPLEMENTARY%20(1).pdf (supplementary)
+2027-01-01 20:12:29,601 [INFO] Unchanged since last run, skipping re-parse: Jammu Court_7_18May26_SUPPLEMENTARY%20(1).pdf
+2027-01-01 20:12:29,601 [INFO] Downloading Ladakh: causelist_07122026.pdf (daywise)
+2027-01-01 20:12:29,846 [INFO] Unchanged since last run, skipping re-parse: Ladakh causelist_07122026.pdf
+2027-01-01 20:12:29,846 [INFO] Downloading Ladakh: causelist_08122026.pdf (daywise)
+2027-01-01 20:12:30,094 [INFO] Unchanged since last run, skipping re-parse: Ladakh causelist_08122026.pdf
+2027-01-01 20:12:30,094 [INFO] Downloading Ladakh: causelist_10122026.pdf (daywise)
+2027-01-01 20:12:30,345 [INFO] Unchanged since last run, skipping re-parse: Ladakh causelist_10122026.pdf
+2027-01-01 20:12:30,345 [INFO] Downloading Ladakh: causelist_11122026.pdf (daywise)
+2027-01-01 20:12:30,604 [INFO] Unchanged since last run, skipping re-parse: Ladakh causelist_11122026.pdf
+2027-01-01 20:12:30,604 [INFO] Downloading Ladakh: entirelist_ladakh.pdf (entire)
+2027-01-01 20:12:30,896 [INFO] Unchanged since last run, skipping re-parse: Ladakh entirelist_ladakh.pdf
+2027-01-01 20:12:30,896 [INFO] Downloading Ladakh: 1%20TO%201%20Court_13%20SUP_01Jan27.pdf (supplementary)
+2027-01-01 20:12:31,140 [INFO] Unchanged since last run, skipping re-parse: Ladakh 1%20TO%201%20Court_13%20SUP_01Jan27.pdf
+2027-01-01 20:12:31,140 [INFO] Downloading Ladakh: 1%20TO%201%20Court_13%20SUP_31Dec26.pdf (supplementary)
+2027-01-01 20:12:31,388 [INFO] Unchanged since last run, skipping re-parse: Ladakh 1%20TO%201%20Court_13%20SUP_31Dec26.pdf
+2027-01-01 20:12:31,388 [INFO] Downloading Ladakh: 1649%20S1%20L%20VM%2031122026.pdf (supplementary)
+2027-01-01 20:12:31,643 [INFO] Unchanged since last run, skipping re-parse: Ladakh 1649%20S1%20L%20VM%2031122026.pdf
+2027-01-01 20:12:31,643 [INFO] Downloading Ladakh: suppl_30122026.pdf (supplementary)
+2027-01-01 20:12:31,885 [INFO] Unchanged since last run, skipping re-parse: Ladakh suppl_30122026.pdf
+2027-01-01 20:12:31,885 [INFO] Downloading Ladakh: 1%20TO%201%20Court_13%20SUP_28Dec26.pdf (supplementary)
+2027-01-01 20:12:32,131 [WARNING] Retrying (Retry(total=3, connect=3, read=2, redirect=None, status=3)) after connection broken by 'RemoteDisconnected('Remote end closed connection without response')': /upload/causelist/ldk/2026/Dec/weeklycauselistladakh_07122026/1%20TO%201%20Court_13%20SUP_28Dec26.pdf
+2027-01-01 20:12:33,124 [INFO] Unchanged since last run, skipping re-parse: Ladakh 1%20TO%201%20Court_13%20SUP_28Dec26.pdf
+2027-01-01 20:12:33,124 [INFO] Downloading Ladakh: 1%20TO%201%20Court_13%20SUP_24Dec26.pdf (supplementary)
+2027-01-01 20:12:33,376 [INFO] Unchanged since last run, skipping re-parse: Ladakh 1%20TO%201%20Court_13%20SUP_24Dec26.pdf
+2027-01-01 20:12:33,376 [INFO] Downloading Ladakh: 1%20TO%201%20Court_13%20SUP_22Dec26.pdf (supplementary)
+2027-01-01 20:12:33,634 [INFO] Unchanged since last run, skipping re-parse: Ladakh 1%20TO%201%20Court_13%20SUP_22Dec26.pdf
+2027-01-01 20:12:33,634 [INFO] Downloading Ladakh: 1%20TO%201%20Court_13%20SUP_21Dec26.pdf (supplementary)
+2027-01-01 20:12:33,944 [INFO] Unchanged since last run, skipping re-parse: Ladakh 1%20TO%201%20Court_13%20SUP_21Dec26.pdf
+2027-01-01 20:12:33,944 [INFO] Downloading Ladakh: sup_18122026.pdf (supplementary)
+2027-01-01 20:12:34,201 [INFO] Unchanged since last run, skipping re-parse: Ladakh sup_18122026.pdf
+2027-01-01 20:12:34,202 [INFO] Downloading Ladakh: 1%20TO%202%20Court_13%20SUP_17Dec26.pdf (supplementary)
+2027-01-01 20:12:34,470 [INFO] Unchanged since last run, skipping re-parse: Ladakh 1%20TO%202%20Court_13%20SUP_17Dec26.pdf
+2027-01-01 20:12:34,471 [INFO] Downloading Ladakh: 1%20TO%201%20Court_13%20SUP_16Dec26.pdf (supplementary)
+2027-01-01 20:12:34,733 [INFO] Unchanged since last run, skipping re-parse: Ladakh 1%20TO%201%20Court_13%20SUP_16Dec26.pdf
+2027-01-01 20:12:34,733 [INFO] Downloading Ladakh: 1%20TO%201%20Court_13%20SUP_15Dec26.pdf (supplementary)
+2027-01-01 20:12:34,990 [INFO] Unchanged since last run, skipping re-parse: Ladakh 1%20TO%201%20Court_13%20SUP_15Dec26.pdf
+2027-01-01 20:12:34,990 [INFO] Downloading Ladakh: 1%20TO%201%20Court_13%20SUP_14Dec26.pdf (supplementary)
+2027-01-01 20:12:35,248 [INFO] Unchanged since last run, skipping re-parse: Ladakh 1%20TO%201%20Court_13%20SUP_14Dec26.pdf
+2027-01-01 20:12:35,248 [INFO] Downloading Ladakh: 1%20TO%201%20Court_13%20SUP_11Dec26.pdf (supplementary)
+2027-01-01 20:12:35,512 [INFO] Unchanged since last run, skipping re-parse: Ladakh 1%20TO%201%20Court_13%20SUP_11Dec26.pdf
+2027-01-01 20:12:35,512 [INFO] Downloading Ladakh: 1%20TO%201%20Court_13%20SUP_10Dec26.pdf (supplementary)
+2027-01-01 20:12:35,774 [INFO] Unchanged since last run, skipping re-parse: Ladakh 1%20TO%201%20Court_13%20SUP_10Dec26.pdf
+2027-01-01 20:12:35,774 [INFO] Downloading Ladakh: 1%20TO%202%20Court_13%20SUP_10Dec26.pdf (supplementary)
+2027-01-01 20:12:36,037 [INFO] Unchanged since last run, skipping re-parse: Ladakh 1%20TO%202%20Court_13%20SUP_10Dec26.pdf
+2027-01-01 20:12:36,037 [INFO] Downloading Ladakh: 1%20TO%201%20Court_13%20SUP_08Dec26.pdf (supplementary)
+2027-01-01 20:12:36,301 [INFO] Unchanged since last run, skipping re-parse: Ladakh 1%20TO%201%20Court_13%20SUP_08Dec26.pdf
+2027-01-01 20:12:36,301 [INFO] Downloading Ladakh: 1%20TO%201%20Court_13%20SUP_07Dec26.pdf (supplementary)
+2027-01-01 20:12:36,562 [INFO] Unchanged since last run, skipping re-parse: Ladakh 1%20TO%201%20Court_13%20SUP_07Dec26.pdf
+2027-01-01 20:12:36,562 [INFO] Downloading Ladakh: 1%20TO%201%20Court_14%20SUP_03Dec26.pdf (supplementary)
+2027-01-01 20:12:36,827 [INFO] Unchanged since last run, skipping re-parse: Ladakh 1%20TO%201%20Court_14%20SUP_03Dec26.pdf
+2027-01-01 20:12:36,827 [INFO] Downloading Ladakh: 1%20TO%201%20Court_14%20SUP_01Dec26.pdf (supplementary)
+2027-01-01 20:12:37,088 [INFO] Unchanged since last run, skipping re-parse: Ladakh 1%20TO%201%20Court_14%20SUP_01Dec26.pdf
+2027-01-01 20:12:37,088 [INFO] Downloading Ladakh: 1%20TO%201%20Court_14%20SUP_26Nov26%20(1).pdf (supplementary)
+2027-01-01 20:12:37,343 [INFO] Unchanged since last run, skipping re-parse: Ladakh 1%20TO%201%20Court_14%20SUP_26Nov26%20(1).pdf
+2027-01-01 20:12:37,344 [INFO] Downloading Ladakh: 1%20TO%201%20Court_14%20SUP_25Nov26.pdf (supplementary)
+2027-01-01 20:12:37,604 [INFO] Unchanged since last run, skipping re-parse: Ladakh 1%20TO%201%20Court_14%20SUP_25Nov26.pdf
+2027-01-01 20:12:37,604 [INFO] Downloading Ladakh: 1%20TO%201%20Court_14%20SUP_23Nov26%20(1).pdf (supplementary)
+2027-01-01 20:12:37,854 [INFO] Unchanged since last run, skipping re-parse: Ladakh 1%20TO%201%20Court_14%20SUP_23Nov26%20(1).pdf
+2027-01-01 20:12:37,854 [INFO] Downloading Ladakh: DB%20Causelist%2019-11-2026.pdf (daywise)
+2027-01-01 20:12:38,104 [INFO] Unchanged since last run, skipping re-parse: Ladakh DB%20Causelist%2019-11-2026.pdf
+2027-01-01 20:12:38,104 [INFO] Downloading Ladakh: 1%20TO%201%20Court_14%20ADVANCE_19Nov26.pdf (daywise)
+2027-01-01 20:12:38,362 [INFO] Unchanged since last run, skipping re-parse: Ladakh 1%20TO%201%20Court_14%20ADVANCE_19Nov26.pdf
+2027-01-01 20:12:38,362 [INFO] Downloading Ladakh: causelistl_16112026.pdf (daywise)
+2027-01-01 20:12:38,625 [INFO] Unchanged since last run, skipping re-parse: Ladakh causelistl_16112026.pdf
+2027-01-01 20:12:38,625 [INFO] Downloading Ladakh: causelistl_17112026.pdf (daywise)
+2027-01-01 20:12:38,890 [INFO] Unchanged since last run, skipping re-parse: Ladakh causelistl_17112026.pdf
+2027-01-01 20:12:38,890 [INFO] Downloading Ladakh: causelistl_18112026.pdf (daywise)
+2027-01-01 20:12:39,637 [INFO] Unchanged since last run, skipping re-parse: Ladakh causelistl_18112026.pdf
+2027-01-01 20:12:39,637 [INFO] Downloading Ladakh: entirelist_ldk.pdf (entire)
+2027-01-01 20:12:40,640 [INFO] Unchanged since last run, skipping re-parse: Ladakh entirelist_ldk.pdf
+2027-01-01 20:12:40,640 [INFO] Downloading Ladakh: causelistl_21102026.pdf (daywise)
+2027-01-01 20:12:40,899 [INFO] Unchanged since last run, skipping re-parse: Ladakh causelistl_21102026.pdf
+2027-01-01 20:12:40,899 [INFO] Downloading Ladakh: causelistl_22102026.pdf (daywise)
+2027-01-01 20:12:41,156 [INFO] Unchanged since last run, skipping re-parse: Ladakh causelistl_22102026.pdf
+2027-01-01 20:12:41,156 [INFO] Downloading Ladakh: causelistl_23102026.pdf (daywise)
+2027-01-01 20:12:41,413 [INFO] Unchanged since last run, skipping re-parse: Ladakh causelistl_23102026.pdf
+2027-01-01 20:12:41,414 [INFO] Downloading Ladakh: entirelist_ldk.pdf (entire)
+2027-01-01 20:12:42,189 [INFO] Unchanged since last run, skipping re-parse: Ladakh entirelist_ldk.pdf
+2027-01-01 20:12:42,189 [INFO] Srinagar: 14 PDF(s), 0 parsed, 0 case row(s) read, 0 match(es)
+2027-01-01 20:12:42,189 [INFO] Jammu: 17 PDF(s), 0 parsed, 0 case row(s) read, 0 match(es)
+2027-01-01 20:12:42,189 [INFO] Ladakh: 38 PDF(s), 0 parsed, 0 case row(s) read, 0 match(es)
+2027-01-01 20:12:42,198 [INFO] Fetching live display board
+2027-01-01 20:12:43,297 [INFO] Display board: {"Srinagar Wing": {"idle": true, "courts": [], "raw_status_rows": [], "messages": [{"id": "7", "text": "supplementary cause list will be taken up in the first instance"}]}, "Jammu Wing": {"idle": true, "courts": [], "raw_status_rows": [], "messages": []}}
+2027-01-01 20:12:43,299 [INFO] Added 0 new match(es). Total saved: 268. Dashboard: /home/runner/work/Cause-List---Watcher/Cause-List---Watcher/causelist_dashboard.html
